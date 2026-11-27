@@ -9,7 +9,7 @@
 
 ## Phạm vi và quy tắc phối hợp
 
-- Đây là dự án **nhóm ba người**, chưa gán tên/cấu hình cụ thể. Benchmark và phân tích lỗi là trọng tâm; ba nguồn cần dùng: UNSW-NB15, CICIDS2017 chính thức, `IDS2025.xlsx` có trong kho. Chi tiết mô hình, nhị phân/đa lớp, lịch, máy và mô hình lai chưa được xác nhận.
+- Đây là dự án **nhóm ba người**, chưa gán tên/cấu hình cụ thể. Mỗi người làm trọn pipeline; người dùng đề xuất mỗi người chọn dataset và mô hình, không bắt mọi người chạy toàn bộ mô hình. Chi tiết phân công/đối chứng chưa chốt. Benchmark và phân tích lỗi là trọng tâm; ba nguồn toàn nhóm cần dùng: UNSW-NB15, CICIDS2017 chính thức, `IDS2025.xlsx` có trong kho. Chi tiết mô hình, nhị phân/đa lớp, lịch, máy và mô hình lai chưa được xác nhận.
 - Không coi XGBoost/LightGBM/CatBoost là chắc chắn ngoài học phần: assignment gradient boosting đã liệt kê chúng là lựa chọn. Chỉ nói kiến thức chưa thấy trong tài liệu được cung cấp; không bịa nội dung lớp học khác.
 - **Chưa có thực nghiệm mô hình hoặc kết quả benchmark** tại thời điểm ghi bàn giao. Không dựng số liệu, trạng thái, danh tính hoặc tuyên bố đã tái lập. Trích dẫn kết quả bài báo phải phân biệt rõ với thực nghiệm nhóm.
 - Cần người dùng xác nhận hiểu biết chung trước khi bắt đầu thực hiện kế hoạch/thí nghiệm. Tài liệu phân việc hiện là đề xuất; không tự gán tên, deadline, dữ liệu tải được, quyền hoặc tài nguyên chưa xác nhận.
