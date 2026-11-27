@@ -4,7 +4,7 @@
 
 ## 1. Tóm tắt dự án
 
-Nhóm có **ba thành viên, mỗi người thực hiện pipeline trọn vẹn từ đầu tới cuối**, không chia theo công đoạn. Benchmark và phân tích lỗi là trọng tâm đã được người dùng đồng ý. Cần dùng ba nguồn UNSW-NB15, CICIDS2017 chính thức và `IDS2025.xlsx` có sẵn, cùng mô hình học phần, ít nhất một phương pháp ML mở rộng ngoài học phần và một phương pháp học sâu. Cách chia nguồn/mô hình giữa các thành viên chưa chốt; xem [phân công](PHAN-CONG-NHOM.md).
+Nhóm có **ba thành viên, mỗi người thực hiện pipeline trọn vẹn từ đầu tới cuối**, không chia theo công đoạn. Người dùng đề xuất mỗi người chọn dataset và mô hình để giảm khối lượng, thay vì ai cũng chạy mọi mô hình; cấu hình cụ thể và phương án đối chứng vẫn chờ chốt. Benchmark và phân tích lỗi là trọng tâm đã được người dùng đồng ý. Toàn nhóm cần dùng ba nguồn UNSW-NB15, CICIDS2017 chính thức và `IDS2025.xlsx` có sẵn, cùng mô hình học phần, ít nhất một phương pháp ML mở rộng ngoài học phần và một phương pháp học sâu. Xem [phân công](PHAN-CONG-NHOM.md).
 
 Nhóm **chưa chốt**: chọn cách phân việc, tên/cấu hình từng máy, nền tảng, deadline, nhị phân/đa lớp, danh sách chính xác mô hình, split/metric/chi phí, ngân sách, và mô hình lai. Người dùng chỉ đồng ý benchmark và phân tích lỗi, **chưa đồng ý AE + XGBoost**. Không bắt đầu cài đặt, tải dữ liệu, huấn luyện hoặc đánh giá test theo kế hoạch cho đến khi thảo luận xong và được xác nhận hiểu biết chung. Việc tạo/cập nhật tài liệu phục vụ thảo luận là được yêu cầu.
 
@@ -13,7 +13,7 @@ Nhóm **chưa chốt**: chọn cách phân việc, tên/cấu hình từng máy,
 | Nơi đọc | Mục đích |
 |---|---|
 | [`AGENTS.md`](../AGENTS.md) | Quy tắc an toàn, khoa học và phạm vi cho coding agent. |
-| [`docs/PHAN-CONG-NHOM.md`](PHAN-CONG-NHOM.md) | Hai phương án tổ chức ba pipeline trọn vẹn và bảng phân công chưa gán. |
+| [`docs/PHAN-CONG-NHOM.md`](PHAN-CONG-NHOM.md) | Đề xuất phân chia dataset/mô hình, ba pipeline trọn vẹn và bảng phân công chưa gán. |
 | [`docs/MAU-BAN-GIAO.md`](MAU-BAN-GIAO.md) | Mẫu cập nhật, hợp đồng kết quả/chứng cứ. |
 | [`docs/tai-lieu-giang-vien/`](tai-lieu-giang-vien/README.md) | Sáu assignment gốc và đối chiếu nội dung. |
 | [`research/2026-11-27-academic-nids-ml.md`](../research/2026-11-27-academic-nids-ml.md) | Dataset, slide Drive, mẫu báo cáo và giới hạn chứng cứ. |

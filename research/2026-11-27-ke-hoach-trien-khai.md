@@ -7,6 +7,7 @@
 - Dùng **ba nguồn**: UNSW-NB15; CICIDS2017 từ CIC/UNB; và `IDS2025.xlsx` đang có trong kho. Đây là ba nguồn/đầu vào cần khảo sát, **không phải khẳng định ba bộ độc lập**. Theo mô tả bản công bố, IDS2025 dẫn xuất từ CICIDS2017; chưa chứng minh tệp trong kho trùng bản đó.
 - Người dùng xác nhận **benchmark và phân tích lỗi là trọng tâm**; so sánh trong từng bộ, phân tích dự đoán sai. Kiểm thử chuyển bộ chỉ thực hiện khi kiểm chứng được tính tương thích và thiết kế tránh rò rỉ; không hứa trước kết quả. Đề xuất AE + XGBoost chưa được xác nhận.
 - Có mô hình học phần, thêm ít nhất một phương pháp ML ngoài học phần và một phương pháp học sâu. Người dùng chưa chọn chính xác thuật toán hay quy mô thử nghiệm.
+- Nhóm ba người, mỗi người làm toàn bộ pipeline; người dùng đề xuất mỗi người chọn dataset và mô hình để giảm tải. Cách phân công, mô hình chung và ma trận thí nghiệm chưa chốt; xem [phân công](../docs/PHAN-CONG-NHOM.md). Những lịch/mô hình ở dưới chỉ là ví dụ, không bắt mỗi người chạy toàn bộ.
 - Hai thời hạn để lập phương án: **1–2 tuần** hoặc **1 tháng**. Hai nền tảng: **Kaggle** hoặc **CPU cục bộ**. Đây là bốn phương án kế hoạch, không phải cam kết thời gian chạy máy chưa đo.
 
 ## 2. Đề xuất kỹ thuật chung — chờ xác nhận
@@ -74,7 +75,7 @@ Các mốc dưới đây là **lịch công việc ước tính, không phải k
 - **Ngày 8–10:** phân tích sai, so sánh công bằng, viết chương dữ liệu/phương pháp/kết quả. Hoàn tất tóm tắt, kết luận, tài liệu tham khảo và tái lập. Với hạn 1 tuần, phần ngày 8–10 phải dồn/chạy song song, giảm tuning và phạm vi đa lớp có xác nhận.
 - **Ngày 11–14 nếu có:** chạy lại một số seed hoặc kiểm thử có nhóm/thời gian khi có metadata tin cậy; thử multiclass và transfer nếu điều kiện cho phép; rà soát, hoàn thiện báo cáo.
 
-**Kaggle + 1–2 tuần:** ưu tiên CPU cho baselines, GPU cho MLP nếu sẵn; tách job theo dataset, lưu checkpoint/output và dự phòng CPU. **CPU cục bộ + 1–2 tuần:** giảm lưới và số lần lặp, dùng mẫu train có quy tắc chung nếu full data không đủ tài nguyên; vẫn giữ ba nguồn, XGBoost và MLP; đánh dấu rõ bất kỳ job thất bại hoặc hạn chế dữ liệu.
+**Kaggle + 1–2 tuần:** ưu tiên CPU cho baselines, GPU cho MLP nếu được chọn và sẵn; tách job theo dataset, lưu checkpoint/output và dự phòng CPU. **CPU cục bộ + 1–2 tuần:** giảm lưới và số lần lặp, dùng mẫu train có quy tắc chung nếu full data không đủ tài nguyên; cả nhóm vẫn giữ ba nguồn và các nhóm phương pháp đã yêu cầu, không mặc định từng người phải chạy XGBoost và MLP; đánh dấu rõ bất kỳ job thất bại hoặc hạn chế dữ liệu.
 
 ### Gói 1 tháng — mở rộng độ tin cậy
 

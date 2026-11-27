@@ -1,6 +1,6 @@
 # Phân việc nhóm ba thành viên: mỗi người chạy trọn pipeline
 
-**Trạng thái: khung đề xuất để phân công, chưa gán tên hay phê duyệt lịch/máy.** Người dùng xác nhận mỗi người thực hiện toàn bộ pipeline từ đầu đến cuối; không chia người A chỉ làm dữ liệu, người B chỉ huấn luyện, người C chỉ viết báo cáo. Benchmark và phân tích lỗi là trọng tâm. Chưa có thí nghiệm thực tế.
+**Trạng thái: khung đề xuất để phân công, chưa gán tên hay phê duyệt lịch/máy.** Người dùng xác nhận mỗi người thực hiện toàn bộ pipeline từ đầu đến cuối và đề xuất mỗi người chọn dataset và mô hình, thay vì chạy toàn bộ mô hình. Benchmark và phân tích lỗi là trọng tâm. Số mô hình dùng chung, lựa chọn cụ thể và phân bổ ba nguồn vẫn chờ thống nhất. Chưa có thí nghiệm thực tế.
 
 ## 1. Công việc mỗi thành viên đều thực hiện
 
@@ -14,25 +14,30 @@ Sau khi nhóm chốt thiết kế và được phép triển khai, mỗi thành 
 
 Các đặc điểm này là **khung trách nhiệm**, không phải chỉ dẫn bắt đầu chạy khi protocol chưa được chốt. Mỗi người làm đầy đủ pipeline không đồng nghĩa tự ý tạo pipeline xử lý khác hoặc dùng test để chọn mô hình; nếu triển khai khác nhau cần giải thích và thống nhất trước.
 
-## 2. Hai cách chia việc khả thi
+## 2. Đề xuất phân chia theo dataset và mô hình
 
-### Phương án A — Mỗi người dẫn một nguồn dữ liệu, chạy đầy đủ pipeline (khuyến nghị sơ bộ)
+Mỗi người chọn phần việc theo nguồn dữ liệu và năng lực máy; **không bắt mỗi người huấn luyện mọi mô hình của cả nhóm**. Mỗi phần vẫn đi hết pipeline: dữ liệu → chia tập/tiền xử lý → huấn luyện và chọn trên validation → test theo protocol → phân tích lỗi → báo cáo. Để cả ba nguồn đã chọn được dùng, nhóm cần phân công sao cho mỗi nguồn có người phụ trách, chứ không để mọi người vô tình chọn cùng một nguồn.
 
-| Vai trò tạm | Phần thí nghiệm chính | Công việc trọn pipeline | Review chéo |
+### Ma trận minh họa — chưa phân công hoặc chốt mô hình
+
+Một phương án tiết kiệm là mỗi nguồn có **một mô hình học phần dùng chung**, thêm **một mô hình do người phụ trách chọn** và baseline dự đoán lớp đa số. Ví dụ:
+
+| Vai trò tạm | Nguồn minh họa | Mô hình chung | Mô hình chọn thêm — ví dụ chưa chốt |
 |---|---|---|---|
-| Thành viên 1 | UNSW-NB15 | Nguồn → dữ liệu → split/preprocessing → tất cả mô hình thuộc protocol → đánh giá → phân tích lỗi → báo cáo phần mình | Thành viên 2 kiểm tra cấu hình, kết quả và chứng cứ. |
-| Thành viên 2 | CICIDS2017 chính thức | Nguồn → dữ liệu → split/preprocessing → tất cả mô hình thuộc protocol → đánh giá → phân tích lỗi → báo cáo phần mình | Thành viên 3 kiểm tra cấu hình, kết quả và chứng cứ. |
-| Thành viên 3 | `IDS2025.xlsx` trong kho | Nguồn → xác minh provenance → dữ liệu → split/preprocessing → tất cả mô hình thuộc protocol → đánh giá → phân tích lỗi → báo cáo phần mình | Thành viên 1 kiểm tra cấu hình, kết quả và chứng cứ. |
+| Thành viên 1 | UNSW-NB15 | Logistic Regression | MLP nhiều lớp ẩn — học sâu |
+| Thành viên 2 | CICIDS2017 chính thức | Logistic Regression | Isolation Forest — ML phát hiện bất thường, chưa thấy trong tài liệu học phần đã cung cấp |
+| Thành viên 3 | `IDS2025.xlsx` | Logistic Regression | XGBoost — đã được nêu trong assignment học phần |
 
-Ưu điểm: mỗi người có phần nghiên cứu trọn vẹn, ba nguồn đều có người chịu trách nhiệm. Rủi ro: quy mô và độ khó các nguồn không đều; một người/máy có thể quá tải. Dựa trên benchmark pilot và quyền dữ liệu, nhóm có thể hỗ trợ cùng tính toán hoặc đổi người phụ trách. **Không mặc định** mọi người chỉ được tiếp cận một nguồn, cũng không mặc định họ đã chạy cả ba nguồn.
+Mỗi thành viên hoàn thành trọn pipeline cho **hai mô hình được minh họa**, không phải tất cả mô hình trong bảng; baseline lớp đa số cũng được tính để thấy hiệu quả so với dự đoán tầm thường. Đây không phải phân công chính thức. Logistic có thể thay bằng một mô hình chung khác, hoặc bỏ phần chung nếu nhóm chấp nhận hạn chế so sánh; cần pilot trước để đo chi phí CICIDS2017 và quyết định lấy mẫu có quy tắc nếu cần. Isolation Forest là phát hiện bất thường **không giám sát**, không phải bộ phân loại có giám sát; nếu chọn, phải định nghĩa dữ liệu train, điểm bất thường, nhãn dương và cách chọn ngưỡng trên validation, và báo cáo rõ khác biệt nhiệm vụ/điều kiện học. XGBoost không đủ để tính riêng là ML ngoài học phần. MLP/Isolation Forest chưa thấy trong tài liệu đã nhận, nhưng chưa chứng minh vắng mặt ở toàn bộ học phần.
 
-Dự kiến thêm một **lần tái lập chéo nhỏ**: một thành viên khác chạy lại một cấu hình trên cùng nguồn/split và đối chiếu theo tiêu chí nhóm chốt; việc review không thay thế pipeline chính của từng người. Trong cùng một nguồn, mọi mô hình dùng cùng split, định nghĩa nhãn và quy tắc lấy mẫu để so sánh. Tuy nhiên, kết quả trên các nguồn khác nhau không được xem là có cùng phân bố hay độc lập.
+### Điều có thể và không thể kết luận
 
-### Phương án B — Mỗi người chạy cả ba nguồn và pipeline đầy đủ
+- **Trong từng dataset:** so sánh mô hình chung và mô hình chọn thêm bằng cùng test/split, định nghĩa nhãn và metric; tiền xử lý có thể khác nếu phù hợp từng mô hình, nhưng mọi bước fit chỉ dùng train. Chỉ so sánh cost/thời gian trực tiếp nếu cấu hình phần cứng và phép đo tương đương.
+- **Giữa dataset:** mô hình chung cung cấp điểm tham chiếu cho từng nguồn, không làm các nguồn đồng phân bố hoặc độc lập. Không kết luận MLP tốt hơn Isolation Forest vì điểm được tính trên hai dataset khác nhau. Không so sánh chênh lệch một-một CICIDS2017/IDS2025 như hai nguồn độc lập; file địa phương chưa xác minh xuất xứ.
+- **Mô hình chọn thêm:** chỉ có kết quả trên nguồn nó được chạy; không suy diễn hạng toàn cục hoặc kết quả cho nguồn chưa chạy. Nếu muốn so sánh trực tiếp hai mô hình tùy chọn, cần chạy cả hai trên **cùng** dữ liệu và split, có thể làm thêm một cặp đối chứng nếu đủ ngân sách.
+- Nhóm nên thống nhất protocol, ít nhất một mô hình/chỉ số chung, tiêu chí chọn và ngân sách trước khi chạy. Đảm bảo toàn nhóm có mô hình học phần, phương pháp ML mở rộng ngoài học phần và ít nhất một mô hình học sâu, thay vì yêu cầu mỗi người tự chạy đủ mọi nhóm. Nếu không thể thực hiện, ghi rõ blocker.
 
-Tất cả thành viên chuẩn bị dữ liệu, huấn luyện các mô hình đã chọn, đánh giá và viết phân tích cho **cả ba nguồn**. Lần chạy với cùng cấu hình/split giúp đánh giá tái lập giữa máy; nếu mỗi người khảo sát một nhóm cấu hình/mô hình khác, phải định nghĩa trước phần giao nhau để vẫn có đối chứng công bằng. Chỉ nên chọn sau khi biết dung lượng, CPU/GPU, quyền Kaggle, thời gian và ngân sách; chi phí nhân lên và các máy có thể không đủ RAM.
-
-**Chưa chốt A hay B**; không có căn cứ suy ra thành viên nào muốn/máy nào đủ chạy bộ nào. Khác biệt trong báo cáo thời gian giữa máy phải đi kèm cấu hình, không diễn giải như so sánh mô hình công bằng nếu khác phần cứng.
+Có thể phân công review chéo hoặc tái lập một run nếu đủ thời gian; điều này không thay thế pipeline chính của mỗi người. Tên, dữ liệu, model thực tế, số lần chạy và tài nguyên **chưa được chốt**.
 
 ## 3. Phối hợp chung dù mỗi người làm đủ pipeline
 
@@ -46,7 +51,7 @@ Tất cả thành viên chuẩn bị dữ liệu, huấn luyện các mô hình 
 
 ### Nếu có 1–2 tuần
 
-- Ngày 1–2: ba người chốt vai trò A/B, máy, giấy phép, giao thức, câu hỏi và kiểm dữ liệu.
+- Ngày 1–2: ba người chốt nguồn, mô hình chung/mô hình tự chọn, máy, giấy phép, giao thức, câu hỏi và kiểm dữ liệu.
 - Ngày 3–4: mỗi người làm EDA, split và pipeline theo protocol; phối hợp kiểm tra tránh leakage và pilot có ghi nhận.
 - Ngày 5–7: mỗi người hoàn thành huấn luyện/chọn trên validation trong phần việc; khóa cấu hình và đánh giá test theo protocol; ghi log/output.
 - Ngày 8–10: mỗi người phân tích lỗi, viết phần của mình và review chéo; hợp nhất báo cáo. Ngày 11–14 nếu có dùng cho tái lập, khắc phục lỗi và hoàn thiện.
