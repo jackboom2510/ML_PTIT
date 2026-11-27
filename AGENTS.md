@@ -1,26 +1,17 @@
-# Hướng dẫn cho người và coding agent
+# Hướng dẫn cho người và coding agent — HAR
 
-## Đọc trước khi làm
+## Đọc trước
 
-1. [Trạng thái và bàn giao](docs/BAN-GIAO-AGENT.md): phạm vi đã thống nhất, câu hỏi mở, trạng thái thực nghiệm.
-2. [Kế hoạch phân việc nhóm](docs/PHAN-CONG-NHOM.md): vai trò dự kiến, mốc và tiêu chí bàn giao.
-3. [Tài liệu giảng viên](docs/tai-lieu-giang-vien/README.md): bài tập và điều chỉnh về những nội dung đã học.
-4. [Nghiên cứu](research/2026-11-27-academic-nids-ml.md), [công trình tương tự](research/2026-11-27-cac-phuong-an-da-cong-bo.md) và [glossary](research/GLOSSARY.md). Các kế hoạch cũ là đề xuất, không tự động là quyết định đã phê duyệt.
+1. [Trạng thái và bàn giao](docs/BAN-GIAO-AGENT.md), [phân công](docs/PHAN-CONG-NHOM.md) và [mẫu bàn giao](docs/MAU-BAN-GIAO.md).
+2. [Nghiên cứu HAR](research/2026-11-27-academic-har-cam-bien-dien-thoai.md), [công trình/notebook](research/2026-11-27-cong-trinh-notebook-har.md) và [protocol đề xuất](research/2026-11-27-ke-hoach-har.md).
+3. [Tài liệu học phần cũ](nids_archive/docs/tai-lieu-giang-vien/README.md): để tra nội dung, không coi mọi tiêu chí từng assignment là tiêu chí đồ án.
 
-## Phạm vi và quy tắc phối hợp
+## Phạm vi và an toàn
 
-- Đây là dự án **nhóm ba người**, chưa gán tên/cấu hình cụ thể. Mỗi người làm trọn pipeline; người dùng đề xuất mỗi người chọn dataset và mô hình, không bắt mọi người chạy toàn bộ mô hình. Chi tiết phân công/đối chứng chưa chốt. Benchmark và phân tích lỗi là trọng tâm; ba nguồn toàn nhóm cần dùng: UNSW-NB15, CICIDS2017 chính thức, `IDS2025.xlsx` có trong kho. Chi tiết mô hình, nhị phân/đa lớp, lịch, máy và mô hình lai chưa được xác nhận.
-- Không coi XGBoost/LightGBM/CatBoost là chắc chắn ngoài học phần: assignment gradient boosting đã liệt kê chúng là lựa chọn. Chỉ nói kiến thức chưa thấy trong tài liệu được cung cấp; không bịa nội dung lớp học khác.
-- **Chưa có thực nghiệm mô hình hoặc kết quả benchmark** tại thời điểm ghi bàn giao. Không dựng số liệu, trạng thái, danh tính hoặc tuyên bố đã tái lập. Trích dẫn kết quả bài báo phải phân biệt rõ với thực nghiệm nhóm.
-- Cần người dùng xác nhận hiểu biết chung trước khi bắt đầu thực hiện kế hoạch/thí nghiệm. Tài liệu phân việc hiện là đề xuất; không tự gán tên, deadline, dữ liệu tải được, quyền hoặc tài nguyên chưa xác nhận.
-- Không tạo/chuyển/đổi tên branch, commit, push, tạo PR hoặc merge nếu không được người dùng yêu cầu. Trong môi trường có quy tắc branch riêng, tuân thủ quy tắc môi trường đó; không ép máy khác thao tác Git khi chưa được phép.
-- Trước sửa file: xem trạng thái Git, đọc nội dung và tôn trọng thay đổi chưa commit của người khác. Không xóa, đổi tên hoặc ghi đè tài liệu, dữ liệu hay kết quả mà không xác nhận. Phân chia vùng sở hữu trong [phân công](docs/PHAN-CONG-NHOM.md), nêu các thay đổi chung cần review.
-- Không yêu cầu/cất token hoặc mật khẩu trong repo, notebook, log hay chat. Không đưa dataset lớn, môi trường, outputs, model checkpoints vào Git. **`IDS2025.xlsx` đã được track sẵn**, giữ nguyên; không xóa hay ghi đè nó. Kiểm tra license trước khi sao chép/phát hành dữ liệu và trước khi đưa assignment ra nơi công khai.
-
-## Tính đúng đắn và tái lập
-
-- CICIDS2017 và IDS2025 có thể liên quan/đè mẫu; file local chưa được xác minh giống bản Mendeley. Không tuyên bố ba nguồn độc lập; transfer giữa UNSW–CIC chỉ có nghĩa sau khi xác minh schema, ngữ nghĩa, đơn vị, nhãn và rò rỉ. Không suy ra timestamp từ thứ tự file.
-- Dự kiến chia trước khi fit encoder, imputer, scaler, feature selection, oversampling hay tự encoder; riêng từng fold. Chọn mô hình, siêu tham số, ngưỡng trên validation; khóa protocol rồi mới dùng test. Với stacking phải tạo dự đoán out-of-fold để huấn luyện meta-learner. Khi protocol khác đề xuất, chờ nhóm quyết định và ghi lại.
-- Mỗi lần chạy được phê duyệt phải có định danh run, phiên bản mã và cấu hình, nguồn/hash dữ liệu, split/seed, mô hình, môi trường và thiết bị, logs/metrics và trạng thái thành công/thất bại. Chỉ so sánh công bằng trên cùng dataset/split/định nghĩa nhãn và ngân sách rõ ràng; đo thời gian trên máy khác không mặc định so sánh trực tiếp.
-- Đa lớp phải có support và kết quả từng lớp; IDS2025 local có 29 mẫu Infiltration theo khảo sát ban đầu. Accuracy không đủ trong dữ liệu lệch lớp. Giải thích giới hạn, rủi ro FP/FN và mất cân bằng; không khẳng định zero-day hay triển khai thực tế chỉ từ benchmark.
-- Sau công việc được cho phép, cập nhật trạng thái và bàn giao bằng [mẫu bàn giao](docs/MAU-BAN-GIAO.md), mô tả việc đã làm/kiểm tra và trở ngại. Không coi lời nói hoặc đường dẫn chỉ tồn tại trên máy cá nhân là artifact đã chuyển giao.
+- Đề tài HAR điện thoại là hướng đang nghiên cứu; UCI HAR, MotionSense, WISDM 2019 là **đề xuất**, chưa chốt; phân công, protocol và mô hình chưa phê duyệt. Nhóm ba người, mỗi người làm pipeline trọn vẹn cho phạm vi được giao, không mặc định mọi người chạy mọi model.
+- Không tự tải dữ liệu, cài đặt, huấn luyện, thử nghiệm hoặc đánh giá cho tới khi nhóm thống nhất. Chưa có kết quả thực nghiệm của nhóm. Không bịa số liệu, quyền truy cập, tài nguyên hay tính khả dụng; trích kết quả tác giả kèm ngữ cảnh.
+- Khi dùng dữ liệu HAR: tách subject train/validation/test, không dùng subject ID làm đặc trưng; tránh window chồng lấn qua partition hoặc qua ranh giới phiên. Scaler, chọn đặc trưng và các bước học thống kê chỉ fit trên train của từng fold; không chọn model bằng test. Nhãn và đơn vị giữa dataset phải kiểm thực tế trước khi transfer.
+- Chỉ làm rõ ứng dụng gợi ý, không khẳng định phát hiện mọi hành vi, té ngã hoặc chẩn đoán y tế; cân nhắc quyền riêng tư và đồng thuận khi thu dữ liệu.
+- Không tự commit, push, tạo PR, merge, chuyển hoặc đổi tên branch. Không ghi credential, dữ liệu lớn, checkpoint hay output nặng vào Git. Không sửa `.gitignore` nếu chưa được yêu cầu; ignore không xóa file đã track khỏi Git.
+- Đọc file trước khi sửa, bảo toàn thay đổi chưa commit. File cũ được lưu tại `nids_archive/`; không xóa hoặc ghi đè. `IDS2025.xlsx` đã track trước đây, được chuyển đến archive theo yêu cầu, giữ nguyên nội dung.
+- Kết thúc phiên được phép thì cập nhật bàn giao: việc đã làm, file, kiểm tra, blocker và bước tiếp. Không giả định clone/pull chuyển được file chưa commit hoặc tài nguyên trên máy khác. Kiểm tra quyền trước khi chia sẻ các assignment và dataset.

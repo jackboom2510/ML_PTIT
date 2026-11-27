@@ -1,27 +1,12 @@
-# Thuật ngữ đề tài
+# Thuật ngữ HAR
 
-## Hệ thống phát hiện xâm nhập mạng (NIDS)
-
-Hệ thống theo dõi lưu lượng mạng để phát hiện và cảnh báo các hoạt động đáng ngờ hoặc tấn công.
-
-## Phân loại trong từng bộ dữ liệu
-
-Đánh giá một mô hình trên dữ liệu kiểm thử thuộc cùng bộ dữ liệu với dữ liệu huấn luyện, theo cách chia và quy trình được công bố rõ ràng.
-
-- **Không nhầm với:** Kiểm thử chuyển bộ dữ liệu. Kết quả trong cùng bộ không tự chứng minh mô hình hoạt động tốt trên bộ khác hoặc mạng thực tế.
-
-## Kiểm thử chuyển bộ dữ liệu
-
-Huấn luyện mô hình bằng một bộ dữ liệu và đánh giá trên bộ khác, sau khi xác minh đặc trưng và nhãn có ngữ nghĩa tương thích.
-
-## Báo động giả (false positive)
-
-Lưu lượng bình thường bị mô hình dự đoán là tấn công trong bài toán phát hiện nhị phân.
-
-## Bỏ sót tấn công (false negative)
-
-Lưu lượng tấn công bị mô hình dự đoán là bình thường trong bài toán phát hiện nhị phân.
-
-## Ba nguồn dữ liệu đã chọn
-
-UNSW-NB15, dữ liệu CICIDS2017 do CIC/UNB công bố và tệp `IDS2025.xlsx` hiện có trong kho. Trang công bố IDS2025 mô tả dữ liệu dẫn xuất từ CICIDS2017, nhưng sự tương đương của tệp địa phương với bản công bố chưa được xác minh. Không mặc định ba nguồn là ba tập mẫu độc lập.
+- **HAR (Human Activity Recognition):** phân loại một số hoạt động từ dữ liệu quan sát. Phạm vi ở đây là cảm biến chuyển động điện thoại, không phải ảnh.
+- **Accelerometer:** cảm biến gia tốc theo trục thiết bị; định nghĩa tín hiệu có thể bao gồm hoặc loại thành phần trọng lực tùy nguồn.
+- **Gyroscope:** cảm biến tốc độ góc. Trục, đơn vị, tần số và tính sẵn có phụ thuộc thiết bị/dataset.
+- **Subject / participant:** người tạo dữ liệu. ID dùng để phân nhóm, không mặc định đưa làm input dự đoán.
+- **Window / stride / overlap:** đoạn tín hiệu cố định / bước trượt / phần tín hiệu chồng lấn; cửa sổ không phải cá thể độc lập. Không để đoạn trùng ở nhiều partition.
+- **Subject-disjoint:** train, validation, test có các tập người không giao nhau; kiểm trên manifest. Không tự chứng minh tổng quát hóa giữa dataset hoặc trong thực địa.
+- **Within-dataset / cross-dataset:** huấn luyện và kiểm thử cùng bộ / huấn luyện trên nguồn và thử ở bộ đích. Transfer cần kiểm chứng nhãn, đơn vị, tín hiệu và nguồn gốc, không chỉ trùng tên cột.
+- **Closed-set:** chỉ đánh giá trên tập lớp đã được định nghĩa, không chứng minh khả năng phát hiện lớp lạ.
+- **Macro-F1:** trung bình F1 không trọng số của các lớp theo quy tắc công bố; báo thêm support, confusion matrix và kết quả theo người.
+- **IoT:** bối cảnh kết nối thiết bị/cảm biến với hệ thống. Một notebook xử lý tín hiệu điện thoại không tự chứng minh có kết nối hay triển khai IoT hoàn chỉnh.
