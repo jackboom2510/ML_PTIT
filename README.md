@@ -8,14 +8,16 @@ Bộ tài liệu phục vụ nhóm ba người nghiên cứu **Human Activity Re
 
 1. [Bàn giao người/agent](docs/BAN-GIAO-AGENT.md) — trạng thái, quyết định mở, cách chuyển máy.
 2. [Nghiên cứu chi tiết HAR](research/2026-11-27-academic-har-cam-bien-dien-thoai.md) — tính khả thi, ba nguồn, bằng chứng và rủi ro.
-3. [Bài báo, notebook và dự án tương tự](research/2026-11-27-cong-trinh-notebook-har.md) — phân biệt bài báo với mã tham khảo, hạn chế của notebook.
-4. [Kế hoạch và giao thức đề xuất](research/2026-11-27-ke-hoach-har.md) — đánh giá theo người, tránh leakage, phân tích lỗi.
-5. [Phân công nhóm](docs/PHAN-CONG-NHOM.md) và [mẫu bàn giao](docs/MAU-BAN-GIAO.md) — dự thảo, chưa gán người.
-6. [Thuật ngữ](research/GLOSSARY.md); [các công cụ HTML](artifacts/README.md) nếu muốn ghi chú và lập kế hoạch.
+3. [Tổng quan dataset và phương pháp HAR](research/2026-11-27-academic-har-tong-quan-dataset-phuong-phap.md) — mở rộng các bộ dữ liệu, so sánh công trình, đề xuất thí nghiệm và kế hoạch đọc cho nhóm.
+4. [Bài báo, notebook và dự án tương tự](research/2026-11-27-cong-trinh-notebook-har.md) — phân biệt bài báo với mã tham khảo, hạn chế của notebook.
+5. [Kế hoạch và giao thức đề xuất](research/2026-11-27-ke-hoach-har.md) — đánh giá theo người, tránh leakage, phân tích lỗi.
+6. [Phân công nhóm](docs/PHAN-CONG-NHOM.md) và [mẫu bàn giao](docs/MAU-BAN-GIAO.md) — dự thảo, chưa gán người.
+7. [Thuật ngữ](research/GLOSSARY.md); [các công cụ HTML](artifacts/README.md) nếu muốn ghi chú và lập kế hoạch.
 
 ## Cấu trúc
 
 - `research/`: nghiên cứu, tài liệu tham khảo, kế hoạch và glossary của HAR.
+- [`suggests/`](suggests/README.md): các báo cáo gợi ý nhiều đề tài đã khảo sát trước đó.
 - `docs/`: bàn giao, kế hoạch phối hợp và mẫu ghi run.
 - `artifacts/`: công cụ HTML độc lập; dữ liệu nhập chỉ lưu cục bộ, không tự đồng bộ giữa thành viên.
 - `nids_archive/`: toàn bộ nội dung cũ, bao gồm NIDS, các hướng nghiên cứu trước và tài liệu giảng viên. [Chỉ mục archive](nids_archive/README.md). Tệp `IDS2025.xlsx` đã được track từ trước, không phải dữ liệu HAR.
