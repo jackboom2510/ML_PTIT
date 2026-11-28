@@ -21,7 +21,7 @@ Nhóm **chưa chốt**: chọn cách phân việc, tên/cấu hình từng máy,
 | [`research/2026-11-27-cac-phuong-an-da-cong-bo.md`](../research/2026-11-27-cac-phuong-an-da-cong-bo.md) | Các nghiên cứu học thuật và hướng phương pháp tham khảo. |
 | [`research/2026-11-27-ke-hoach-trien-khai.md`](../research/2026-11-27-ke-hoach-trien-khai.md) | Phương án 1–2 tuần/1 tháng, Kaggle/CPU; đề xuất, chưa chốt. |
 | [`research/GLOSSARY.md`](../research/GLOSSARY.md) | Thuật ngữ đã ghi nhận. |
-| [`.agents/skills/`](../.agents/skills/) | Các skill đã lưu; availability và cách kích hoạt tùy agent, không giả định có Skill tool/sub-agent. |
+| [`.agents/skills/`](../../.agents/skills/) | Các skill đã lưu; availability và cách kích hoạt tùy agent, không giả định có Skill tool/sub-agent. |
 | `IDS2025.xlsx` ở root | Tệp có sẵn **đã tracked**: 91.830 dòng dữ liệu, SHA-256 `d9f1d15abb54c80ade4efd264edd3a65821b72ec9619f0a64c8ebb7587134544`. Không thay đổi/xóa. |
 
 Các assignment người dùng gửi là tài liệu tham khảo. Bài `Random-Forest.md` đã nêu XGBoost, LightGBM và CatBoost như lựa chọn gradient boosting; không tuyên bố chúng chắc chắn ngoài học phần. Xem chi tiết và SHA-256 trong tài liệu giảng viên.
