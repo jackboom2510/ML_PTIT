@@ -2,6 +2,10 @@
 
 **Cập nhật 27/11/2026; chỉ phản ánh các bước đã làm đến thời điểm ghi.** Đọc `git status --short --branch` khi bắt đầu phiên mới; không giả định nội dung chưa commit đã có trên máy khác.
 
+## Bổ sung: hướng phishing đang so sánh
+
+Người dùng bổ sung đề xuất phát hiện website/URL phishing trên nhiều bộ dữ liệu và PDF mô tả hướng làm; đã viết [nghiên cứu sâu và so sánh với HAR](../research/2026-11-27-academic-phishing-da-bo-du-lieu.md). Đây là phương án để nhóm cân nhắc, **chưa thay thế lựa chọn HAR**, chưa được giảng viên phê duyệt, chưa tải dataset hay thực nghiệm. PDF đề xuất UCI Phishing Websites + PhiUSIIL nhưng bản UCI cũ chỉ công bố đặc trưng đã mã hóa, chưa chứng minh mapping tương thích. Cặp ứng viên PhiUSIIL + URL-Phish v2 có URL để tính chung feature, cần xác nhận việc tải, license, nhãn và overlap; hỏi giảng viên trước khi thay cặp. Không truy cập URL phishing và không dùng test để chọn model.
+
 ## 1. Trạng thái và yêu cầu
 
 - Nhóm ba người, mỗi người làm trọn pipeline của phạm vi được giao; đề xuất chia dataset/mô hình để không bắt ai chạy tất cả, nhưng chưa chốt thành viên, model hay tập dữ liệu. Cần ít nhất hai dataset theo yêu cầu đồ án; mục tiêu nghiên cứu hướng này là ba dataset dễ tiếp cận.

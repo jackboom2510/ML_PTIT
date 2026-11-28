@@ -4,6 +4,8 @@ Bộ tài liệu phục vụ nhóm ba người nghiên cứu **Human Activity Re
 
 **Trạng thái ngày 27/11/2026:** đề tài là hướng đang nghiên cứu; phạm vi, dataset, mô hình, cách phân công và protocol cụ thể chưa được nhóm phê duyệt. Chưa tải/kiểm tra các bộ HAR, chưa huấn luyện, chưa có kết quả của nhóm. Không tự tiến hành thí nghiệm khi chưa được thống nhất.
 
+**Hướng đang so sánh thêm:** [Nghiên cứu sâu về phát hiện URL phishing trên nhiều bộ dữ liệu](research/2026-11-27-academic-phishing-da-bo-du-lieu.md) đối chiếu với HAR; đây là đề xuất mới, chưa quyết định thay đề tài, chưa tải dữ liệu hay chạy thực nghiệm.
+
 ## Bắt đầu tại đây
 
 1. [Bàn giao người/agent](docs/BAN-GIAO-AGENT.md) — trạng thái, quyết định mở, cách chuyển máy.
@@ -16,7 +18,7 @@ Bộ tài liệu phục vụ nhóm ba người nghiên cứu **Human Activity Re
 
 ## Cấu trúc
 
-- `research/`: nghiên cứu, tài liệu tham khảo, kế hoạch và glossary của HAR.
+- `research/`: nghiên cứu HAR và báo cáo so sánh hướng phishing, tài liệu tham khảo, kế hoạch và glossary.
 - [`suggests/`](suggests/README.md): các báo cáo gợi ý nhiều đề tài đã khảo sát trước đó.
 - `docs/`: bàn giao, kế hoạch phối hợp và mẫu ghi run.
 - `artifacts/`: công cụ HTML độc lập; dữ liệu nhập chỉ lưu cục bộ, không tự đồng bộ giữa thành viên.
