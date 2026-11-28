@@ -1,0 +1,9 @@
+# Phishing — tổng quát hóa giữa nhiều bộ dữ liệu
+
+Hướng đề xuất: nghiên cứu khả năng tổng quát hóa các mô hình ML phát hiện website lừa đảo trên nhiều bộ dữ liệu. MVP khuyến nghị sử dụng **URL-only**, trích cùng một bộ đặc trưng từ URL gốc; đây là đề xuất cho nhóm ba người, chưa được phê duyệt và chưa có thực nghiệm.
+
+- [Nghiên cứu sâu datasets, công trình và cross-evaluation](research/2026-11-27-academic-dataset-cross-evaluation.md): danh mục nguồn, giấy phép/nhãn cần xác minh, ma trận 3×3, leave-one-dataset-out, đánh giá và phân công gợi ý.
+- [Nghiên cứu ban đầu và đối chiếu HAR](research/2026-11-27-academic-phishing-da-bo-du-lieu.md): giữ để tra lại bối cảnh và nguồn trước đây.
+- [HAR](../HAR/README.md) và [chỉ mục chung](../README.md).
+
+Bộ đề xuất A/B/C là PhiUSIIL, URL-Phish v2 và CompPhish v4; chỉ thực hiện nếu sau khi được duyệt đã xác minh tệp, nhãn, license, overlap và số mẫu hai lớp. Không truy cập URL phishing hoặc thực thi HTML trong dữ liệu; không commit dữ liệu gốc, secrets hay output lớn. Đánh giá zero-shot không dùng dữ liệu hoặc nhãn target để fit/chọn model; target test phải không giao nhóm domain với source train/validation theo protocol đã khóa.

@@ -1,14 +1,16 @@
-# Hướng dẫn cho người và coding agent — HAR
+# Hướng dẫn cho người và coding agent — HAR và Phishing
 
 ## Đọc trước
 
-1. [Trạng thái và bàn giao](docs/BAN-GIAO-AGENT.md), [phân công](docs/PHAN-CONG-NHOM.md) và [mẫu bàn giao](docs/MAU-BAN-GIAO.md).
-2. [Nghiên cứu HAR](research/2026-11-27-academic-har-cam-bien-dien-thoai.md), [công trình/notebook](research/2026-11-27-cong-trinh-notebook-har.md) và [protocol đề xuất](research/2026-11-27-ke-hoach-har.md).
-3. [Tài liệu học phần cũ](nids_archive/docs/tai-lieu-giang-vien/README.md): để tra nội dung, không coi mọi tiêu chí từng assignment là tiêu chí đồ án.
+1. [Chỉ mục hai hướng](README.md), [HAR](HAR/README.md), [Phishing](Phishing/README.md) và [nghiên cứu phishing mới](Phishing/research/2026-11-27-academic-dataset-cross-evaluation.md).
+2. [Trạng thái và bàn giao](HAR/docs/BAN-GIAO-AGENT.md), [phân công](HAR/docs/PHAN-CONG-NHOM.md) và [mẫu bàn giao](HAR/docs/MAU-BAN-GIAO.md).
+3. [Nghiên cứu HAR](HAR/research/2026-11-27-academic-har-cam-bien-dien-thoai.md), [công trình/notebook](HAR/research/2026-11-27-cong-trinh-notebook-har.md) và [protocol đề xuất](HAR/research/2026-11-27-ke-hoach-har.md).
+4. [Tài liệu học phần cũ](nids_archive/docs/tai-lieu-giang-vien/README.md): để tra nội dung, không coi mọi tiêu chí từng assignment là tiêu chí đồ án.
 
 ## Phạm vi và an toàn
 
 - Đề tài HAR điện thoại là hướng đang nghiên cứu; UCI HAR, MotionSense, WISDM 2019 là **đề xuất**, chưa chốt; phân công, protocol và mô hình chưa phê duyệt. Nhóm ba người, mỗi người làm pipeline trọn vẹn cho phạm vi được giao, không mặc định mọi người chạy mọi model.
+- Với phishing: nghiên cứu URL-only và cross-dataset là đề xuất; kiểm quyền, nhãn, nguồn và overlap, tách domain; fit/chọn model trên source train/validation, khóa target test. Không truy cập URL độc hại hay chạy HTML.
 - Không tự tải dữ liệu, cài đặt, huấn luyện, thử nghiệm hoặc đánh giá cho tới khi nhóm thống nhất. Chưa có kết quả thực nghiệm của nhóm. Không bịa số liệu, quyền truy cập, tài nguyên hay tính khả dụng; trích kết quả tác giả kèm ngữ cảnh.
 - Khi dùng dữ liệu HAR: tách subject train/validation/test, không dùng subject ID làm đặc trưng; tránh window chồng lấn qua partition hoặc qua ranh giới phiên. Scaler, chọn đặc trưng và các bước học thống kê chỉ fit trên train của từng fold; không chọn model bằng test. Nhãn và đơn vị giữa dataset phải kiểm thực tế trước khi transfer.
 - Chỉ làm rõ ứng dụng gợi ý, không khẳng định phát hiện mọi hành vi, té ngã hoặc chẩn đoán y tế; cân nhắc quyền riêng tư và đồng thuận khi thu dữ liệu.

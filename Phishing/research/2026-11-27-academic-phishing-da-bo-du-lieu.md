@@ -100,7 +100,7 @@ Lặp group splits/seed nếu khả thi, báo mean và độ phân tán, kèm CI
 
 ## 5. So sánh với HAR đã nghiên cứu
 
-Tham khảo [tổng quan HAR](2026-11-27-academic-har-tong-quan-dataset-phuong-phap.md), [protocol HAR](2026-11-27-ke-hoach-har.md). So sánh này là đánh giá định tính theo phạm vi đề xuất, không phải đo thời gian/công sức thực tế.
+Tham khảo [tổng quan HAR](../../HAR/research/2026-11-27-academic-har-tong-quan-dataset-phuong-phap.md), [protocol HAR](../../HAR/research/2026-11-27-ke-hoach-har.md). So sánh này là đánh giá định tính theo phạm vi đề xuất, không phải đo thời gian/công sức thực tế.
 
 | Tiêu chí | Phishing URL / cross-dataset | HAR cảm biến điện thoại |
 |---|---|---|

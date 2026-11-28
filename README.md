@@ -1,28 +1,15 @@
-# Đồ án ML: nhận biết hoạt động từ cảm biến điện thoại
+# Đồ án ML: hai hướng nghiên cứu
 
-Bộ tài liệu phục vụ nhóm ba người nghiên cứu **Human Activity Recognition (HAR)** từ cảm biến điện thoại. Bài toán sử dụng dữ liệu chuỗi thời gian, không phải ảnh. Kết luận nghiên cứu: ML khả thi cho một số hoạt động được định nghĩa trước, trong điều kiện thu thập cụ thể; chưa chứng minh theo dõi tin cậy trong mọi tình huống.
+Repository có **hai thư mục dự án**, không phải hai Git repository riêng. Cả hai là hướng nghiên cứu cho nhóm ba người; phạm vi, dataset, mô hình và phân công chưa được nhóm/giảng viên chốt. Chưa tải dataset hay chạy thí nghiệm cho hai hướng.
 
-**Trạng thái ngày 27/11/2026:** đề tài là hướng đang nghiên cứu; phạm vi, dataset, mô hình, cách phân công và protocol cụ thể chưa được nhóm phê duyệt. Chưa tải/kiểm tra các bộ HAR, chưa huấn luyện, chưa có kết quả của nhóm. Không tự tiến hành thí nghiệm khi chưa được thống nhất.
+- [HAR/](HAR/README.md) — Human Activity Recognition bằng cảm biến điện thoại, chuỗi thời gian; nghiên cứu, kế hoạch, tài liệu nhóm và công cụ HTML.
+- [Phishing/](Phishing/README.md) — khả năng tổng quát hóa mô hình ML phát hiện website phishing trên nhiều dataset, trọng tâm URL-only và cross-dataset.
+- [suggests/](suggests/README.md) — các gợi ý đề tài đã khảo sát trước đây.
+- [nids_archive/](nids_archive/README.md) — snapshot NIDS và tài liệu học phần cũ; không xóa hay sửa tùy tiện. `IDS2025.xlsx` đã được track trước đây.
+- `.agents/skills/` — skill dùng chung, không có nghĩa sub-agent đã chạy.
 
-**Hướng đang so sánh thêm:** [Nghiên cứu sâu về phát hiện URL phishing trên nhiều bộ dữ liệu](research/2026-11-27-academic-phishing-da-bo-du-lieu.md) đối chiếu với HAR; đây là đề xuất mới, chưa quyết định thay đề tài, chưa tải dữ liệu hay chạy thực nghiệm.
+## Làm việc và bàn giao
 
-## Bắt đầu tại đây
+Đọc [AGENTS.md](AGENTS.md), sau đó vào README của hướng liên quan; [bàn giao HAR](HAR/docs/BAN-GIAO-AGENT.md) lưu lịch sử và trạng thái cũ. File chưa commit không có trong clone/pull trên máy khác; chuyển snapshot có kiểm hash/quyền nếu cần. Các công cụ HTML lưu dữ liệu cục bộ trong trình duyệt, không tự đồng bộ: nên xuất JSON/backup trước khi dùng đường dẫn mới hoặc chuyển máy.
 
-1. [Bàn giao người/agent](docs/BAN-GIAO-AGENT.md) — trạng thái, quyết định mở, cách chuyển máy.
-2. [Nghiên cứu chi tiết HAR](research/2026-11-27-academic-har-cam-bien-dien-thoai.md) — tính khả thi, ba nguồn, bằng chứng và rủi ro.
-3. [Tổng quan dataset và phương pháp HAR](research/2026-11-27-academic-har-tong-quan-dataset-phuong-phap.md) — mở rộng các bộ dữ liệu, so sánh công trình, đề xuất thí nghiệm và kế hoạch đọc cho nhóm.
-4. [Bài báo, notebook và dự án tương tự](research/2026-11-27-cong-trinh-notebook-har.md) — phân biệt bài báo với mã tham khảo, hạn chế của notebook.
-5. [Kế hoạch và giao thức đề xuất](research/2026-11-27-ke-hoach-har.md) — đánh giá theo người, tránh leakage, phân tích lỗi.
-6. [Phân công nhóm](docs/PHAN-CONG-NHOM.md) và [mẫu bàn giao](docs/MAU-BAN-GIAO.md) — dự thảo, chưa gán người.
-7. [Thuật ngữ](research/GLOSSARY.md); [các công cụ HTML](artifacts/README.md) nếu muốn ghi chú và lập kế hoạch.
-
-## Cấu trúc
-
-- `research/`: nghiên cứu HAR và báo cáo so sánh hướng phishing, tài liệu tham khảo, kế hoạch và glossary.
-- [`suggests/`](suggests/README.md): các báo cáo gợi ý nhiều đề tài đã khảo sát trước đó.
-- `docs/`: bàn giao, kế hoạch phối hợp và mẫu ghi run.
-- `artifacts/`: công cụ HTML độc lập; dữ liệu nhập chỉ lưu cục bộ, không tự đồng bộ giữa thành viên.
-- `nids_archive/`: toàn bộ nội dung cũ, bao gồm NIDS, các hướng nghiên cứu trước và tài liệu giảng viên. [Chỉ mục archive](nids_archive/README.md). Tệp `IDS2025.xlsx` đã được track từ trước, không phải dữ liệu HAR.
-- `.agents/skills/`: các skill dùng chung; không coi việc tồn tại skill là đã chạy skill hoặc sub-agent.
-
-Không commit/push khi chưa có yêu cầu. Người dùng sẽ tự cập nhật `.gitignore` sau; hiện chưa thay đổi file này. Dữ liệu, kết quả nặng, checkpoint và secrets không đưa thêm vào Git. Việc dịch chuyển file đã track làm Git hiện `deleted` tại đường dẫn cũ và `untracked` tại archive cho tới khi được stage; `.gitignore` **không tự loại các file đã track hay xóa lịch sử Git**.
+Không tự commit/push, tải dataset hay chạy model khi chưa được yêu cầu/thống nhất. Không đưa secrets, dữ liệu lớn, checkpoint hoặc kết quả nặng vào Git. `.gitignore` không được thay đổi trong lần tổ chức này; ignore không xóa file đã track hoặc lịch sử Git.
