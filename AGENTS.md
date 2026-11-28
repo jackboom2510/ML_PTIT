@@ -1,5 +1,9 @@
 # Hướng dẫn cho người và coding agent — HAR và Phishing
 
+## Tên repository
+
+- Repository GitHub đã đổi tên thành **`jackboom2510/ML_PTIT`** (https://github.com/jackboom2510/ML_PTIT); dùng tên này trong tài liệu và liên kết mới. Tên thư mục checkout cục bộ hoặc tên branch có thể vẫn mang tên cũ, không tự đổi chúng.
+
 ## Đọc trước
 
 1. [Chỉ mục hai hướng](README.md), [HAR](HAR/README.md), [Phishing](Phishing/README.md) và [nghiên cứu phishing mới](Phishing/research/2026-11-27-academic-dataset-cross-evaluation.md).

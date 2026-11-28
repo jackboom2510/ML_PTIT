@@ -4,6 +4,7 @@ Hướng đề xuất: nghiên cứu khả năng tổng quát hóa các mô hìn
 
 - [Phân công pipeline và lựa chọn mô hình](docs/PHAN-CONG-VA-MO-HINH.md): mỗi thành viên làm hai ML học phần và một model phụ qua pipeline đầy đủ trên ba nguồn; tài liệu và notebook gắn theo từng người.
 - [Nghiên cứu phương pháp và tài liệu training](research/2026-11-27-academic-mo-hinh-va-training.md): bài công bố, notebook, giới hạn và cách áp dụng cho LR, RF, SVM, EBM, XGBoost, CNN.
+- [Các artifact nghiên cứu sâu từng bài](research/paper-deep-dives/README.md): phương pháp, dữ liệu, kết quả, phê bình và cách áp dụng theo từng công trình.
 - [Nghiên cứu sâu datasets, công trình và cross-evaluation](research/2026-11-27-academic-dataset-cross-evaluation.md): danh mục nguồn, giấy phép/nhãn cần xác minh, ma trận 3×3, leave-one-dataset-out và đánh giá.
 - [Nghiên cứu ban đầu và đối chiếu HAR](research/2026-11-27-academic-phishing-da-bo-du-lieu.md): giữ để tra lại bối cảnh và nguồn trước đây.
 - [HAR](../HAR/README.md) và [chỉ mục chung](../README.md).
