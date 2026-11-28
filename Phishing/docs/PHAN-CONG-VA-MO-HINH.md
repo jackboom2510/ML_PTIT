@@ -4,7 +4,7 @@
 
 ## 1. Phân công đề xuất: mỗi người hai ML học phần + một mô hình phụ
 
-A = PhiUSIIL, B = URL-Phish v2, C = CompPhish v4: đây là **ứng viên**, chỉ dùng khi kiểm được URL, hai lớp, license, mapping nhãn và đủ mẫu sau audit. Hiểu yêu cầu là **mỗi người** chạy hai ML trong học phần và một mô hình phụ (ML hoặc DL), không chỉ ba model cho cả nhóm. Chưa gán tên, chưa chốt mô hình; chọn tên trong nhóm sau khi được duyệt. [Báo cáo research và giới hạn từng nguồn](../research/2026-11-27-academic-mo-hinh-va-training.md). [Artifact nghiên cứu sâu từng bài](../research/paper-deep-dives/README.md).
+A = PhiUSIIL, B = URL-Phish v2, C = CompPhish v4: đây là **ứng viên**, chỉ dùng khi kiểm được URL, hai lớp, license, mapping nhãn và đủ mẫu sau audit. Hiểu yêu cầu là **mỗi người** chạy hai ML trong học phần và một mô hình phụ (ML hoặc DL), không chỉ ba model cho cả nhóm. Chưa gán tên, chưa chốt mô hình; chọn tên trong nhóm sau khi được duyệt. [Báo cáo research và giới hạn từng nguồn](../research/2026-11-27-academic-mo-hinh-va-training.md). [Thư viện artifact HTML nghiên cứu sâu từng bài](../research/artifacts/index.html).
 
 | Thành viên | Hai ML chính trong assignment | Mô hình phụ (ML hoặc DL) | Toàn bộ công việc và tài liệu gắn với mô hình |
 |---|---|---|---|

@@ -4,7 +4,7 @@
 
 ## Câu hỏi, dữ liệu và protocol
 
-Tác giả hỏi feature quan trọng và chiều đóng góp SHAP có thay đổi giữa nguồn, XGBoost có chuyển nguồn được không, và việc trộn dữ liệu có cải thiện không. D1 (số lượng mô tả 88.647 benign, 30.647 phishing) và D2 (9.716 benign, 9.715 phishing) có schema khác, gồm cả URL, domain, nội dung hoặc dịch vụ ngoài tùy dataset. Chỉ 20 feature được đối chiếu thủ công là chung; trong đó có cả `url_google_index` và `qty_redirects`, nên **20 feature này không thuần URL-only**. Median imputation được mô tả, nhưng đoạn đã đọc không chỉ rõ median fit sau split; không giả định là leak hay an toàn. SMOTE được báo chỉ áp dụng train D1; split được nêu là 70/30. [Bài gốc §§3.1–3.2](https://arxiv.org/html/2411.09813v2#S3).
+Tác giả hỏi feature quan trọng và chiều đóng góp SHAP có thay đổi giữa nguồn, XGBoost có chuyển nguồn được không, và việc trộn dữ liệu có cải thiện không. D1 và D2 (9.716 benign, 9.715 phishing) có schema khác, gồm cả URL, domain, nội dung hoặc dịch vụ ngoài tùy dataset. **Đính chính sau khi đọc sâu:** §3.1.1 của bài ghi D1 có 88.647 dòng gồm 58.000 benign và 30.647 phishing, nhưng §3.1.4 lại ghi 88.647 benign và 30.647 phishing; không thể xác định số đúng nếu chưa đối chiếu dữ liệu gốc. Bản trước của ghi chú đã trình bày số ở §3.1.4 như chắc chắn và bỏ sót mâu thuẫn này. Chỉ 20 feature được đối chiếu thủ công là chung; trong đó có cả `url_google_index` và `qty_redirects`, nên **20 feature này không thuần URL-only**. Median imputation được mô tả, nhưng đoạn đã đọc không chỉ rõ median fit sau split; không giả định là leak hay an toàn. SMOTE được báo chỉ áp dụng train D1; split được nêu là 70/30. [Bài gốc §§3.1–3.2](https://arxiv.org/html/2411.09813v2#S3).
 
 ## Mô hình, kết quả và cách hiểu
 
