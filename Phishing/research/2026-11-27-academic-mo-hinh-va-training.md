@@ -6,7 +6,7 @@ Quy ước nguồn: **[bài báo]** là phương pháp công bố; **[mã tác g
 
 ## Các bài đọc sâu theo mô hình
 
-Xem [chỉ mục artifact từng paper](paper-deep-dives/README.md) để đọc thiết kế, kết quả, hạn chế và cách áp dụng; một số chỉ được phân tích từ abstract vì thiếu toàn văn.
+Xem [thư viện HTML tương tác](artifacts/index.html) để đọc từng paper, thiết kế, kết quả, hạn chế và cách áp dụng; một số chỉ được phân tích từ abstract vì thiếu toàn văn. [Ghi chú Markdown trước đây](paper-deep-dives/README.md) được giữ để đối chiếu.
 
 ## 1. Kết quả sơ bộ và phạm vi
 
