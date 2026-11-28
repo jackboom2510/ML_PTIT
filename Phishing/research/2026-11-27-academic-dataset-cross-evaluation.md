@@ -99,7 +99,7 @@ Theo [dataset card PhreshPhish](https://huggingface.co/datasets/phreshphish/phre
 
 **Mở rộng D — an toàn/giải thích.** Đặt ngưỡng trên source validation, xem FPR/precision và coverage–risk trên target; optional SHAP/permutation. FPR target có thể vượt mục tiêu; không điều chỉnh ngưỡng bằng nhãn target nếu đang tuyên bố zero-shot. Hướng cao hơn như UDA, multi-modal, transformer hay LLM chỉ sau baseline, yêu cầu nguồn lực/quyền và thời gian; đưa vào future work nếu thiếu.
 
-**Nhóm ba người — điều chỉnh theo yêu cầu:** mỗi người làm **pipeline đầy đủ** cho một model trên cả ba dataset theo cùng manifest, split và metric; ví dụ RF, XGBoost, character-CNN cơ bản. Từng người tự kiểm dữ liệu, train/tune A/B/C, đánh giá ma trận 3×3, phân tích và bàn giao; review chéo, không chia silo theo khâu. LR là baseline chung, mỗi người tái lập ít nhất một run. Xem [phân công và lựa chọn mô hình](../docs/PHAN-CONG-VA-MO-HINH.md) để biết khối lượng, protocol, hướng cải thiện CNN và giới hạn công bằng. Chưa gán tên, chưa duyệt và chưa đo RAM, GPU, thời gian hoặc chi phí.
+**Nhóm ba người — điều chỉnh theo yêu cầu:** mỗi người làm **pipeline đầy đủ cho hai ML học phần và một model phụ**, trên ba dataset theo cùng manifest, split và metric. Các mô hình học phần đề xuất là LR/RF/SVM; phụ là EBM, XGBoost hoặc character-CNN theo từng người. Mỗi người tự kiểm dữ liệu, train/tune A/B/C, đánh giá 3×3 cho từng model, phân tích và bàn giao; review chéo, không chia silo theo khâu. Xem [phân công](../docs/PHAN-CONG-VA-MO-HINH.md) và [nghiên cứu paper, notebook training](2026-11-27-academic-mo-hinh-va-training.md) để biết khối lượng, nguồn và giới hạn. Chưa gán tên, chưa duyệt và chưa đo tài nguyên.
 
 ## 6. Danh sách việc cần xác nhận
 

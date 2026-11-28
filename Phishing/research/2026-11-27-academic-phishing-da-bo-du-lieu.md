@@ -118,7 +118,7 @@ Tham khảo [tổng quan HAR](../../HAR/research/2026-11-27-academic-har-tong-qu
 
 ## 6. Lộ trình và phân công tham khảo
 
-Chưa gán người, lịch hay quyết định. Phần phân công được cập nhật theo yêu cầu: **mỗi người thực hiện pipeline trọn vẹn cho model được nhận trên cả ba nguồn**, theo [phân công và quy chuẩn mới](../docs/PHAN-CONG-VA-MO-HINH.md); bản lộ trình hai nguồn dưới đây giữ lại làm bối cảnh ban đầu.
+Chưa gán người, lịch hay quyết định. Phần phân công được cập nhật theo yêu cầu: **mỗi người thực hiện pipeline trọn vẹn cho hai ML học phần và một mô hình phụ trên cả ba nguồn**, theo [phân công và quy chuẩn mới](../docs/PHAN-CONG-VA-MO-HINH.md); bản lộ trình hai nguồn dưới đây giữ lại làm bối cảnh ban đầu.
 
 1. **Cổng khả thi:** xin ý kiến giảng viên về đổi bộ/tên URL; kiểm tải PhiUSIIL và URL-Phish v2, license, URL/label, số hai lớp; audit overlap ban đầu và quyết định go/no-go. Nếu v2 không có quyền/không tải được: kiểm LegitPhish hoặc PhishVN, không tuyên bố khả thi trước khi kiểm; nếu không có cặp raw URL thì nghiên cứu trong từng bộ và ghi không đo transfer.
 2. **MVP:** thống nhất parser/tests/định nghĩa, group split và ma trận đánh giá; LR, DT, RF + majority; hai chiều A↔B, F1/recall/FPR/PR-AUC và lỗi. Lưu config, seed, manifest, môi trường, bảng kết quả, không commit dữ liệu nặng.
