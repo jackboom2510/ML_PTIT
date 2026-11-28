@@ -2,7 +2,8 @@
 
 Hướng đề xuất: nghiên cứu khả năng tổng quát hóa các mô hình ML phát hiện website lừa đảo trên nhiều bộ dữ liệu. MVP khuyến nghị sử dụng **URL-only**, trích cùng một bộ đặc trưng từ URL gốc; đây là đề xuất cho nhóm ba người, chưa được phê duyệt và chưa có thực nghiệm.
 
-- [Nghiên cứu sâu datasets, công trình và cross-evaluation](research/2026-11-27-academic-dataset-cross-evaluation.md): danh mục nguồn, giấy phép/nhãn cần xác minh, ma trận 3×3, leave-one-dataset-out, đánh giá và phân công gợi ý.
+- [Phân công pipeline và lựa chọn mô hình](docs/PHAN-CONG-VA-MO-HINH.md): mỗi thành viên làm pipeline đầy đủ trên ba nguồn; đề xuất RF, XGBoost, CNN cơ bản và hướng cải thiện DL.
+- [Nghiên cứu sâu datasets, công trình và cross-evaluation](research/2026-11-27-academic-dataset-cross-evaluation.md): danh mục nguồn, giấy phép/nhãn cần xác minh, ma trận 3×3, leave-one-dataset-out và đánh giá.
 - [Nghiên cứu ban đầu và đối chiếu HAR](research/2026-11-27-academic-phishing-da-bo-du-lieu.md): giữ để tra lại bối cảnh và nguồn trước đây.
 - [HAR](../HAR/README.md) và [chỉ mục chung](../README.md).
 

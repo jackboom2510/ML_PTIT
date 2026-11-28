@@ -10,7 +10,7 @@
 ## Phạm vi và an toàn
 
 - Đề tài HAR điện thoại là hướng đang nghiên cứu; UCI HAR, MotionSense, WISDM 2019 là **đề xuất**, chưa chốt; phân công, protocol và mô hình chưa phê duyệt. Nhóm ba người, mỗi người làm pipeline trọn vẹn cho phạm vi được giao, không mặc định mọi người chạy mọi model.
-- Với phishing: nghiên cứu URL-only và cross-dataset là đề xuất; kiểm quyền, nhãn, nguồn và overlap, tách domain; fit/chọn model trên source train/validation, khóa target test. Không truy cập URL độc hại hay chạy HTML.
+- Với phishing: [phân công](Phishing/docs/PHAN-CONG-VA-MO-HINH.md) yêu cầu mỗi người làm pipeline đầy đủ trên ba nguồn cho model của mình, theo cùng protocol; không chia người theo khâu. URL-only và cross-dataset là đề xuất; kiểm quyền, nhãn, nguồn và overlap, tách domain; fit/chọn model trên source train/validation, khóa target test. Không truy cập URL độc hại hay chạy HTML.
 - Không tự tải dữ liệu, cài đặt, huấn luyện, thử nghiệm hoặc đánh giá cho tới khi nhóm thống nhất. Chưa có kết quả thực nghiệm của nhóm. Không bịa số liệu, quyền truy cập, tài nguyên hay tính khả dụng; trích kết quả tác giả kèm ngữ cảnh.
 - Khi dùng dữ liệu HAR: tách subject train/validation/test, không dùng subject ID làm đặc trưng; tránh window chồng lấn qua partition hoặc qua ranh giới phiên. Scaler, chọn đặc trưng và các bước học thống kê chỉ fit trên train của từng fold; không chọn model bằng test. Nhãn và đơn vị giữa dataset phải kiểm thực tế trước khi transfer.
 - Chỉ làm rõ ứng dụng gợi ý, không khẳng định phát hiện mọi hành vi, té ngã hoặc chẩn đoán y tế; cân nhắc quyền riêng tư và đồng thuận khi thu dữ liệu.
