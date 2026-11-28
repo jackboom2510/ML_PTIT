@@ -118,11 +118,11 @@ Tham khảo [tổng quan HAR](../../HAR/research/2026-11-27-academic-har-tong-qu
 
 ## 6. Lộ trình và phân công tham khảo
 
-Chưa gán người, lịch hay quyết định; mỗi người nên hiểu pipeline trọn vẹn và kiểm chéo cho người khác.
+Chưa gán người, lịch hay quyết định. Phần phân công được cập nhật theo yêu cầu: **mỗi người thực hiện pipeline trọn vẹn cho model được nhận trên cả ba nguồn**, theo [phân công và quy chuẩn mới](../docs/PHAN-CONG-VA-MO-HINH.md); bản lộ trình hai nguồn dưới đây giữ lại làm bối cảnh ban đầu.
 
 1. **Cổng khả thi:** xin ý kiến giảng viên về đổi bộ/tên URL; kiểm tải PhiUSIIL và URL-Phish v2, license, URL/label, số hai lớp; audit overlap ban đầu và quyết định go/no-go. Nếu v2 không có quyền/không tải được: kiểm LegitPhish hoặc PhishVN, không tuyên bố khả thi trước khi kiểm; nếu không có cặp raw URL thì nghiên cứu trong từng bộ và ghi không đo transfer.
 2. **MVP:** thống nhất parser/tests/định nghĩa, group split và ma trận đánh giá; LR, DT, RF + majority; hai chiều A↔B, F1/recall/FPR/PR-AUC và lỗi. Lưu config, seed, manifest, môi trường, bảng kết quả, không commit dữ liệu nặng.
-3. **Mở rộng vừa sức:** feature selection theo train-fold, format ablation, group bootstrap, SHAP trên mẫu; thêm C nếu còn thời gian và provenance cho phép. Một người có thể phụ trách data/audit, một người modeling/evaluation, một người XAI/báo cáo/demo, nhưng nên review và tái chạy chéo, tránh tách silo.
+3. **Mở rộng vừa sức:** feature selection theo train-fold, format ablation, group bootstrap, SHAP trên mẫu. Theo kế hoạch cập nhật, mỗi người làm đầy đủ pipeline trên A/B/C cho model của mình; audit, phân tích và báo cáo đều là phần của từng pipeline, với review/tái chạy chéo thay vì chia silo theo khâu. Đối với phiên bản lịch sử hai nguồn, xem [quy chuẩn ba nguồn mới](../docs/PHAN-CONG-VA-MO-HINH.md).
 4. **Demo tùy chọn:** mô hình đã khóa + offline URL parser, không mở URL hay gửi đến API; giao diện nói rõ “chỉ dự đoán theo mẫu, không bảo đảm an toàn”. Không lưu URL đầu vào mặc định; giới hạn độ dài đầu vào, escape khi hiển thị. Không hứa mức tin cậy vận hành, cảnh báo thật hay thay thế bảo vệ trình duyệt.
 
 ## 7. Nguồn, độ tin cậy và điểm cần xác minh
