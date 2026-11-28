@@ -11,6 +11,10 @@
 3. [Nghiên cứu HAR](HAR/research/2026-11-27-academic-har-cam-bien-dien-thoai.md), [công trình/notebook](HAR/research/2026-11-27-cong-trinh-notebook-har.md) và [protocol đề xuất](HAR/research/2026-11-27-ke-hoach-har.md).
 4. [Tài liệu học phần cũ](nids_archive/docs/tai-lieu-giang-vien/README.md): để tra nội dung, không coi mọi tiêu chí từng assignment là tiêu chí đồ án.
 
+## Quyền tiếp cận tài liệu
+
+- Ưu tiên tài liệu gốc hoặc bản tác giả hợp pháp mà người dùng và thành viên nhóm có thể đọc công khai. Ghi rõ bản toàn văn, chỉ abstract, cần quyền/đăng nhập hoặc chưa kiểm chứng; không coi quyền của agent là quyền của người dùng. Nếu không có toàn văn công khai, nói rõ giới hạn và đưa nguồn mở liên quan, không trình bày như thay thế cùng một bài.
+
 ## Phạm vi và an toàn
 
 - Đề tài HAR điện thoại là hướng đang nghiên cứu; UCI HAR, MotionSense, WISDM 2019 là **đề xuất**, chưa chốt; phân công, protocol và mô hình chưa phê duyệt. Nhóm ba người, mỗi người làm pipeline trọn vẹn cho phạm vi được giao, không mặc định mọi người chạy mọi model.

@@ -9,3 +9,11 @@
 button.bar-row{width:100%;border:0;background:transparent;padding:3px 2px;text-align:left;cursor:pointer;font-family:inherit}button.bar-row:hover,button.bar-row[aria-pressed=true]{background:#e7eee3}button.bar-row[aria-pressed=true] .bar-label{color:#325641;font-weight:800}
 
 .original-title{max-width:660px;color:#a1aa9f;font-size:10px;line-height:1.7;margin:14px 0 0}.original-title span{color:#c28a70;padding:0 3px}
+
+/* Font đi kèm hỗ trợ đầy đủ dấu tiếng Việt, không phụ thuộc font cài trên máy. */
+@font-face{font-family:'Atlas Sans';src:url('fonts/NotoSans-VF.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Atlas Serif';src:url('fonts/NotoSerif-VF.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+:root{--sans:'Atlas Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Atlas Serif',Georgia,serif}
+.reading-scope{padding:16px 19px;background:#f2f5ee;border-left:3px solid #9aaf99;font-size:13px;color:#52675a;line-height:1.8}
+.reading-parts{margin-top:27px}.reading-part{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:23px 0;border-top:1px solid var(--line)}.reading-number{font:400 22px var(--serif);color:#c98f75}.reading-part h3{font-size:16px;line-height:1.5;color:#344b3c;margin:0 0 9px}.reading-part p{font-size:14px;line-height:1.9;color:#526158;margin:0 0 10px}.reading-part a,.repo-note a{font-size:12px;color:#a65c43;font-weight:700;text-decoration:none}.reading-part a:hover,.repo-note a:hover{text-decoration:underline}.repo-note{background:#f5f7f1;border:1px solid #e0e7db;padding:20px 22px;margin-top:15px}.repo-note p{font-size:13px;line-height:1.8;color:#526158;margin:8px 0 0}.repo-note strong{font-size:13px;color:#405849}
+@media(max-width:640px){.reading-part{grid-template-columns:30px minmax(0,1fr);gap:10px}.reading-part p{font-size:14px}}
