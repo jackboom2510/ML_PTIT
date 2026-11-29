@@ -84,3 +84,6 @@ button.bar-row{width:100%;border:0;background:transparent;padding:3px 2px;text-a
 
 /* Mia review: transparent findings, additive tab */
 .review-finding{border:1px solid #e1e6dd;border-left:4px solid #c88469;border-radius:5px;padding:18px 20px;margin:18px 0;background:#fafbf7}.review-finding-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8c543f;font-size:.75rem;font-weight:700}.review-finding h4{font:600 1.08rem var(--serif);margin:12px 0}.review-finding p{font-size:.9rem;line-height:1.75;margin:10px 0}.review-finding a{overflow-wrap:anywhere}@media(max-width:680px){.review-finding{padding:15px}.review-finding-head{display:block}.review-finding-head span{display:block}}
+
+/* Dataset catalogue: wide table remains keyboard-scrollable on small screens. */
+.catalog-table{min-width:1250px}.catalog-table caption{text-align:left;color:#607267;font-size:.85rem;padding:0 0 12px}.catalog-table td,.catalog-table th{overflow-wrap:anywhere}.catalog-table tbody th{width:15%}.catalog-table td:nth-child(2){width:16%}.catalog-table td:nth-child(6){width:25%}.catalog-table small{color:#64756a}.catalog-sources{display:block;margin-top:10px;font-size:.82rem}.table-scroll:focus-visible{outline:3px solid #cf755b;outline-offset:3px}
