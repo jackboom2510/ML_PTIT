@@ -1,9 +1,11 @@
 """Build local, static research artifacts. No datasets or external runtime dependencies."""
 from pathlib import Path
 from html import escape
+from hashlib import sha256
 from reading_notes import NOTES
 import mia_deepdive
 import mia_datasets
+import mia_review
 import dataset_atlas
 
 ROOT = Path(__file__).parent
@@ -103,8 +105,9 @@ ACCESS = {
 
 def a(text): return escape(str(text), quote=True)
 def shell(title, body, klass=''):
+    css_version = sha256((ROOT / 'assets/style.css').read_bytes()).hexdigest()[:12]
     return f'''<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>{a(title)} · Research Atlas</title><link rel="stylesheet" href="assets/style.css"><script defer src="assets/app.js"></script></head><body class="{a(klass)}"><a class="skip" href="#content">Chuyển đến nội dung</a>{body}</body></html>'''
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>{a(title)} · Research Atlas</title><link rel="stylesheet" href="assets/style.css?v={css_version}"><script defer src="assets/app.js"></script></head><body class="{a(klass)}"><a class="skip" href="#content">Chuyển đến nội dung</a>{body}</body></html>'''
 
 def header():
     return '''<header class="topbar"><a class="brand" href="index.html" aria-label="Research Atlas, trang chủ"><span class="brand-mark">R<span>✳</span></span><span>RESEARCH <b>ATLAS</b></span></a><div class="top-right"><span class="top-label">ML_PTIT <span>/</span> PHISHING</span><a class="top-link" href="https://github.com/jackboom2510/ML_PTIT/blob/main/Phishing/README.md">Về dự án <span>↗</span></a></div></header>'''
@@ -143,5 +146,6 @@ if __name__=='__main__':
     for i,p in enumerate(P): build_paper(i,p)
     (ROOT/'01-mia-doc-sau.html').write_text(mia_deepdive.render(shell, header), encoding='utf-8')
     (ROOT/'01-mia-datasets.html').write_text(mia_datasets.render(shell, header), encoding='utf-8')
+    (ROOT/'01-mia-phan-bien.html').write_text(mia_review.render(shell, header), encoding='utf-8')
     (ROOT/'dataset-atlas.html').write_text(dataset_atlas.render(shell, header), encoding='utf-8')
     print(f'Built {len(P)} research artifacts, index, Mia tabs and dataset atlas.')

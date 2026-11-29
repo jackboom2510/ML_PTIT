@@ -21,7 +21,7 @@ def e(t): return escape(str(t), quote=True)
 def cite(*ids): return ' '.join(f'<a href="#src-{e(i)}">[{e(i)}]</a>' for i in ids)
 
 def tabs(active):
-    tabs = [('overview','01-mia.html','Tổng quan'),('pages','01-mia-doc-sau.html','Đọc bài báo'),('datasets','01-mia-datasets.html','So sánh dataset')]
+    tabs = [('overview','01-mia.html','Tổng quan'),('pages','01-mia-doc-sau.html','Đọc bài báo'),('datasets','01-mia-datasets.html','So sánh dataset'),('review','01-mia-phan-bien.html','Phản biện') ]
     return '<nav class="mia-tabs" aria-label="Các tab bài nghiên cứu Mia">'+''.join(f'<a href="{url}"'+(' aria-current="page"' if k==active else '')+f'>{e(label)}</a>' for k,url,label in tabs)+'<a href="dataset-atlas.html">Đối chiếu 09 bài ↗</a></nav>'
 
 # Possible reasons are explicitly labelled as hypotheses, not statements by Mia.
