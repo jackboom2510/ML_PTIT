@@ -17,3 +17,67 @@ button.bar-row{width:100%;border:0;background:transparent;padding:3px 2px;text-a
 .reading-scope{padding:16px 19px;background:#f2f5ee;border-left:3px solid #9aaf99;font-size:13px;color:#52675a;line-height:1.8}
 .reading-parts{margin-top:27px}.reading-part{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:23px 0;border-top:1px solid var(--line)}.reading-number{font:400 22px var(--serif);color:#c98f75}.reading-part h3{font-size:16px;line-height:1.5;color:#344b3c;margin:0 0 9px}.reading-part p{font-size:14px;line-height:1.9;color:#526158;margin:0 0 10px}.reading-part a,.repo-note a{font-size:12px;color:#a65c43;font-weight:700;text-decoration:none}.reading-part a:hover,.repo-note a:hover{text-decoration:underline}.repo-note{background:#f5f7f1;border:1px solid #e0e7db;padding:20px 22px;margin-top:15px}.repo-note p{font-size:13px;line-height:1.8;color:#526158;margin:8px 0 0}.repo-note strong{font-size:13px;color:#405849}
 @media(max-width:640px){.reading-part{grid-template-columns:30px minmax(0,1fr);gap:10px}.reading-part p{font-size:14px}}
+
+/* Mia: detailed research reading companion */
+.mia-deep { background:#f7f5f0; color:#292d2a; padding:0 24px 70px; }
+.mia-wrap { max-width:1060px; margin:auto; }
+.mia-breadcrumb { padding:24px 0; font-size:.84rem; color:#6c766f; }
+.mia-breadcrumb a,.mia-sources a,.mia-page-top a,.deep-link a { color:#9d4a32; text-decoration:underline; text-underline-offset:3px; }
+.mia-intro { padding:42px 0 30px; border-bottom:1px solid #dcded6; }
+.mia-intro h1 { font-family:Georgia,serif; font-size:clamp(2.3rem,5vw,4.3rem); line-height:1.08; letter-spacing:-.035em; margin:18px 0 24px; }
+.mia-intro em { color:#b4593e; font-weight:normal; }
+.mia-lead { font-size:1.17rem; max-width:720px; line-height:1.75; }
+.mia-intro .reading-scope { max-width:900px; line-height:1.65; margin-top:28px; }
+.mia-jump { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:24px; }
+.mia-jump span { font-size:.7rem; letter-spacing:.12em; font-weight:bold; margin-right:8px; }
+.mia-jump a { display:inline-block; background:#fff; border:1px solid #dedfd7; border-radius:5px; padding:8px 12px; font-size:.8rem; text-decoration:none; color:#36443b; }
+.mia-jump a:hover,.mia-jump a:focus-visible { background:#344e41; color:white; }
+.mia-takeaways,.mia-research { padding:30px; margin:28px 0; background:#e8eee7; border-radius:8px; line-height:1.75; }
+.mia-takeaways h2,.mia-research h2,.mia-page h2 { font-family:Georgia,serif; font-size:1.8rem; margin:8px 0 20px; }
+.mia-takeaways p + p { margin-top:14px; }
+.mia-page { background:#fff; padding:32px; margin:20px 0; border:1px solid #e1e2db; border-radius:8px; scroll-margin-top:20px; }
+.mia-page-top { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:.8rem; }
+.mia-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.mia-grid > div { padding:20px; background:#f8f8f4; border-radius:5px; }
+.mia-grid h3 { font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:#3d6953; margin:0 0 10px; }
+.mia-grid p { font-size:.95rem; line-height:1.75; margin:0; }
+.mia-grid .mia-limit { background:#f9eee9; }
+.mia-grid .mia-limit h3 { color:#a14e36; }
+.mia-research { background:#fff; border:1px solid #e1e2db; scroll-margin-top:20px; }
+.mia-research ol { padding-left:22px; }
+.mia-research li { margin-bottom:12px; }
+.mia-research p { margin-top:16px; }
+.mia-sources li { overflow-wrap:anywhere; }
+.deep-link { background:#edf3ed; padding:15px; margin:18px 0; border-left:3px solid #3d6953; }
+@media(max-width:680px) { .mia-deep { padding-left:16px; padding-right:16px; } .mia-grid { grid-template-columns:1fr; } .mia-page,.mia-research,.mia-takeaways { padding:22px; } }
+
+/* Accessible page tabs and comparative dataset research */
+.mia-tabs { display:flex; gap:4px; flex-wrap:wrap; border-bottom:1px solid #d8dfd5; margin:0 0 4px; }
+.mia-tabs a { display:inline-block; padding:12px 17px; font-size:13px; font-weight:700; color:#607267; text-decoration:none; border-bottom:3px solid transparent; }
+.mia-tabs a[aria-current=page] { color:#a24c33; border-bottom-color:#b95e40; }
+.mia-tabs a:hover,.mia-tabs a:focus-visible { color:#a24c33; background:#f5eee9; }
+.detail-page > .mia-tabs { margin-left:clamp(20px,5vw,80px); margin-right:clamp(20px,5vw,80px); }
+.table-scroll { overflow-x:auto; margin:22px 0; }
+.dataset-table { border-collapse:collapse; width:100%; min-width:750px; font-size:13px; line-height:1.7; }
+.dataset-table th,.dataset-table td { border:1px solid #e0e6de; padding:14px; vertical-align:top; text-align:left; }
+.dataset-table thead th { background:#eaf0e8; color:#345440; }
+.dataset-table tbody th { background:#f6f8f3; width:15%; }
+.dataset-table a,.dataset-card a,.mia-research a { color:#a14e36; text-underline-offset:2px; }
+.dataset-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.dataset-metrics div { padding:18px; background:#eaf0e8; border-radius:5px; }
+.dataset-metrics strong,.dataset-metrics span { display:block; }
+.dataset-metrics strong { font:700 1.6rem var(--serif); color:#385a43; }
+.dataset-metrics span { font-size:.78rem; line-height:1.5; color:#5d6d62; }
+.dataset-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:24px; }
+.dataset-card { border:1px solid #e0e5dc; border-radius:6px; padding:21px; background:#fafbf8; }
+.dataset-card-head { display:flex; flex-direction:column; gap:5px; color:#728277; font-size:.69rem; font-weight:700; letter-spacing:.04em; }
+.dataset-card-head span:first-child { color:#a7563c; }
+.dataset-card h3 { font:700 1.15rem var(--serif); margin:12px 0; color:#2c4635; }
+.dataset-card p { font-size:.9rem; line-height:1.75; }
+.dataset-card details { border-top:1px solid #e0e5dc; margin-top:12px; padding-top:12px; }
+.dataset-card summary { cursor:pointer; color:#3e674c; font-size:.85rem; font-weight:700; }
+.dataset-card summary:focus-visible { outline:2px solid #a14e36; outline-offset:4px; }
+@media(max-width:680px) { .dataset-list { grid-template-columns:1fr; } .dataset-metrics { grid-template-columns:1fr; } .mia-tabs a { padding:10px; font-size:12px; } }
+
+/* Cross-paper dataset atlas */
+.cross-papers{display:grid;gap:18px}.cross-paper{border:1px solid #e0e6de;border-radius:8px;padding:24px;background:#fff}.cross-paper h3{font:600 1.24rem var(--serif);margin:12px 0 20px}.cross-head{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:.75rem;font-weight:700;color:#647a68}.cross-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cross-columns>div{background:#f6f8f3;border-radius:5px;padding:16px}.cross-columns>div.cross-limit{background:#f9eee9}.cross-columns h4{color:#3d6953;margin:0;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}.cross-columns p{font-size:.87rem;line-height:1.75;margin:9px 0 0;overflow-wrap:anywhere}.cross-columns .cross-limit h4{color:#a14e36}@media(max-width:680px){.cross-paper{padding:17px}.cross-columns{grid-template-columns:1fr}}
