@@ -1,0 +1,7 @@
+# Nguồn và phạm vi tích hợp
+
+- Nguồn: [academic-research-skills / academic-paper-reviewer](https://github.com/Imbad0202/academic-research-skills/tree/2ca37dc0feced1c915b0224027fb5acc399ad8f2/academic-paper-reviewer), tác giả Cheng-I Wu và các contributor.
+- Snapshot upstream: `2ca37dc0feced1c915b0224027fb5acc399ad8f2`. Các file trong thư mục skill được sao chép nguyên trạng; `LICENSE` và `UPSTREAM.md` được bổ sung tại đây.
+- Giấy phép upstream: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), bản đầy đủ tại [LICENSE](LICENSE). Chỉ sử dụng, phân phối theo các điều kiện ghi công và phi thương mại của giấy phép; kiểm tra quyền bổ sung nếu có mục đích thương mại.
+- Đây là bản sao **thư mục skill**, không phải toàn bộ plugin. Skill tham chiếu các thư mục ngoài upstream như `shared/`, `scripts/` và các skill khác; những phụ thuộc đó chưa được đưa vào repository. Một số workflow/validator do đó không thể chạy đầy đủ từ bản sao này. Tham chiếu trong tài liệu gốc là tương đối với repository upstream, không phải đường dẫn hiện có trong dự án này.
+- Các cơ chế điều phối, gọi subagent, plugin hook, cross-model và slash command phụ thuộc môi trường agent. Chưa kiểm thử tích hợp trên Arena hay Claude Code; việc đưa `SKILL.md` vào `.agents/skills/` không bảo đảm mọi nền tảng tự đăng ký `/academic-paper-reviewer`. Không tự gửi manuscript tới dịch vụ ngoài nếu chưa được người dùng đồng ý.
