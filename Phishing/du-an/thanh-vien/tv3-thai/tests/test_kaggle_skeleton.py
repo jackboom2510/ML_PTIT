@@ -63,7 +63,7 @@ class SkeletonTest(unittest.TestCase):
 
     def test_notebooks_are_clean_and_python_parses(self):
         files = sorted((ROOT / 'notebooks').glob('*.ipynb'))
-        self.assertEqual(len(files), 7)
+        self.assertEqual(len(files), 9)
         for path in files:
             obj = json.loads(path.read_text(encoding='utf-8'))
             self.assertEqual((obj['nbformat'], obj['nbformat_minor']), (4, 5))
@@ -81,7 +81,8 @@ class SkeletonTest(unittest.TestCase):
             obj = json.loads(path.read_text(encoding='utf-8'))
             code = '\n'.join(''.join(c['source']) for c in obj['cells'] if c['cell_type'] == 'code')
             with self.subTest(notebook=path.name):
-                self.assertIn(package, code)
+                if path.name not in ('06_pipeline_code_trong_notebook.ipynb', '07_pipeline_from_scratch_numpy.ipynb'):
+                    self.assertIn(package, code)
                 self.assertNotIn('CHINH-LAI-THU-MUC-SOURCE', code)
                 if path.name != '00b_uci_phiusiil.ipynb':
                     self.assertIn(dataset + '/PhiUSIIL_Phishing_URL_Dataset.csv', code)
@@ -93,7 +94,7 @@ class SkeletonTest(unittest.TestCase):
         import importlib.util
         spec = importlib.util.spec_from_file_location('package_kaggle', ROOT / 'scripts/package_kaggle.py')
         module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-        self.assertEqual(len(module.FILES), 9)
+        self.assertEqual(len(module.FILES), 12)
         self.assertTrue(all((ROOT / path).is_file() for path in module.FILES))
         self.assertTrue(all(Path(path).suffix in ('.py', '.json') for path in module.FILES))
 
