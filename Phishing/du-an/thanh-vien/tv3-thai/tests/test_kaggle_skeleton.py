@@ -73,6 +73,21 @@ class SkeletonTest(unittest.TestCase):
                     self.assertIsNone(cell['execution_count'])
                     ast.parse(''.join(cell['source']), filename=str(path))
 
+    def test_notebooks_use_supplied_kaggle_mounts(self):
+        root = ROOT / 'notebooks'
+        package = '/kaggle/input/datasets/j4cknguyn/phisingptit'
+        dataset = '/kaggle/input/datasets/j4cknguyn/phsingdataset'
+        for path in sorted(root.glob('*.ipynb')):
+            obj = json.loads(path.read_text(encoding='utf-8'))
+            code = '\n'.join(''.join(c['source']) for c in obj['cells'] if c['cell_type'] == 'code')
+            with self.subTest(notebook=path.name):
+                self.assertIn(package, code)
+                self.assertNotIn('CHINH-LAI-THU-MUC-SOURCE', code)
+                if path.name != '00b_uci_phiusiil.ipynb':
+                    self.assertIn(dataset + '/PhiUSIIL_Phishing_URL_Dataset.csv', code)
+                    self.assertIn(dataset + '/URL_Phish_dataset.csv', code)
+                    self.assertNotIn("config['approval_confirmed'] = True\nprint", code)
+
     def test_package_has_explicit_allowlist(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location('package_kaggle', ROOT / 'scripts/package_kaggle.py')
