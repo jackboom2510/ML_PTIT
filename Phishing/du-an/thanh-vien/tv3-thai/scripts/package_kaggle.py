@@ -13,6 +13,9 @@ FILES = ('src/kaggle_tv3/__init__.py', 'src/kaggle_tv3/setup.py',
          'src/kaggle_tv3/data_audit.py', 'src/kaggle_tv3/full_pipeline.py',
          'src/kaggle_tv3/scratch_pipeline.py', 'src/kaggle_tv3/plotting.py',
          'src/kaggle_tv3/train_eda.py', 'src/kaggle_tv3/overview_eda.py',
+         'src/kaggle_tv3/character_features.py', 'src/kaggle_tv3/character_variants.py',
+         'src/kaggle_tv3/scratch_characters.py', 'src/kaggle_tv3/comparison_tables.py',
+         'src/kaggle_tv3/nlp_cross_dataset.py',
          'configs/kaggle.example.json')
 
 
