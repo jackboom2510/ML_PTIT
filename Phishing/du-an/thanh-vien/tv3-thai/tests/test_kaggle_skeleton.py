@@ -94,7 +94,7 @@ class SkeletonTest(unittest.TestCase):
         import importlib.util
         spec = importlib.util.spec_from_file_location('package_kaggle', ROOT / 'scripts/package_kaggle.py')
         module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-        self.assertEqual(len(module.FILES), 12)
+        self.assertEqual(len(module.FILES), 13)
         self.assertTrue(all((ROOT / path).is_file() for path in module.FILES))
         self.assertTrue(all(Path(path).suffix in ('.py', '.json') for path in module.FILES))
 

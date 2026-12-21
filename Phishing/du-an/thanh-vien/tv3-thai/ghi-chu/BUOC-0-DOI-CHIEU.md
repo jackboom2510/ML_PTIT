@@ -70,3 +70,7 @@ Theo yêu cầu, đã thêm các biểu đồ aggregate vào notebook 05; notebo
 ## Bổ sung EDA train-only
 
 Notebook 05/06/07 có EDA sau audit và trước train: phân bố nhãn, độ dài URL, quy mô nhóm domain và tỷ lệ HTTPS theo lớp; JSON và PNG chỉ chứa thống kê tổng hợp, không in URL/domain. Bản scratch mô tả toàn train trước sampling. Test synthetic kiểm EDA bất biến khi thay đổi validation/test, kiểm hình và thực thi ba notebook; chưa chạy cả hai dataset thật trên Kaggle. Audit vẫn đọc dữ liệu nguồn và kiểm lớp các partition.
+
+## EDA nâng cao: tổng quan A/B và train-only
+
+Đã bổ sung trên notebook 05/06/07: profile chất lượng toàn file gốc (bao gồm test tương lai, không dùng chọn model), overlap và xung đột nhãn, thiếu theo chỉ số cột; EDA train-only về đặc trưng lexical, Pearson và JS divergence theo bin. Báo cáo và đồ thị tổng quan lưu trước audit để vẫn dùng khi audit dừng. Test kiểm tổng hợp, hash, mâu thuẫn, không in URL và cô lập validation/test. Chưa chạy cả hai dataset thật hoặc xác minh trên Kaggle.
