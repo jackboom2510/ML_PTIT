@@ -24,7 +24,7 @@ class SkeletonTest(unittest.TestCase):
             with self.assertRaises(PermissionError):
                 fn(cfg, *args)
 
-    def test_preflight_and_approved_stubs_do_not_read_data(self):
+    def test_preflight_and_audit_without_fingerprint_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp) / 'input'; data.mkdir()
             work = Path(tmp) / 'working'; work.mkdir()
@@ -37,7 +37,7 @@ class SkeletonTest(unittest.TestCase):
             with patch.object(setup, 'DATASET_ROOT', data), patch.object(setup, 'OUTPUT_ROOT', work):
                 state = setup.preflight(cfg)
                 self.assertTrue(all(all(v.values()) for v in state['sources'].values()))
-                with self.assertRaises(NotImplementedError):
+                with self.assertRaises(ValueError):
                     stages.audit_and_split(cfg)
                 self.assertFalse((work / 'out').exists())
                 cfg['datasets']['A']['path'] = str(data / '..' / 'secret')
@@ -63,7 +63,7 @@ class SkeletonTest(unittest.TestCase):
 
     def test_notebooks_are_clean_and_python_parses(self):
         files = sorted((ROOT / 'notebooks').glob('*.ipynb'))
-        self.assertEqual(len(files), 6)
+        self.assertEqual(len(files), 7)
         for path in files:
             obj = json.loads(path.read_text(encoding='utf-8'))
             self.assertEqual((obj['nbformat'], obj['nbformat_minor']), (4, 5))
@@ -86,13 +86,14 @@ class SkeletonTest(unittest.TestCase):
                 if path.name != '00b_uci_phiusiil.ipynb':
                     self.assertIn(dataset + '/PhiUSIIL_Phishing_URL_Dataset.csv', code)
                     self.assertIn(dataset + '/URL_Phish_dataset.csv', code)
-                    self.assertNotIn("config['approval_confirmed'] = True\nprint", code)
+                    if path.name != '01_audit_split.ipynb':
+                        self.assertNotIn("config['approval_confirmed'] = True\nprint", code)
 
     def test_package_has_explicit_allowlist(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location('package_kaggle', ROOT / 'scripts/package_kaggle.py')
         module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-        self.assertEqual(len(module.FILES), 7)
+        self.assertEqual(len(module.FILES), 9)
         self.assertTrue(all((ROOT / path).is_file() for path in module.FILES))
         self.assertTrue(all(Path(path).suffix in ('.py', '.json') for path in module.FILES))
 

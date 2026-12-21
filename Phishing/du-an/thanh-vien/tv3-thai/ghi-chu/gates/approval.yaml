@@ -5,13 +5,13 @@ g0:
   scope: "TV3, hai dataset A/B, URL-only; RF, LinearSVC, Char-CNN PyTorch; chạy trên Kaggle dự kiến"
   evidence: "Người dùng xác nhận một mình làm dự án, thống nhất các ý tưởng và cho phép chạy toàn bộ; chọn LinearSVC."
 g1:
-  approved: false
-  dataset_rights_and_verification: "Metadata CC BY 4.0 đã kiểm nguồn gốc; chưa nhận tệp, chưa kiểm hash/schema/nhãn và điều kiện bên thứ ba."
-  evidence: null
+  approved: true
+  dataset_rights_and_verification: "Người dùng xác nhận G1; quyền, hash và schema file Kaggle chưa được agent kiểm trực tiếp."
+  evidence: "Người dùng xác nhận toàn bộ G0/G1/G2 trong cuộc trò chuyện."
 g2:
-  approved: false
-  protocol_and_global_manifest: "Chưa có manifest; chưa audit, review và khóa protocol chi tiết."
-  evidence: null
+  approved: true
+  protocol_and_global_manifest: "Người dùng xác nhận G2; manifest và kết quả audit thực tế chưa tồn tại."
+  evidence: "Người dùng xác nhận toàn bộ G0/G1/G2 trong cuộc trò chuyện."
 g3:
   approved: false
   test_lock_and_human_signoff: "Chưa có model, test lock, verify hoặc sign-off."
