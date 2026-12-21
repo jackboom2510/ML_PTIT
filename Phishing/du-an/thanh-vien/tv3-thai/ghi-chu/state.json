@@ -1,0 +1,163 @@
+{
+  "note": "Bản khởi tạo cục bộ, Chưa bắt đầu là mặc định chưa được xác minh; không đồng bộ Google Sheet/Atlas. Chưa thực hiện runtime hoặc sign-off.",
+  "scope": "Đã chọn A/B: PhiUSIIL và URL-Phish v2, ma trận 2×2 cho TV3",
+  "phase_0": "BLOCKED: cần tệp nguồn để audit, UI/sign-off và kiểm thử chưa hoàn tất",
+  "tasks": [
+    {
+      "id": "3-01",
+      "title": "Đọc assignment RF/SVM, Aljofey và URLNet; phân biệt CNN cơ bản với paper",
+      "deliverable": "Ghi chú ba model và câu hỏi xin phép LinearSVC",
+      "dependency": "Chưa cần dataset",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-02",
+      "title": "Kiểm metadata, quyền, nhãn và nguồn raw URL",
+      "deliverable": "Bảng nguồn và rủi ro thiếu URL/label/license",
+      "dependency": "3-01",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-03",
+      "title": "Đề xuất tokenizer, sequence length, budget CNN, group split và metric",
+      "deliverable": "Dự thảo CNN baseline và cải tiến tùy chọn; không chọn theo test",
+      "dependency": "3-02",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-04",
+      "title": "Sau duyệt: kiểm hash, nhãn, quyền, hai lớp và chuỗi URL",
+      "deliverable": "Data card A/B/C, mẫu loại và mapping label",
+      "dependency": "Gate phê duyệt",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-05",
+      "title": "Audit URL/domain trùng, xung đột nhãn và split toàn nguồn",
+      "deliverable": "Báo cáo overlap và kiểm không giao nhóm train/val/test",
+      "dependency": "3-04",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-06",
+      "title": "Kiểm parser, ký tự, encoding, PAD/UNK và case path/query",
+      "deliverable": "Test parser và vocabulary train-only/fixed",
+      "dependency": "3-05",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-07",
+      "title": "Tạo RF và SVM tuyến tính cùng lexical vector, scaler fit train",
+      "deliverable": "Script/config tái lập; xác nhận SVM theo rubric",
+      "dependency": "3-06; protocol khóa",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-08",
+      "title": "Tạo tokenizer → embedding → Conv1D → pooling → classifier",
+      "deliverable": "Config, PAD/UNK, checkpoint và test không học vocab từ test",
+      "dependency": "3-06; tài nguyên được duyệt",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-09",
+      "title": "Đăng ký budget, seed, length, threshold và đo pilot sau duyệt",
+      "deliverable": "Manifest và thời gian/RAM/GPU; điều chỉnh nếu quá tải",
+      "dependency": "3-07; 3-08",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-10",
+      "title": "Train/tune RF nguồn A và đánh giá A/B/C",
+      "deliverable": "Hàng RF A→A/B/C, config và log",
+      "dependency": "3-09; gate test khóa",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-11",
+      "title": "Train/tune SVM nguồn A, threshold margin trên A_val",
+      "deliverable": "Hàng SVM A→A/B/C và log",
+      "dependency": "3-09; SVM được duyệt",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-12",
+      "title": "Train/tune CNN nguồn A, khóa tokenizer/length/checkpoint, test A/B/C",
+      "deliverable": "Hàng CNN A→A/B/C; log truncation và tài nguyên",
+      "dependency": "3-09",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-13",
+      "title": "Train/tune RF nguồn B trên cùng lexical và test cohort",
+      "deliverable": "Hàng RF B→A/B/C",
+      "dependency": "3-10",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-14",
+      "title": "Train/tune SVM nguồn B; khóa preprocessing và threshold",
+      "deliverable": "Hàng SVM B→A/B/C",
+      "dependency": "3-11",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-15",
+      "title": "Train CNN nguồn B; vocab học từ B_train nếu không cố định",
+      "deliverable": "Hàng CNN B→A/B/C; checkpoint và log truncation",
+      "dependency": "3-12",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-16",
+      "title": "Train/tune RF nguồn C, đánh giá ba test",
+      "deliverable": "Hàng RF C→A/B/C; bảng RF 3×3",
+      "dependency": "3-13",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-17",
+      "title": "Train/tune SVM nguồn C, đánh giá ba test",
+      "deliverable": "Hàng SVM C→A/B/C; bảng SVM 3×3",
+      "dependency": "3-14",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-18",
+      "title": "Train CNN nguồn C, khóa source-val, đánh giá ba test",
+      "deliverable": "Hàng CNN C→A/B/C; bảng CNN 3×3",
+      "dependency": "3-15",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-19",
+      "title": "Tổng hợp ba ma trận, metrics, FP/FN, truncation và chi phí",
+      "deliverable": "Ba bảng 3×3; FPR, F1, PR-AUC, support và threshold",
+      "dependency": "3-16–3-18",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-20",
+      "title": "Đánh giá kế hoạch CNN cải tiến tùy chọn multi-kernel/lexical",
+      "deliverable": "Chỉ so nếu đăng ký trước test; ý tưởng sau test cần test độc lập",
+      "dependency": "3-19; nguồn lực/giảng viên duyệt",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-21",
+      "title": "Đóng gói ba pipeline, checkpoint/config/hash; review thành viên 1",
+      "deliverable": "Bàn giao, checklist review và tái lập một run nếu đủ tài nguyên",
+      "dependency": "3-19; đầu ra TV1",
+      "status": "Chưa bắt đầu"
+    },
+    {
+      "id": "3-22",
+      "title": "Sửa sau review; đóng góp CNN, so sánh và giới hạn",
+      "deliverable": "Bản cá nhân, báo cáo/slides và blocker",
+      "dependency": "3-21",
+      "status": "Chưa bắt đầu"
+    }
+  ],
+  "synthetic_dry_run": "2 nguồn giả, RF/SVC/Char-CNN PyTorch, 12 ô synthetic; không phải kết quả báo cáo",
+  "approval_note": "Người dùng xác nhận G0 hai dataset cá nhân, cho LinearSVC và PyTorch; G1-G3 chưa đủ bằng chứng."
+}

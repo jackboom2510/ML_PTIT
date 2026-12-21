@@ -1,0 +1,18 @@
+# Mẫu ghi nhận thủ công, CHƯA được tích hợp vào code; không phải hàng rào bảo mật.
+# Chỉ cập nhật sau quyết định và bằng chứng cụ thể; không coi tệp này là test lock.
+g0:
+  approved: true
+  scope: "TV3, hai dataset A/B, URL-only; RF, LinearSVC, Char-CNN PyTorch; chạy trên Kaggle dự kiến"
+  evidence: "Người dùng xác nhận một mình làm dự án, thống nhất các ý tưởng và cho phép chạy toàn bộ; chọn LinearSVC."
+g1:
+  approved: false
+  dataset_rights_and_verification: "Metadata CC BY 4.0 đã kiểm nguồn gốc; chưa nhận tệp, chưa kiểm hash/schema/nhãn và điều kiện bên thứ ba."
+  evidence: null
+g2:
+  approved: false
+  protocol_and_global_manifest: "Chưa có manifest; chưa audit, review và khóa protocol chi tiết."
+  evidence: null
+g3:
+  approved: false
+  test_lock_and_human_signoff: "Chưa có model, test lock, verify hoặc sign-off."
+  evidence: null

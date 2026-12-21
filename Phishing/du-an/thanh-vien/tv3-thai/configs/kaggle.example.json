@@ -1,0 +1,11 @@
+{
+  "approval_confirmed": false,
+  "datasets": {
+    "A": {"name": "PhiUSIIL", "path": "", "url_column": "", "label_column": "", "label_map": {}},
+    "B": {"name": "URL-Phish v2", "path": "", "url_column": "", "label_column": "", "label_map": {}}
+  },
+  "output_dir": "/kaggle/working/tv3-private",
+  "seed": 42,
+  "split_proposal": {"train": 0.70, "validation": 0.15, "test": 0.15},
+  "test_approval_confirmed": false
+}
