@@ -93,6 +93,12 @@ class InlineNotebookTest(unittest.TestCase):
                 self.assertEqual(len(ns['results']),12)
                 report=json.loads(ns['output_path'].read_text(encoding='utf-8'))
                 self.assertEqual(len(report['results']),12)
+                self.assertEqual(len(report['character_results']),16)
+                self.assertEqual(len(report['character_validation']),8)
+                self.assertEqual(len(report['comparison_files']),3)
+                self.assertTrue(all(Path(p).is_file() for p in report['comparison_files']))
+                for path in report['comparison_files']:
+                    self.assertNotIn('fixture-',Path(path).read_text(encoding='utf-8'))
                 self.assertEqual(report['eda']['scope'], 'accepted_train_only_before_scratch_sampling')
                 self.assertEqual(len(report['eda_plot_files']), 4)
                 self.assertEqual(report['raw_overview']['scope'], 'all_raw_rows_quality_only_includes_future_test')
@@ -161,6 +167,22 @@ class InlineNotebookTest(unittest.TestCase):
             self.assertLess(ids.index('overview-raw'),ids.index('audit'))
             self.assertLess(ids.index('audit'),ids.index('eda-advanced'))
             self.assertLess(ids.index('eda-advanced'),ids.index('train'))
+
+    def test_character_snapshots_and_evaluation_order(self):
+        for name,extra in [('06_pipeline_code_trong_notebook.ipynb','character_variants.py'),
+                           ('07_pipeline_from_scratch_numpy.ipynb','scratch_characters.py')]:
+            obj=json.loads((ROOT/'notebooks'/name).read_text(encoding='utf-8'))
+            cells={c.get('id'):''.join(c['source']) for c in obj['cells']}
+            for file in ('character_features.py',extra,'comparison_tables.py'):
+                raw=(ROOT/'src'/'kaggle_tv3'/file).read_text(encoding='utf-8')
+                expected='\n'.join(line for line in raw.splitlines() if not line.startswith('from .')).strip()
+                self.assertIn(expected,cells['defs-character'])
+        for name in ('05_toan_bo_pipeline.ipynb','06_pipeline_code_trong_notebook.ipynb','07_pipeline_from_scratch_numpy.ipynb'):
+            obj=json.loads((ROOT/'notebooks'/name).read_text(encoding='utf-8'))
+            ids=[c.get('id') for c in obj['cells']]
+            self.assertLess(ids.index('train'),ids.index('character-train'))
+            self.assertLess(ids.index('character-train'),ids.index('evaluate'))
+            self.assertLess(ids.index('evaluate'),ids.index('comparison'))
 
     def test_eda_snapshots_match_source(self):
         raw=(ROOT/'src'/'kaggle_tv3'/'train_eda.py').read_text(encoding='utf-8').strip()

@@ -63,7 +63,7 @@ class SkeletonTest(unittest.TestCase):
 
     def test_notebooks_are_clean_and_python_parses(self):
         files = sorted((ROOT / 'notebooks').glob('*.ipynb'))
-        self.assertEqual(len(files), 9)
+        self.assertEqual(len(files), 10)
         for path in files:
             obj = json.loads(path.read_text(encoding='utf-8'))
             self.assertEqual((obj['nbformat'], obj['nbformat_minor']), (4, 5))
@@ -81,7 +81,7 @@ class SkeletonTest(unittest.TestCase):
             obj = json.loads(path.read_text(encoding='utf-8'))
             code = '\n'.join(''.join(c['source']) for c in obj['cells'] if c['cell_type'] == 'code')
             with self.subTest(notebook=path.name):
-                if path.name not in ('06_pipeline_code_trong_notebook.ipynb', '07_pipeline_from_scratch_numpy.ipynb'):
+                if path.name not in ('06_pipeline_code_trong_notebook.ipynb', '07_pipeline_from_scratch_numpy.ipynb', '08_nlp_cross_dataset_cv.ipynb'):
                     self.assertIn(package, code)
                 self.assertNotIn('CHINH-LAI-THU-MUC-SOURCE', code)
                 if path.name != '00b_uci_phiusiil.ipynb':
@@ -94,7 +94,9 @@ class SkeletonTest(unittest.TestCase):
         import importlib.util
         spec = importlib.util.spec_from_file_location('package_kaggle', ROOT / 'scripts/package_kaggle.py')
         module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-        self.assertEqual(len(module.FILES), 13)
+        self.assertEqual(len(module.FILES), 18)
+        for filename in ('character_features.py','character_variants.py','scratch_characters.py','comparison_tables.py','nlp_cross_dataset.py'):
+            self.assertIn('src/kaggle_tv3/'+filename, module.FILES)
         self.assertTrue(all((ROOT / path).is_file() for path in module.FILES))
         self.assertTrue(all(Path(path).suffix in ('.py', '.json') for path in module.FILES))
 
