@@ -12,7 +12,7 @@ FILES = ('src/kaggle_tv3/__init__.py', 'src/kaggle_tv3/setup.py',
          'src/kaggle_tv3/url_groups.py', 'src/kaggle_tv3/uci_source.py',
          'src/kaggle_tv3/data_audit.py', 'src/kaggle_tv3/full_pipeline.py',
          'src/kaggle_tv3/scratch_pipeline.py', 'src/kaggle_tv3/plotting.py',
-         'src/kaggle_tv3/train_eda.py',
+         'src/kaggle_tv3/train_eda.py', 'src/kaggle_tv3/overview_eda.py',
          'configs/kaggle.example.json')
 
 
