@@ -18,6 +18,10 @@
 | `scripts/package_kaggle.py` | Đóng gói source-only ZIP theo allowlist | Chạy thủ công trên máy; không upload hay gọi mạng |
 | `tests/test_kaggle_skeleton.py` | Test offline bằng `unittest`/dữ liệu giả | Không tải, không train/đánh giá model |
 
+## Input Kaggle do bạn cung cấp
+
+Các notebook đã đặt `SOURCE_ROOT` là `/kaggle/input/datasets/j4cknguyn/phisingptit` và đường dẫn A/B trong `/kaggle/input/datasets/j4cknguyn/phsingdataset/`. Hãy Add Input cả hai dataset vào **mỗi notebook**, import lại phiên bản notebook mới từ repo, rồi chạy `00_kaggle_preflight.ipynb`. Preflight chỉ kiểm file/tên thư viện; chưa kiểm hash hay schema, và các trường tên cột/mapping vẫn để trống cho tới khi kiểm file thực. Không cần `00b_uci_phiusiil.ipynb` nếu file A đã mount đúng. Đường dẫn này do bạn cung cấp, chưa được kiểm trên Kaggle từ workspace.
+
 ## Chuẩn bị Kaggle — thao tác thủ công sau khi được duyệt
 
 1. Nhóm/giảng viên duyệt phạm vi 2 bộ, protocol, cách dùng Kaggle và quyền xử lý dữ liệu trên dịch vụ bên thứ ba. Đọc license của từng phiên bản, kiểm URL/nhãn/cột thực tế và quyền upload, lưu giữ, chia sẻ; không mặc định bản mirror trên Kaggle đúng version hoặc license. Đảm bảo Kaggle Notebook và Dataset ở chế độ **Private**, kiểm tra ai có quyền truy cập; không bao giờ đưa secrets vào notebook, output hay repo.
