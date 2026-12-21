@@ -62,3 +62,11 @@ Người dùng xác nhận toàn bộ G0/G1/G2; `approval.yaml` ghi nhận ý ki
 ## Pipeline gộp một notebook
 
 Người dùng yêu cầu bỏ chờ xác nhận và thêm notebook gộp. Đã thêm `05_toan_bo_pipeline.ipynb` và baseline `full_pipeline.py`: kiểm file, audit global, RF/LinearSVC/CNN, validation threshold, đánh giá 12 ô và JSON tổng hợp. Notebook không dùng approval thủ công hoặc G3; chỉ cố định model/ngưỡng trong RAM trước test, không phải khóa bảo mật. Test synthetic không network: 23 test đạt. Chưa chạy kết hợp dữ liệu thật/Kaggle. URL-Phish local có 116.600 dòng, 40 URL parser không hỗ trợ, 1.383 dòng trùng URL chuẩn hóa; chỉ thống kê tổng hợp một nguồn. Notebook 05 loại và báo URL không hỗ trợ; stop khi nhãn sai/xung đột. Cần upload lại source package lên Kaggle.
+
+## Biểu đồ và notebook thay thế
+
+Theo yêu cầu, đã thêm các biểu đồ aggregate vào notebook 05; notebook 06 nhúng đầy đủ code phiên bản thư viện, notebook 07 tự triển khai CART/RF, linear hinge SVM và CNN bằng NumPy (bao gồm backprop). Bản 07 dùng sampling train/validation và CPU nên khác protocol hiệu năng bản thư viện. Ba notebook kiểm hash, domain split và không truy cập URL; chỉ vẽ sau test. Test offline gồm finite-difference gradient, padding, xếp hạng có ties, synthetic 2×2 và smoke-test biểu đồ. Chưa chạy A/B thật trên Kaggle.
+
+## Bổ sung EDA train-only
+
+Notebook 05/06/07 có EDA sau audit và trước train: phân bố nhãn, độ dài URL, quy mô nhóm domain và tỷ lệ HTTPS theo lớp; JSON và PNG chỉ chứa thống kê tổng hợp, không in URL/domain. Bản scratch mô tả toàn train trước sampling. Test synthetic kiểm EDA bất biến khi thay đổi validation/test, kiểm hình và thực thi ba notebook; chưa chạy cả hai dataset thật trên Kaggle. Audit vẫn đọc dữ liệu nguồn và kiểm lớp các partition.
