@@ -54,3 +54,11 @@ Sau khi làm rõ phạm vi và được phép, thiết kế protocol và gate đ
 - Đã thêm notebook `00b_uci_phiusiil.ipynb`, module `uci_source.py` và test mock; nguồn A có thể dùng CSV dẫn xuất tại `/kaggle/working` cùng session hoặc private Kaggle input ở session khác. Chỉ lưu URL và nhãn gốc, không xem hay truy cập URL. Hash được in là hash file dẫn xuất.
 - URL-Phish đã được đưa vào `Phishing/data/URL_Phish_dataset.csv` ở lượt trước và khớp LFS pointer/Mendeley hash; chưa thực hiện audit hay train. Dataset chưa được commit trong workspace.
 - Đã kiểm offline 16 test: 13 PASS, 3 SKIP vì thiếu PyTorch/scikit-learn; các test UCI dùng mock, không xác nhận mạng UCI hay Kaggle hoạt động. Các stage thực và gate enforcement vẫn chưa implement.
+
+## Xác nhận G0/G1/G2 và tiến độ triển khai
+
+Người dùng xác nhận toàn bộ G0/G1/G2; `approval.yaml` ghi nhận ý kiến này, không khẳng định agent đã kiểm thực tế quyền, hash hoặc manifest. G3 vẫn chưa được xác nhận. Đã triển khai audit/split ban đầu tại `data_audit.py` và notebook 01, kiểm bằng CSV tổng hợp; chưa chạy trên input Kaggle. Manifest chỉ trong bộ nhớ và có URL nhạy cảm. RF, LinearSVC, CNN, test-lock và evaluator vẫn chưa triển khai, không có kết quả thực. Cần cập nhật source package trên Kaggle trước khi chạy notebook mới.
+
+## Pipeline gộp một notebook
+
+Người dùng yêu cầu bỏ chờ xác nhận và thêm notebook gộp. Đã thêm `05_toan_bo_pipeline.ipynb` và baseline `full_pipeline.py`: kiểm file, audit global, RF/LinearSVC/CNN, validation threshold, đánh giá 12 ô và JSON tổng hợp. Notebook không dùng approval thủ công hoặc G3; chỉ cố định model/ngưỡng trong RAM trước test, không phải khóa bảo mật. Test synthetic không network: 23 test đạt. Chưa chạy kết hợp dữ liệu thật/Kaggle. URL-Phish local có 116.600 dòng, 40 URL parser không hỗ trợ, 1.383 dòng trùng URL chuẩn hóa; chỉ thống kê tổng hợp một nguồn. Notebook 05 loại và báo URL không hỗ trợ; stop khi nhãn sai/xung đột. Cần upload lại source package lên Kaggle.

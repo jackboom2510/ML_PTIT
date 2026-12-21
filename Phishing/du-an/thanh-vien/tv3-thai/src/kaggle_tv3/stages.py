@@ -1,4 +1,4 @@
-"""Contracts for the next implementation phase; deliberately fail closed.
+"""Real-data audit and fail-closed contracts for remaining stages.
 
 Do not call these placeholders evidence of a data audit, training, or evaluation.
 The locked run protocol must be reviewed and implemented before execution.
@@ -7,15 +7,18 @@ from .setup import require_approved
 
 
 def audit_and_split(config):
-    """Return protected manifest for A and B after verified global domain grouping.
+    """Verify inputs and produce private in-memory manifest and aggregate summary.
 
-    TODO: read only URL/label; validate mapping, label conflicts and URL/domain
-    overlap; use a pinned offline Public Suffix List; group globally before split;
-    ensure two labels per source/partition or fail. Never display/store raw URLs
-    in public output. Persist a versioned private manifest and aggregate summary.
+    Fail closed on hash/schema mismatch, invalid URLs, conflicting labels or
+    missing classes. No artifact is written and no test metrics are calculated.
     """
     require_approved(config)
-    raise NotImplementedError('Audit, adapter, overlap and global group split need implementation and review.')
+    split = config.get('split_proposal')
+    if split != {'train': 0.70, 'validation': 0.15, 'test': 0.15}:
+        raise ValueError('Only the documented global 70/15/15 hash policy is implemented')
+    from .data_audit import audit_csvs
+    return audit_csvs(config['datasets'], seed=config.get('seed', 42))
+
 
 
 def train_classical(config, manifest):

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = ('src/kaggle_tv3/__init__.py', 'src/kaggle_tv3/setup.py',
          'src/kaggle_tv3/stages.py', 'src/kaggle_tv3/synthetic_demo.py',
          'src/kaggle_tv3/url_groups.py', 'src/kaggle_tv3/uci_source.py',
+         'src/kaggle_tv3/data_audit.py', 'src/kaggle_tv3/full_pipeline.py',
          'configs/kaggle.example.json')
 
 

@@ -1,6 +1,6 @@
 # TV3 — Sườn notebook Kaggle: RF, SVM và Char-CNN
 
-**Phạm vi riêng theo yêu cầu:** hai bộ A = [PhiUSIIL (UCI)](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset) và B = [URL-Phish v2 (Mendeley)](https://data.mendeley.com/datasets/65z9twcx3r/2). Đây là thay đổi phạm vi so với kế hoạch nhóm ba bộ, cần thống nhất với nhóm; không tuyên bố hoàn thành 3×3. Đây là **codebase sườn**, không có model, số liệu, dataset hay pipeline thực nghiệm hoàn chỉnh.
+**Phạm vi riêng theo yêu cầu:** hai bộ A = [PhiUSIIL (UCI)](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset) và B = [URL-Phish v2 (Mendeley)](https://data.mendeley.com/datasets/65z9twcx3r/2). Đây là thay đổi phạm vi so với kế hoạch nhóm ba bộ, cần thống nhất với nhóm; không tuyên bố hoàn thành 3×3. Đã bổ sung baseline một notebook 05; chưa chạy kiểm chứng trên Kaggle, chưa có số liệu thực. Các notebook 02–04 cũ vẫn là sườn.
 
 ## Thành phần và mức hoàn thiện
 
@@ -8,13 +8,14 @@
 |---|---|---|
 | `notebooks/00_kaggle_preflight.ipynb` | Bootstrap, cấu hình đường dẫn và kiểm tra môi trường | Có thể chạy sau khi gắn source dataset; chỉ preflight, không đọc dữ liệu |
 | `notebooks/00b_uci_phiusiil.ipynb` | Nguồn A bằng `fetch_ucirepo(id=967)` | Tùy chọn, cần Internet Kaggle; chỉ tạo CSV dẫn xuất URL/nhãn, chưa audit |
-| `notebooks/01_audit_split.ipynb` | Các bước audit, split theo domain toàn A/B | Hướng dẫn và lời gọi mẫu bị comment; **chưa thực hiện** |
+| `notebooks/01_audit_split.ipynb` | Audit, split theo domain toàn A/B | Đã triển khai bước đầu; mặc định chưa chạy; chưa xác minh dữ liệu Kaggle |
 | `notebooks/02_rf_svm.ipynb` | Hợp đồng RF/SVM | Chưa implement train/validation/lock |
 | `notebooks/03_char_cnn.ipynb` | Hợp đồng CNN và padding | Chưa implement tokenizer/train/checkpoint |
 | `notebooks/04_danh_gia_bao_cao.ipynb` | Gate, ma trận 2×2 và chỉ số | Chưa implement đánh giá/report |
+| `notebooks/05_toan_bo_pipeline.ipynb` | Audit → split → RF/LinearSVC/CNN → validation → 12 ô test → JSON | Baseline một phiên, đã test synthetic; chưa chạy Kaggle |
 | `configs/kaggle.example.json` | Mẫu cấu hình không chứa đường dẫn/nhãn khẳng định thật | Chỉnh trong cell notebook sau khi kiểm file; không có credential |
 | `src/kaggle_tv3/setup.py` | Kiểm tra config/preflight offline, fingerprint config | Đã implement; không chứng minh quyền, đúng nhãn hay tính hợp lệ dataset |
-| `src/kaggle_tv3/stages.py` | Hợp đồng các giai đoạn | Fail-closed với `NotImplementedError`, không được xem là pipeline chạy được |
+| `src/kaggle_tv3/stages.py` | Các giai đoạn audit và hợp đồng train/evaluate | Audit bước đầu; train/evaluate vẫn `NotImplementedError` |
 | `scripts/package_kaggle.py` | Đóng gói source-only ZIP theo allowlist | Chạy thủ công trên máy; không upload hay gọi mạng |
 | `tests/test_kaggle_skeleton.py` | Test offline bằng `unittest`/dữ liệu giả | Không tải, không train/đánh giá model |
 
@@ -26,11 +27,11 @@ Các notebook đã đặt `SOURCE_ROOT` là `/kaggle/input/datasets/j4cknguyn/ph
 
 1. Nhóm/giảng viên duyệt phạm vi 2 bộ, protocol, cách dùng Kaggle và quyền xử lý dữ liệu trên dịch vụ bên thứ ba. Đọc license của từng phiên bản, kiểm URL/nhãn/cột thực tế và quyền upload, lưu giữ, chia sẻ; không mặc định bản mirror trên Kaggle đúng version hoặc license. Đảm bảo Kaggle Notebook và Dataset ở chế độ **Private**, kiểm tra ai có quyền truy cập; không bao giờ đưa secrets vào notebook, output hay repo.
 2. Nhận file A và B hợp pháp, tự upload thành Kaggle Dataset riêng tư hoặc dùng dataset sẵn có **sau khi xác minh**. Tạo Notebook mới và dùng Add Input để gắn cả A và B. Đường dẫn do Kaggle cung cấp dưới `/kaggle/input/...`; file system input chỉ đọc. Không hard-code URL dataset hay dựa vào Kaggle mirror chưa kiểm.
-3. Trên máy có bản repo hiện tại, chạy `python Phishing/du-an/thanh-vien/tv3-thai/scripts/package_kaggle.py`. Script ghi `~/tv3-kaggle-source.zip`, chỉ gồm sáu file Python và config ví dụ; không ghi đè archive có sẵn. Mở kiểm nội dung ZIP rồi upload thành **Kaggle Dataset riêng tư**, sau đó Add Input vào notebook. Đảm bảo sau khi upload có cây `src/kaggle_tv3/` và `configs/`; tùy giao diện Kaggle có thể cần giải nén ZIP trên máy trước khi upload các file. Cập nhật source dataset khi code thay đổi, gắn đúng version; Kaggle không tự đồng bộ repo.
+3. Trên máy có bản repo hiện tại, chạy `python Phishing/du-an/thanh-vien/tv3-thai/scripts/package_kaggle.py`. Script ghi `~/tv3-kaggle-source.zip`, chỉ gồm tám file Python và config ví dụ; không ghi đè archive có sẵn. Mở kiểm nội dung ZIP rồi upload thành **Kaggle Dataset riêng tư**, sau đó Add Input vào notebook. Đảm bảo sau khi upload có cây `src/kaggle_tv3/` và `configs/`; tùy giao diện Kaggle có thể cần giải nén ZIP trên máy trước khi upload các file. Cập nhật source dataset khi code thay đổi, gắn đúng version; Kaggle không tự đồng bộ repo.
 4. Trong giao diện Kaggle import/upload lần lượt các notebook trong `notebooks/`. Mỗi notebook là một phiên riêng; gắn **ba inputs** (source, A, B) cho từng notebook, chỉnh `SOURCE_ROOT` trỏ tới thư mục chứa `src/` và `configs/` trong panel Input. Không thể import trực tiếp một notebook rồi mặc định có file Python trong repo.
 5. Trong mỗi notebook, điền đường dẫn A/B, tên cột và ánh xạ nhãn vào `config` trong bộ nhớ. Mapping ví dụ là gợi ý từ metadata, cần đối chiếu file và tài liệu; nhãn nội bộ 1 = phishing, 0 = benign. Các giá trị config trong một notebook không tự tồn tại ở notebook khác: lặp lại cấu hình và đối chiếu fingerprint; về sau cần cơ chế versioned config/run manifest được review. `approval_confirmed=True` chỉ sau phê duyệt và không tự xác minh bất cứ điều gì.
 6. Chạy notebook 00 trước, xác nhận preflight thấy các file và thư viện cần thiết. Preflight không cần Internet; notebook UCI 00b cần Internet khi fetch. GPU chỉ cần nếu sau này triển khai CNN và đã kiểm quota. Thiếu package thì xử lý bằng môi trường được duyệt; notebook 00b có ví dụ cài `ucimlrepo`, nhưng không tự động cài. Các version thử nghiệm và PSL snapshot chưa được xác nhận tương thích Kaggle.
-7. **Chưa thể thực hiện audit/train/test** bằng sườn hiện tại. Sau khi lập trình và review `stages.py`, triển khai quản lý artifact riêng tư/manifest theo gate trước khi gọi. Trong Kaggle `/kaggle/working/` là vùng output có thể bị lưu/xuất khi commit phiên; chỉ giữ riêng tư theo quyền dữ liệu, xóa URL thô/log nhạy cảm trước khi lưu hoặc xuất bản. Trong sườn này chưa có cơ chế lưu/tải artifact giữa các notebook/session. Notebook mới không tự thừa hưởng `manifest`, checkpoint hoặc config của phiên trước.
+7. **Notebook 05 là luồng baseline gộp mới; các notebook 02–04 cũ vẫn chưa train/test.** Cần tiếp tục lập trình và review các stage train/evaluate, quản lý artifact riêng tư/manifest theo gate trước khi gọi. Trong Kaggle `/kaggle/working/` là vùng output có thể bị lưu/xuất khi commit phiên; chỉ giữ riêng tư theo quyền dữ liệu, xóa URL thô/log nhạy cảm trước khi lưu hoặc xuất bản. Trong sườn này chưa có cơ chế lưu/tải artifact giữa các notebook/session. Notebook mới không tự thừa hưởng `manifest`, checkpoint hoặc config của phiên trước.
 
 Không yêu cầu Kaggle API token, `kaggle.json` hay thông tin đăng nhập trong repo. Các thao tác giao diện và quyền chưa được xác minh trong phiên này; người dùng cần tự thực hiện. Không dùng GitHub hoặc Kaggle công khai để lưu dataset, manifest nhạy cảm, model lớn hay secrets. Notebook phải **Clear All Outputs** trước khi chia sẻ/commit. Không bao giờ truy cập URL dữ liệu, DNS hoặc chạy HTML.
 
@@ -63,7 +64,7 @@ PYTHONPATH=/tmp/tv3-deps python -m unittest discover -s Phishing/du-an/thanh-vie
 
 ### Bộ xử lý domain đang đề xuất
 
-`src/kaggle_tv3/url_groups.py` tách URL không truy cập mạng, dùng `tldextract==5.3.0` với snapshot PSL đi kèm thư viện, không fetch và bật private suffix. Hàm phân nhóm và kiểm overlap mới chỉ là tiện ích đề xuất: không tự sinh manifest, không nối vào `stages.py`, không có chính sách đã duyệt cho các URL bị loại. Phân nhóm dựa hash nhắm 70/15/15 theo group, **không bảo đảm tỷ lệ theo dòng, hai lớp, độc lập campaign hay kiểm xung đột nhãn**. Cần xác minh tệp, chốt protocol và bổ sung test trước khi dùng trên dữ liệu thật.
+`src/kaggle_tv3/url_groups.py` tách URL không truy cập mạng, dùng `tldextract==5.3.0` với snapshot PSL đi kèm thư viện, không fetch và bật private suffix. Audit đã dùng parser này để lập manifest trong bộ nhớ và kiểm overlap; notebook 05 loại các URL không hỗ trợ, đếm theo nguồn, và dừng nếu có mâu thuẫn nhãn. Phân nhóm dựa hash nhắm 70/15/15 theo group, **không bảo đảm tỷ lệ theo dòng, hai lớp, độc lập campaign hay kiểm xung đột nhãn**. Cần xác minh tệp, chốt protocol và bổ sung test trước khi dùng trên dữ liệu thật.
 
 ```bash
 PYTHONPATH=/tmp/tv3-phase0 python -m unittest Phishing/du-an/thanh-vien/tv3-thai/tests/test_url_groups.py -v
@@ -75,4 +76,21 @@ Phụ thuộc cài trong `/tmp/tv3-phase0` ở phiên này chỉ là tạm thờ
 
 Chạy `00b_uci_phiusiil.ipynb` trên Kaggle sau khi cài/kiểm tra `ucimlrepo==0.0.7`, bật Internet và gắn source dataset phiên bản mới. File dẫn xuất chỉ có `URL`, `label_raw`; cấu hình A trong preflight: `url_column="URL"`, `label_column="label_raw"`, `label_map={"0": 1, "1": 0}`. Nguồn B vẫn cần gắn CSV làm Kaggle Input. Kiểm tra quyền và không in URL hoặc xuất công khai. Chi tiết về `/kaggle/working` khác session và cách dùng private input nằm trong notebook 00b.
 
-Trong sandbox agent này đã thử `fetch_ucirepo(id=967)` nhưng nhận `ConnectionError` do không kết nối được máy chủ UCI; chưa có file PhiUSIIL, chưa xác minh schema thực hay chạy Kaggle. Module này chưa nối thành pipeline audit/train/test và `approval.yaml` chưa được code enforce.
+Trong sandbox agent này đã thử `fetch_ucirepo(id=967)` nhưng nhận `ConnectionError` do không kết nối được máy chủ UCI; chưa có file PhiUSIIL, chưa xác minh schema thực hay chạy Kaggle. Module UCI là tùy chọn và `approval.yaml` chưa được code enforce.
+
+## Cập nhật G0/G1/G2 và audit
+
+Người dùng đã xác nhận G0/G1/G2 và sau đó yêu cầu bỏ qua các bước xác nhận thủ công. Notebook 05 chạy liên tục không đợi G3; không nên coi cấu hình thủ công là hàng rào bảo mật. Bằng chứng chấp thuận không thay thế việc xác minh hash, schema, quyền bên thứ ba và thực hiện audit. `approval.yaml` chỉ ghi nhận thủ công và chưa phải cơ chế khóa bảo mật.
+
+Đã triển khai bước đầu audit/split tại `src/kaggle_tv3/data_audit.py` và notebook 01; yêu cầu `tldextract==5.3.0` để dùng PSL snapshot offline. Sau khi đóng gói và upload lại source package private, chạy notebook 01, gắn cả hai Input và chọn `RUN_AUDIT=True`. Chỉ in kết quả tổng hợp; manifest chứa URL thô trong bộ nhớ, không chia sẻ. Dừng khi hash/schema sai, URL không hợp lệ, nhãn mâu thuẫn hoặc partition thiếu lớp; chưa áp dụng chính sách tự động loại. Không có manifest lưu giữa các notebook.
+
+Các stage trong `stages.py` và notebook 02–04 vẫn là stub, nhưng notebook 05 gọi baseline riêng trong `full_pipeline.py`. Chưa chạy toàn bộ dữ liệu thực hoặc xác minh Kaggle, chưa có kết quả thực. Không coi audit là đã hoàn thành chỉ vì có code.
+
+## Notebook 05 — pipeline một phiên
+
+1. Đóng gói **lại** source bằng `scripts/package_kaggle.py` (nếu ZIP cũ tồn tại hãy kiểm tra và di chuyển nó), upload version mới lên Kaggle Dataset private `phisingptit`. Source phải có `data_audit.py` và `full_pipeline.py`. Import notebook `05_toan_bo_pipeline.ipynb` mới lên Kaggle, Add Input cả source và `phsingdataset`.
+2. Đảm bảo `numpy`, `scikit-learn`, `torch` và `tldextract==5.3.0` có sẵn. Bật GPU nếu cần; cài tldextract qua Internet nếu môi trường cho phép. Chạy cell từ trên xuống; không cần nút xác nhận thủ công.
+3. Audit kiểm SHA-256 của hai file so với pointer trong repo và schema; loại các URL parser không hỗ trợ, thống kê số loại theo nguồn và dừng nếu nhãn sai/mâu thuẫn hoặc partition thiếu lớp. Các bản trùng được giữ và đếm; group theo PSL offline toàn A/B. Tỷ lệ phân chia theo dòng có thể lệch đáng kể.
+4. RF/LinearSVC/Char-CNN train nguồn A và B, validation chọn ngưỡng theo FPR 1% nếu đủ mẫu, ngược lại có fallback. Sau khi sáu model và ngưỡng cố định trong bộ nhớ mới tính 12 ô test. Lưu JSON tổng hợp vào `/kaggle/working`, không lưu model hoặc manifest. Giữ notebook/output private; không in hoặc truy cập URL.
+
+Đây là baseline một seed, không phải tái lập paper, không có lưu/khôi phục model, khóa test độc lập hay bảo đảm tài nguyên/thời gian. Chưa thực thi toàn pipeline trên Kaggle; chỉ kiểm offline synthetic 23 test. Với URL-Phish local đã kiểm tổng hợp 116.600 dòng, parser không hỗ trợ 40 dòng và phát hiện 1.383 dòng URL chuẩn hóa trùng; chưa audit kết hợp A/B.
