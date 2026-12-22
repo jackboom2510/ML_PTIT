@@ -1,0 +1,6474 @@
+{
+  "scope": "exploratory A/B development only; test labels not read or scored; prior test was observed",
+  "views": {
+    "V0": "17 original lexical features",
+    "V1": "V0 minus HTTPS flag only",
+    "V2": "hostname-only features: host_length, digits, letters, dot, hyphen, underscore, percent, at, entropy",
+    "V3": "V0 recomputed after empty root path becomes /"
+  },
+  "evaluated_views": [
+    "V0",
+    "V1",
+    "V2"
+  ],
+  "cells": [
+    {
+      "view": "V0",
+      "model": "RF",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "threshold": 0.13843521293521288,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19958,
+      "fp": 170,
+      "fn": 113,
+      "tp": 14382,
+      "fpr": 0.008445945945945946,
+      "precision": 0.9883177570093458,
+      "recall": 0.9922042083477061,
+      "f1": 0.9902571694150859,
+      "balanced_accuracy": 0.9918791312008801,
+      "average_precision": 0.9970155708602038,
+      "roc_auc": 0.9965107838978519,
+      "standardized_partial_roc_auc_fpr_001": 0.9956642376354363,
+      "score_quantiles_by_class": {
+        "0": [
+          0.0,
+          0.0,
+          0.020390879471704208
+        ],
+        "1": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.9875819248016557
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.9901345291479821
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.9915143152811314
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.9922042083477061
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.9928251121076234
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.9937219730941704
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.9942738875474302
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.9946188340807175
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.9956536736805796
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.995722662987237
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.995722662987237
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.9922042083477061,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 170,
+          "positive_prediction_rate": 0.008445945945945946
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 5563,
+          "positive_prediction_rate": 0.9800916138125441
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 4348,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 4471,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 170,
+          "positive_prediction_rate": 0.008445945945945946
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 7186,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 7196,
+          "positive_prediction_rate": 0.9845396087016007
+        }
+      ]
+    },
+    {
+      "view": "V0",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "threshold": 0.13843521293521288,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 939,
+      "fp": 14089,
+      "fn": 25,
+      "tp": 2026,
+      "fpr": 0.9375166356135214,
+      "precision": 0.1257213775985107,
+      "recall": 0.9878108239882983,
+      "f1": 0.22305405702961575,
+      "balanced_accuracy": 0.5251470941873885,
+      "average_precision": 0.12382874827995598,
+      "roc_auc": 0.5172179654373756,
+      "standardized_partial_roc_auc_fpr_001": 0.5000896387864183,
+      "score_quantiles_by_class": {
+        "0": [
+          0.005126277428847866,
+          1.0,
+          1.0
+        ],
+        "1": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.1257830428580289
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12008899818490544
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.0,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 665,
+          "positive_prediction_rate": 0.41458852867830426
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 9791,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 3633,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 179,
+          "positive_prediction_rate": 0.8774509803921569
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 517,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 1330,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 9707,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 4382,
+          "positive_prediction_rate": 0.8235294117647058
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 224,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 1802,
+          "positive_prediction_rate": 0.9863163656267104
+        }
+      ]
+    },
+    {
+      "view": "V0",
+      "model": "RF",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "threshold": 0.6733333333333333,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19990,
+      "fp": 138,
+      "fn": 9397,
+      "tp": 5098,
+      "fpr": 0.006856120826709062,
+      "precision": 0.9736440030557678,
+      "recall": 0.3517074853397723,
+      "f1": 0.5167502914195935,
+      "balanced_accuracy": 0.6724256822565317,
+      "average_precision": 0.7873212690398711,
+      "roc_auc": 0.7904339718043226,
+      "standardized_partial_roc_auc_fpr_001": 0.6637440322170488,
+      "score_quantiles_by_class": {
+        "0": [
+          0.0,
+          0.0,
+          0.3024285714285715
+        ],
+        "1": [
+          0.0,
+          0.32666666666666666,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.10858916867885478
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.2558123490858917
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.34618834080717487
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.37626767850983095
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.44015177647464643
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.5112107623318386
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.5894446360814074
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.662642290444981
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.7675060365643326
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.7675060365643326
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.7675060365643326
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9982853223593965
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.9555189456342669
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.8007529152511248
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.41865234092944
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.37626767850983095,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 138,
+          "positive_prediction_rate": 0.006856120826709062
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 278,
+          "positive_prediction_rate": 0.04897815362931642
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 2488,
+          "positive_prediction_rate": 0.5722171113155474
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 2332,
+          "positive_prediction_rate": 0.5215835383583091
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 138,
+          "positive_prediction_rate": 0.006856120826709062
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 263,
+          "positive_prediction_rate": 0.03659894238797662
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 4835,
+          "positive_prediction_rate": 0.6615132029005336
+        }
+      ]
+    },
+    {
+      "view": "V0",
+      "model": "RF",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "threshold": 0.6733333333333333,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 14879,
+      "fp": 149,
+      "fn": 434,
+      "tp": 1617,
+      "fpr": 0.009914825658770296,
+      "precision": 0.9156285390713477,
+      "recall": 0.78839590443686,
+      "f1": 0.8472622478386167,
+      "balanced_accuracy": 0.8892405393890448,
+      "average_precision": 0.9028157576712094,
+      "roc_auc": 0.9706271193171414,
+      "standardized_partial_roc_auc_fpr_001": 0.814733843686192,
+      "score_quantiles_by_class": {
+        "0": [
+          0.0,
+          0.0,
+          0.24709145739021895
+        ],
+        "1": [
+          0.060784175662036054,
+          0.9344444444444444,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.32081911262798635
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.7089224768405655
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.78839590443686
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.841053144807411
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.8976109215017065
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.9371038517796197
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.9648951730862994
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.9741589468551926
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9741589468551926
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9741589468551926
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.9862385321100917
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.9862385321100917
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.9862385321100917
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.9862385321100917
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.9862385321100917
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.9862385321100917
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9862385321100917
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.9705284552845529
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.9666666666666667
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.9009304871373837
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12008899818490544
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.78839590443686,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 15,
+          "positive_prediction_rate": 0.009351620947630923
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 94,
+          "positive_prediction_rate": 0.00960065366152589
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 40,
+          "positive_prediction_rate": 0.011010184420589045
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 163,
+          "positive_prediction_rate": 0.7990196078431373
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 360,
+          "positive_prediction_rate": 0.6963249516441006
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 1094,
+          "positive_prediction_rate": 0.8225563909774436
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 6,
+          "positive_prediction_rate": 0.0006181106418048831
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 143,
+          "positive_prediction_rate": 0.026874647622627326
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 148,
+          "positive_prediction_rate": 0.6607142857142857
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 1469,
+          "positive_prediction_rate": 0.8040503557744937
+        }
+      ]
+    },
+    {
+      "view": "V0",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "threshold": -0.690851438346089,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19952,
+      "fp": 176,
+      "fn": 181,
+      "tp": 14314,
+      "fpr": 0.008744038155802861,
+      "precision": 0.9878536922015183,
+      "recall": 0.9875129354949983,
+      "f1": 0.987683284457478,
+      "balanced_accuracy": 0.9893844486695977,
+      "average_precision": 0.9968190635518757,
+      "roc_auc": 0.9960221879042771,
+      "standardized_partial_roc_auc_fpr_001": 0.993183922531266,
+      "score_quantiles_by_class": {
+        "0": [
+          -1.100903338093996,
+          -1.0305659546167436,
+          -0.8826422177073571
+        ],
+        "1": [
+          1.0281394665492498,
+          1.5623847024592137,
+          9.217385833672031
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.9835805450155226
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.9851672990686443
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.9869610210417386
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.9875129354949983
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.9886167644015178
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.9907554329078992
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.9919282511210762
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.9937219730941704
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.995722662987237
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9971024491203864
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9986892031735081
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.42131728868736196
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.9875129354949983,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 176,
+          "positive_prediction_rate": 0.008744038155802861
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 5495,
+          "positive_prediction_rate": 0.9681113460183227
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 4348,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 4471,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 176,
+          "positive_prediction_rate": 0.008744038155802861
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 7186,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 7128,
+          "positive_prediction_rate": 0.9752360103981392
+        }
+      ]
+    },
+    {
+      "view": "V0",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "threshold": -0.690851438346089,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 1144,
+      "fp": 13884,
+      "fn": 27,
+      "tp": 2024,
+      "fpr": 0.9238754325259516,
+      "precision": 0.12723158159416645,
+      "recall": 0.9868356899073623,
+      "f1": 0.22540230525084914,
+      "balanced_accuracy": 0.5314801286907054,
+      "average_precision": 0.1868925027190223,
+      "roc_auc": 0.4597019417159479,
+      "standardized_partial_roc_auc_fpr_001": 0.5261484828074938,
+      "score_quantiles_by_class": {
+        "0": [
+          -1.022784915555543,
+          3.258688718750703,
+          6.051324490743324
+        ],
+        "1": [
+          0.9981872598709152,
+          1.6501525427211636,
+          11.978003901094233
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.016089712335446125
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.04973183812774257
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.09702584105314481
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.11311555338859093
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.1599219892735251
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.19600195026816186
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.29644076060458313
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.32569478303266697
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.3315455875182838
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.7854705021940517
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.8235294117647058
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.8235294117647058
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.7317073170731707
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.676923076923077
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.65234375
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.5464190981432361
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.18894952251023192
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.12746081504702195
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.12746081504702195
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.12746081504702195
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.1237629736905624
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.09702584105314481,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 460,
+          "positive_prediction_rate": 0.286783042394015
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 9791,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 3633,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 177,
+          "positive_prediction_rate": 0.8676470588235294
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 517,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 1330,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 9707,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 4177,
+          "positive_prediction_rate": 0.7850028190189814
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 224,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 1800,
+          "positive_prediction_rate": 0.9852216748768473
+        }
+      ]
+    },
+    {
+      "view": "V0",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "threshold": 0.15325277018002637,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 20023,
+      "fp": 105,
+      "fn": 9959,
+      "tp": 4536,
+      "fpr": 0.005216613672496025,
+      "precision": 0.9773755656108597,
+      "recall": 0.3129354949982753,
+      "f1": 0.47408026755852845,
+      "balanced_accuracy": 0.6538594406628896,
+      "average_precision": 0.6494897766025651,
+      "roc_auc": 0.5453848971275113,
+      "standardized_partial_roc_auc_fpr_001": 0.6499605235450115,
+      "score_quantiles_by_class": {
+        "0": [
+          -1.4578221746000524,
+          -0.7031922657092935,
+          -0.12613913693283943
+        ],
+        "1": [
+          -2.12900850706173,
+          -0.5540600294686866,
+          2.4043481830620173
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.1466022766471197
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.2707140393239048
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.3118316660917558
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.32901000344946535
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.3528113142462918
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.3869610210417385
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.4157295619179027
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.45629527423249394
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.5123145912383581
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.5581234908589169
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.623870300103484
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9990049751243781
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.809437386569873
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.41865234092944
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.41865234092944
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.32901000344946535,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 105,
+          "positive_prediction_rate": 0.005216613672496025
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 241,
+          "positive_prediction_rate": 0.042459478505990134
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 1923,
+          "positive_prediction_rate": 0.4422723091076357
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 2372,
+          "positive_prediction_rate": 0.5305300827555357
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 105,
+          "positive_prediction_rate": 0.005216613672496025
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 563,
+          "positive_prediction_rate": 0.07834678541608683
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 3973,
+          "positive_prediction_rate": 0.5435764126419483
+        }
+      ]
+    },
+    {
+      "view": "V0",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "threshold": 0.15325277018002637,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 14878,
+      "fp": 150,
+      "fn": 953,
+      "tp": 1098,
+      "fpr": 0.009981368112856001,
+      "precision": 0.8798076923076923,
+      "recall": 0.5353486104339347,
+      "f1": 0.6656562594725675,
+      "balanced_accuracy": 0.7626836211605393,
+      "average_precision": 0.8102307773751583,
+      "roc_auc": 0.9532936860133148,
+      "standardized_partial_roc_auc_fpr_001": 0.7094218658539667,
+      "score_quantiles_by_class": {
+        "0": [
+          -2.391183952842826,
+          -1.3700076634565095,
+          -0.2231504290720945
+        ],
+        "1": [
+          -0.7851784506767119,
+          0.183488935359698,
+          2.7397451963632906
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.03169185763042418
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.3022915650901999
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.4568503169185763
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.5353486104339347
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.628961482203803
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.7752315943442223
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.8600682593856656
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.9444173573866407
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.9804973183812774
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9936616284739151
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9985372988785958
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.9911504424778761
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.983132530120482
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9827956989247312
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.9426605504587156
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.8386440677966102
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.6360465116279069
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12039211082413712
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.5353486104339347,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 18,
+          "positive_prediction_rate": 0.011221945137157107
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 75,
+          "positive_prediction_rate": 0.007660096006536615
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 57,
+          "positive_prediction_rate": 0.01568951279933939
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 115,
+          "positive_prediction_rate": 0.5637254901960784
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 263,
+          "positive_prediction_rate": 0.5087040618955513
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 720,
+          "positive_prediction_rate": 0.5413533834586466
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 10,
+          "positive_prediction_rate": 0.0010301844030081385
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 140,
+          "positive_prediction_rate": 0.02631084382634843
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 114,
+          "positive_prediction_rate": 0.5089285714285714
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 984,
+          "positive_prediction_rate": 0.5385878489326765
+        }
+      ]
+    },
+    {
+      "view": "V1",
+      "model": "RF",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "threshold": 0.24355675805675805,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19955,
+      "fp": 173,
+      "fn": 118,
+      "tp": 14377,
+      "fpr": 0.008594992050874405,
+      "precision": 0.9881099656357388,
+      "recall": 0.9918592618144187,
+      "f1": 0.9899810638664142,
+      "balanced_accuracy": 0.9916321348817722,
+      "average_precision": 0.9974151113953634,
+      "roc_auc": 0.9970027748590461,
+      "standardized_partial_roc_auc_fpr_001": 0.9943009938947156,
+      "score_quantiles_by_class": {
+        "0": [
+          0.0,
+          0.0,
+          0.03333333333333333
+        ],
+        "1": [
+          0.9466666666666667,
+          1.0,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.9319765436357365
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.9846843739220421
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.9912383580545016
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.9918592618144187
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.9929630907209382
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.9939979303208003
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.9946878233873749
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.9956536736805796
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.9964815453604692
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9966885132804415
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9966885132804415
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.9918592618144187,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 173,
+          "positive_prediction_rate": 0.008594992050874405
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 5558,
+          "positive_prediction_rate": 0.9792107117688513
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 4348,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 4471,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 173,
+          "positive_prediction_rate": 0.008594992050874405
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 7184,
+          "positive_prediction_rate": 0.9997216810464793
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 7193,
+          "positive_prediction_rate": 0.9841291558352716
+        }
+      ]
+    },
+    {
+      "view": "V1",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "threshold": 0.24355675805675805,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 926,
+      "fp": 14102,
+      "fn": 24,
+      "tp": 2027,
+      "fpr": 0.9383816875166356,
+      "precision": 0.12567425134850269,
+      "recall": 0.9882983910287665,
+      "f1": 0.222992299229923,
+      "balanced_accuracy": 0.5249583517560654,
+      "average_precision": 0.12082544255166978,
+      "roc_auc": 0.5041136603514818,
+      "standardized_partial_roc_auc_fpr_001": 0.5000139483260051,
+      "score_quantiles_by_class": {
+        "0": [
+          0.006691826221877003,
+          1.0,
+          1.0
+        ],
+        "1": [
+          0.9666666666666667,
+          1.0,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.12567425134850269
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12008899818490544
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.0,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 678,
+          "positive_prediction_rate": 0.4226932668329177
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 9791,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 3633,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 180,
+          "positive_prediction_rate": 0.8823529411764706
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 517,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 1330,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 9707,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 4395,
+          "positive_prediction_rate": 0.8259725615485811
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 224,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 1803,
+          "positive_prediction_rate": 0.986863711001642
+        }
+      ]
+    },
+    {
+      "view": "V1",
+      "model": "RF",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "threshold": 0.6777962962962966,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19993,
+      "fp": 135,
+      "fn": 10018,
+      "tp": 4477,
+      "fpr": 0.006707074721780604,
+      "precision": 0.9707285342584562,
+      "recall": 0.30886512590548465,
+      "f1": 0.46862406447898675,
+      "balanced_accuracy": 0.651079025591852,
+      "average_precision": 0.7818511625481063,
+      "roc_auc": 0.7905614930262121,
+      "standardized_partial_roc_auc_fpr_001": 0.6392440731174341,
+      "score_quantiles_by_class": {
+        "0": [
+          0.0,
+          0.0,
+          0.32
+        ],
+        "1": [
+          0.0,
+          0.31291587007763483,
+          0.9933333333333333
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.04229044498102794
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.2088996205588134
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.3035529492928596
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.324387719903415
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.39903414970679546
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.4936184891341842
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.5948947913073473
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.6662987236978268
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.768609865470852
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.768609865470852
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.768609865470852
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.9993997599039616
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.9993997599039616
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9947403024326101
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.9351851851851852
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.8080705009276438
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.41865234092944
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.324387719903415,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 135,
+          "positive_prediction_rate": 0.006707074721780604
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 329,
+          "positive_prediction_rate": 0.05796335447498238
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 2146,
+          "positive_prediction_rate": 0.4935602575896964
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 2002,
+          "positive_prediction_rate": 0.4477745470811899
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 135,
+          "positive_prediction_rate": 0.006707074721780604
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 865,
+          "positive_prediction_rate": 0.12037294739771778
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 3612,
+          "positive_prediction_rate": 0.49418525106033656
+        }
+      ]
+    },
+    {
+      "view": "V1",
+      "model": "RF",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "threshold": 0.6777962962962966,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 14878,
+      "fp": 150,
+      "fn": 552,
+      "tp": 1499,
+      "fpr": 0.009981368112856001,
+      "precision": 0.9090357792601577,
+      "recall": 0.7308629936616284,
+      "f1": 0.8102702702702703,
+      "balanced_accuracy": 0.8604408127743862,
+      "average_precision": 0.8825860245012481,
+      "roc_auc": 0.9648803299986619,
+      "standardized_partial_roc_auc_fpr_001": 0.7885390341309295,
+      "score_quantiles_by_class": {
+        "0": [
+          0.0,
+          0.0,
+          0.28882010582010587
+        ],
+        "1": [
+          0.04400793650793651,
+          0.8883333333333333,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.33008288639687955
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.6470014627011214
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.7308629936616284
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.8054607508532423
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.8722574353973671
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.9141882008776206
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.9541686981960019
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.9746465138956607
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9746465138956607
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9746465138956607
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.9841772151898734
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.9841772151898734
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.9841772151898734
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.9841772151898734
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.9841772151898734
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.9841772151898734
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9832935560859188
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.9754959159859977
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.9544753086419753
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.8552083333333333
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12008899818490544
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.7308629936616284,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 15,
+          "positive_prediction_rate": 0.009351620947630923
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 99,
+          "positive_prediction_rate": 0.010111326728628332
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 36,
+          "positive_prediction_rate": 0.00990916597853014
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 161,
+          "positive_prediction_rate": 0.7892156862745098
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 344,
+          "positive_prediction_rate": 0.6653771760154739
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 994,
+          "positive_prediction_rate": 0.7473684210526316
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 49,
+          "positive_prediction_rate": 0.005047903574739878
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 101,
+          "positive_prediction_rate": 0.018981394474722798
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 170,
+          "positive_prediction_rate": 0.7589285714285714
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 1329,
+          "positive_prediction_rate": 0.7274220032840722
+        }
+      ]
+    },
+    {
+      "view": "V1",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "threshold": 0.324980510630688,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19927,
+      "fp": 201,
+      "fn": 4851,
+      "tp": 9644,
+      "fpr": 0.009986089030206678,
+      "precision": 0.9795835449466734,
+      "recall": 0.6653328734046223,
+      "f1": 0.7924404272801973,
+      "balanced_accuracy": 0.8276733921872078,
+      "average_precision": 0.9313464879295256,
+      "roc_auc": 0.9326833584137066,
+      "standardized_partial_roc_auc_fpr_001": 0.8245386203360592,
+      "score_quantiles_by_class": {
+        "0": [
+          -0.8383046069428168,
+          -0.6587819569167213,
+          -0.3598023642306169
+        ],
+        "1": [
+          -0.6277694138325245,
+          42.54866789619783,
+          139.9214199869869
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.6268368402897551
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.641117626767851
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.6507761296998965
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.6653328734046223
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.6939634356674715
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.7506036564332529
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.8150396688513281
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.8784408416695412
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.9495688168333908
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9801310796826492
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.993515005174198
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.864729981378026
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.6653328734046223,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 201,
+          "positive_prediction_rate": 0.009986089030206678
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 825,
+          "positive_prediction_rate": 0.14534883720930233
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 4348,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 4471,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 201,
+          "positive_prediction_rate": 0.009986089030206678
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 2535,
+          "positive_prediction_rate": 0.3527692735875313
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 7109,
+          "positive_prediction_rate": 0.9726364755780544
+        }
+      ]
+    },
+    {
+      "view": "V1",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "threshold": 0.324980510630688,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 1587,
+      "fp": 13441,
+      "fn": 50,
+      "tp": 2001,
+      "fpr": 0.8943971253659835,
+      "precision": 0.12958166040668306,
+      "recall": 0.9756216479765968,
+      "f1": 0.2287772251757846,
+      "balanced_accuracy": 0.5406122613053066,
+      "average_precision": 0.24708574162578906,
+      "roc_auc": 0.5821512179377952,
+      "standardized_partial_roc_auc_fpr_001": 0.5394551802428188,
+      "score_quantiles_by_class": {
+        "0": [
+          -0.6027037470709544,
+          42.43066067055157,
+          127.55183412141373
+        ],
+        "1": [
+          2.603130368215492,
+          42.8709988628943,
+          260.1625652093123
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.0628961482203803
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.09458800585080449
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.10726474890297416
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.11165285226718674
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.1545587518283764
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.2257435397367138
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.4583130180399805
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.5928815212091663
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.6304241833252072
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.6908824963432472
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.9014084507042254
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.9014084507042254
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.9014084507042254
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.9014084507042254
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.9014084507042254
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.6338461538461538
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.3021784961349262
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.2474154135338346
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.15776667947240364
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.13042636908985358
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12025798885957198
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.10726474890297416,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 17,
+          "positive_prediction_rate": 0.01059850374064838
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 9791,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 3633,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 154,
+          "positive_prediction_rate": 0.7549019607843137
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 517,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 1330,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 9267,
+          "positive_prediction_rate": 0.9546718862676419
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 4174,
+          "positive_prediction_rate": 0.7844390152227025
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 205,
+          "positive_prediction_rate": 0.9151785714285714
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 1796,
+          "positive_prediction_rate": 0.983032293377121
+        }
+      ]
+    },
+    {
+      "view": "V1",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "threshold": -0.00720560753042121,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 20093,
+      "fp": 35,
+      "fn": 10066,
+      "tp": 4429,
+      "fpr": 0.0017388712241653418,
+      "precision": 0.9921594982078853,
+      "recall": 0.3055536391859262,
+      "f1": 0.46721873516535684,
+      "balanced_accuracy": 0.6519073839808804,
+      "average_precision": 0.7354461193132891,
+      "roc_auc": 0.7071144262782352,
+      "standardized_partial_roc_auc_fpr_001": 0.6612461713603799,
+      "score_quantiles_by_class": {
+        "0": [
+          -1.5454156290785472,
+          -0.8794187984563342,
+          -0.378354755729818
+        ],
+        "1": [
+          -1.4899070271438686,
+          -0.5187120274477046,
+          2.02813791166664
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.16309072093825458
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.29154880993446014
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.3365988271817868
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.35591583304587787
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.3846843739220421
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.4317350810624353
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.4774060020696792
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.5410141428078648
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.6636771300448431
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.7635736460848569
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.8730596757502587
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9993410214168039
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.9015222118670394
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.6013355362797742
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.4665031365610423
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.35591583304587787,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 35,
+          "positive_prediction_rate": 0.0017388712241653418
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 298,
+          "positive_prediction_rate": 0.05250176180408739
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 1730,
+          "positive_prediction_rate": 0.3978840846366145
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 2401,
+          "positive_prediction_rate": 0.5370163274435249
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 35,
+          "positive_prediction_rate": 0.0017388712241653418
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 871,
+          "positive_prediction_rate": 0.12120790425827999
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 3558,
+          "positive_prediction_rate": 0.48679709946641125
+        }
+      ]
+    },
+    {
+      "view": "V1",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "threshold": -0.00720560753042121,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 14883,
+      "fp": 145,
+      "fn": 1079,
+      "tp": 972,
+      "fpr": 0.009648655842427469,
+      "precision": 0.8701880035810206,
+      "recall": 0.47391516333495853,
+      "f1": 0.6136363636363636,
+      "balanced_accuracy": 0.7321332537462655,
+      "average_precision": 0.7458659824600112,
+      "roc_auc": 0.9244071232804891,
+      "standardized_partial_roc_auc_fpr_001": 0.6842252100112549,
+      "score_quantiles_by_class": {
+        "0": [
+          -1.7422031735253996,
+          -1.0012532687546305,
+          -0.3013988240312255
+        ],
+        "1": [
+          -0.8693670052422422,
+          -0.038038889254212505,
+          2.2623023861455738
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.034129692832764506
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.23256947830326669
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.40955631399317405
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.47391516333495853
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.5514383227693808
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.6782057532910776
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.7820575329107752
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.8800585080448562
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.9536811311555339
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9834227206240859
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9926864943929791
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.9707724425887265
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.9707724425887265
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9707724425887265
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.9235095613048369
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.7533577533577533
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.5006090133982948
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12048405098983728
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.47391516333495853,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 10,
+          "positive_prediction_rate": 0.006234413965087282
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 55,
+          "positive_prediction_rate": 0.005617403738126851
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 80,
+          "positive_prediction_rate": 0.02202036884117809
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 146,
+          "positive_prediction_rate": 0.7156862745098039
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 213,
+          "positive_prediction_rate": 0.4119922630560928
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 613,
+          "positive_prediction_rate": 0.46090225563909776
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 80,
+          "positive_prediction_rate": 0.008241475224065108
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 65,
+          "positive_prediction_rate": 0.012215748919376056
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 164,
+          "positive_prediction_rate": 0.7321428571428571
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 808,
+          "positive_prediction_rate": 0.4422550629447181
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "RF",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "threshold": 0.8922222222222221,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19929,
+      "fp": 199,
+      "fn": 7258,
+      "tp": 7237,
+      "fpr": 0.009886724960254372,
+      "precision": 0.9732383001613771,
+      "recall": 0.4992756122800966,
+      "f1": 0.6599790251242533,
+      "balanced_accuracy": 0.7446944436599211,
+      "average_precision": 0.8279734906888908,
+      "roc_auc": 0.8087427048469649,
+      "standardized_partial_roc_auc_fpr_001": 0.7024622448949307,
+      "score_quantiles_by_class": {
+        "0": [
+          0.09923655203989962,
+          0.20838558486835684,
+          0.5059432616947316
+        ],
+        "1": [
+          0.16054321066906382,
+          0.8876111111111112,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.45567437047257675
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.4992756122800966
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.5301138323559849
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.5848913418420145
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.6374611935150052
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.7008623663332183
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.7801310796826492
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.8513280441531562
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.941635046567782
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.9932315168344324
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.9932315168344324
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.9932315168344324
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.9932315168344324
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.9932315168344324
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.9932315168344324
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9932315168344324
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.9921488308585082
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.8781398164027036
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.5612541126378944
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.4992756122800966,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 199,
+          "positive_prediction_rate": 0.009886724960254372
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 1034,
+          "positive_prediction_rate": 0.1821705426356589
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 3346,
+          "positive_prediction_rate": 0.7695492180312787
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 2857,
+          "positive_prediction_rate": 0.6390069335719079
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 199,
+          "positive_prediction_rate": 0.009886724960254372
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 2077,
+          "positive_prediction_rate": 0.2890342332312831
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 5160,
+          "positive_prediction_rate": 0.7059789300861951
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "threshold": 0.8922222222222221,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 12225,
+      "fp": 2803,
+      "fn": 528,
+      "tp": 1523,
+      "fpr": 0.18651849880223584,
+      "precision": 0.3520573277854831,
+      "recall": 0.7425646026328621,
+      "f1": 0.47765406931158855,
+      "balanced_accuracy": 0.7780230519153131,
+      "average_precision": 0.32552822846186175,
+      "roc_auc": 0.8251486222954272,
+      "standardized_partial_roc_auc_fpr_001": 0.5073670223652971,
+      "score_quantiles_by_class": {
+        "0": [
+          0.057949109563130166,
+          0.22096200830812682,
+          1.0
+        ],
+        "1": [
+          0.19414289190515877,
+          1.0,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.7786445636274988
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.916626036079961
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9429546562652364
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9834227206240859
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.3535883970992748
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.3535883970992748
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.3535883970992748
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.3535883970992748
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.3535883970992748
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.3535883970992748
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.3535883970992748
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.3535883970992748
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.3535883970992748
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.3359934520155515
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12008899818490544
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.0,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 419,
+          "positive_prediction_rate": 0.26122194513715713
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 1966,
+          "positive_prediction_rate": 0.2007966499846798
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 418,
+          "positive_prediction_rate": 0.11505642719515552
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 170,
+          "positive_prediction_rate": 0.8333333333333334
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 342,
+          "positive_prediction_rate": 0.6615087040618955
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 1011,
+          "positive_prediction_rate": 0.7601503759398496
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 1613,
+          "positive_prediction_rate": 0.16616874420521274
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 1190,
+          "positive_prediction_rate": 0.22364217252396165
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 193,
+          "positive_prediction_rate": 0.8616071428571429
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 1330,
+          "positive_prediction_rate": 0.7279693486590039
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "RF",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "threshold": 0.8057777777777778,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19932,
+      "fp": 196,
+      "fn": 10881,
+      "tp": 3614,
+      "fpr": 0.009737678855325914,
+      "precision": 0.9485564304461942,
+      "recall": 0.24932735426008967,
+      "f1": 0.39486479104069927,
+      "balanced_accuracy": 0.6197948377023819,
+      "average_precision": 0.7316876976608869,
+      "roc_auc": 0.731599962722193,
+      "standardized_partial_roc_auc_fpr_001": 0.5847107783664744,
+      "score_quantiles_by_class": {
+        "0": [
+          0.0,
+          0.030948351963405004,
+          0.3438165343915328
+        ],
+        "1": [
+          0.0,
+          0.17441916348678443,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.08285615729561918
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.18351155570886513
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.25222490513970336
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.3241117626767851
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.40620903759917215
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.45939979303208
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.566540186271128
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.7075543290789927
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.8061400482925146
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.8863056226284926
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.9870775347912525
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.9870775347912525
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.9870775347912525
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.9870775347912525
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.9870775347912525
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.9845774213448488
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9599870926105195
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.8658718330849479
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.6630279304374012
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.4964778209452248
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.25222490513970336,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 196,
+          "positive_prediction_rate": 0.009737678855325914
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 433,
+          "positive_prediction_rate": 0.0762861169837914
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 2165,
+          "positive_prediction_rate": 0.49793008279668816
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 1016,
+          "positive_prediction_rate": 0.2272422276895549
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 196,
+          "positive_prediction_rate": 0.009737678855325914
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 801,
+          "positive_prediction_rate": 0.11146674088505427
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 2813,
+          "positive_prediction_rate": 0.38486797099466413
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "RF",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "threshold": 0.8057777777777778,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 14878,
+      "fp": 150,
+      "fn": 1422,
+      "tp": 629,
+      "fpr": 0.009981368112856001,
+      "precision": 0.8074454428754814,
+      "recall": 0.30667966845441247,
+      "f1": 0.44452296819787984,
+      "balanced_accuracy": 0.6483491501707782,
+      "average_precision": 0.569873034222407,
+      "roc_auc": 0.8342212365618957,
+      "standardized_partial_roc_auc_fpr_001": 0.6182335849986905,
+      "score_quantiles_by_class": {
+        "0": [
+          0.0,
+          0.012722169200651882,
+          0.301185141631537
+        ],
+        "1": [
+          0.0,
+          0.22344444444444445,
+          1.0
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.0
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.18966357874207704
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.25841053144807413
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.30667966845441247
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.3705509507557289
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.4734275962944905
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.5260848366650415
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.7913213066796685
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.8766455387615797
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9146757679180887
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9185763042418332
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 0.9744408945686901
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 0.9744408945686901
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 0.9744408945686901
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 0.9744408945686901
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 0.9744408945686901
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 0.9744408945686901
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9381898454746137
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.6818936877076412
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.38229665071770336
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.335995085995086
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12008899818490544
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.30667966845441247,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 31,
+          "positive_prediction_rate": 0.019326683291770574
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 83,
+          "positive_prediction_rate": 0.008477172913900521
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 36,
+          "positive_prediction_rate": 0.00990916597853014
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 157,
+          "positive_prediction_rate": 0.7696078431372549
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 269,
+          "positive_prediction_rate": 0.5203094777562862
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 203,
+          "positive_prediction_rate": 0.15263157894736842
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 88,
+          "positive_prediction_rate": 0.009065622746471618
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 62,
+          "positive_prediction_rate": 0.011651945123097163
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 137,
+          "positive_prediction_rate": 0.6116071428571429
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 492,
+          "positive_prediction_rate": 0.26929392446633826
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "threshold": 0.5272474366556832,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19927,
+      "fp": 201,
+      "fn": 10364,
+      "tp": 4131,
+      "fpr": 0.009986089030206678,
+      "precision": 0.953601108033241,
+      "recall": 0.2849948258020007,
+      "f1": 0.438837839273384,
+      "balanced_accuracy": 0.637504368385897,
+      "average_precision": 0.7482656065577177,
+      "roc_auc": 0.7357437135002421,
+      "standardized_partial_roc_auc_fpr_001": 0.6124498099156408,
+      "score_quantiles_by_class": {
+        "0": [
+          -0.6431840799281692,
+          -0.39256439774506413,
+          0.008591052773124525
+        ],
+        "1": [
+          -0.5030299082569888,
+          -0.13193831405330614,
+          4.5206385143804635
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.10976198689203173
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.18026905829596412
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.23856502242152466
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.2849948258020007
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.34087616419454986
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.4278716798896171
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.5045877888927216
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.5873749568816833
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.7026560883063125
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.7798551224560193
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.8955501897205933
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9807692307692307
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.8922745460141582
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.6673455532926001
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.47967967967967967
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.2849948258020007,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 201,
+          "positive_prediction_rate": 0.009986089030206678
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 686,
+          "positive_prediction_rate": 0.12085976039464412
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 2388,
+          "positive_prediction_rate": 0.5492180312787488
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 1057,
+          "positive_prediction_rate": 0.23641243569671214
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 201,
+          "positive_prediction_rate": 0.009986089030206678
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 1197,
+          "positive_prediction_rate": 0.16657389368215975
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 2934,
+          "positive_prediction_rate": 0.4014229032699412
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "threshold": 0.5272474366556832,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "A-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 14911,
+      "fp": 117,
+      "fn": 1416,
+      "tp": 635,
+      "fpr": 0.007785467128027681,
+      "precision": 0.8444148936170213,
+      "recall": 0.3096050706972209,
+      "f1": 0.4530859793078844,
+      "balanced_accuracy": 0.6509098017845967,
+      "average_precision": 0.5218957024607618,
+      "roc_auc": 0.7964098577827807,
+      "standardized_partial_roc_auc_fpr_001": 0.6315826388518225,
+      "score_quantiles_by_class": {
+        "0": [
+          -0.6784752339190369,
+          -0.4239203376601281,
+          0.04815062114249737
+        ],
+        "1": [
+          -0.4392640071092952,
+          -0.22259649254775948,
+          3.834467675615601
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.12237932715748416
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.20624085811799123
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.2715748415407119
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.3369088249634325
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.3720136518771331
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.42662116040955633
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.4519746465138957
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.5314480741101901
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.8756704046806436
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9609946367625548
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9829351535836177
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9762470308788599
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.618510158013544
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.24491525423728813
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.24491525423728813
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12020865080295393
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.3369088249634325,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 19,
+          "positive_prediction_rate": 0.011845386533665835
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 74,
+          "positive_prediction_rate": 0.007557961393116127
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 24,
+          "positive_prediction_rate": 0.006606110652353427
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 166,
+          "positive_prediction_rate": 0.8137254901960784
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 295,
+          "positive_prediction_rate": 0.5705996131528046
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 174,
+          "positive_prediction_rate": 0.13082706766917293
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 77,
+          "positive_prediction_rate": 0.007932419903162666
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 40,
+          "positive_prediction_rate": 0.007517383950385266
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 143,
+          "positive_prediction_rate": 0.6383928571428571
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 492,
+          "positive_prediction_rate": 0.26929392446633826
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "threshold": -0.12550875610215517,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "cross_source_labeled_validation_exploratory",
+      "status": "ok",
+      "support": 34623,
+      "class_counts": {
+        "0": 20128,
+        "1": 14495
+      },
+      "class_group_counts": {
+        "0": 19839,
+        "1": 9844
+      },
+      "tn": 19853,
+      "fp": 275,
+      "fn": 10140,
+      "tp": 4355,
+      "fpr": 0.01366255961844197,
+      "precision": 0.9406047516198704,
+      "recall": 0.3004484304932735,
+      "f1": 0.45542483660130717,
+      "balanced_accuracy": 0.6433929354374157,
+      "average_precision": 0.7534155404594287,
+      "roc_auc": 0.7336678681755838,
+      "standardized_partial_roc_auc_fpr_001": 0.606772040712052,
+      "score_quantiles_by_class": {
+        "0": [
+          -1.1135256760013095,
+          -0.790014772621985,
+          -0.48372347613580474
+        ],
+        "1": [
+          -0.9865007551392733,
+          -0.5432799701195634,
+          3.448988554002632
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.1050707140393239
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.16971369437737152
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.22083477061055537
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.28271817868230426
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.3485339772335288
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.43808209727492237
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.5436357364608486
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.6175922731976544
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.6887892376681615
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.7746119351500518
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.8758192480165574
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9811881188118812
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.9020674646354734
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.7400255210548703
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.46728708403835306
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.41865234092944
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.28271817868230426,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 275,
+          "positive_prediction_rate": 0.01366255961844197
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 5676,
+          "groups": 4902,
+          "predicted_positive": 767,
+          "positive_prediction_rate": 0.13513037350246654
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 4348,
+          "groups": 3525,
+          "predicted_positive": 2489,
+          "positive_prediction_rate": 0.5724471021159153
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 4471,
+          "groups": 1802,
+          "predicted_positive": 1099,
+          "positive_prediction_rate": 0.24580630731380004
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "suppressed"
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 20128,
+          "groups": 19839,
+          "predicted_positive": 275,
+          "positive_prediction_rate": 0.01366255961844197
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 7186,
+          "groups": 5577,
+          "predicted_positive": 1296,
+          "positive_prediction_rate": 0.18035068188143613
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 7309,
+          "groups": 4589,
+          "predicted_positive": 3059,
+          "positive_prediction_rate": 0.4185251060336571
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "threshold": -0.12550875610215517,
+      "threshold_method": "validation_max_recall_under_fpr",
+      "threshold_selection": "B-validation",
+      "evaluation_type": "source_validation",
+      "status": "ok",
+      "support": 17079,
+      "class_counts": {
+        "0": 15028,
+        "1": 2051
+      },
+      "class_group_counts": {
+        "0": 13017,
+        "1": 1045
+      },
+      "tn": 14878,
+      "fp": 150,
+      "fn": 1378,
+      "tp": 673,
+      "fpr": 0.009981368112856001,
+      "precision": 0.8177399756986634,
+      "recall": 0.32813261823500733,
+      "f1": 0.4683368128044537,
+      "balanced_accuracy": 0.6590756250610756,
+      "average_precision": 0.5482081076016172,
+      "roc_auc": 0.8274232808654789,
+      "standardized_partial_roc_auc_fpr_001": 0.6281515720635336,
+      "score_quantiles_by_class": {
+        "0": [
+          -1.1386621452272285,
+          -0.8076726245741144,
+          -0.40921582253210503
+        ],
+        "1": [
+          -0.8229170709678558,
+          -0.5164733232441214,
+          2.8786394373315973
+        ]
+      },
+      "roc_grid": [
+        {
+          "fpr_cap": 0.0,
+          "max_recall": 0.11750365675280351
+        },
+        {
+          "fpr_cap": 0.001,
+          "max_recall": 0.19502681618722575
+        },
+        {
+          "fpr_cap": 0.005,
+          "max_recall": 0.265236470014627
+        },
+        {
+          "fpr_cap": 0.01,
+          "max_recall": 0.32813261823500733
+        },
+        {
+          "fpr_cap": 0.02,
+          "max_recall": 0.3749390541199415
+        },
+        {
+          "fpr_cap": 0.05,
+          "max_recall": 0.4232081911262799
+        },
+        {
+          "fpr_cap": 0.1,
+          "max_recall": 0.4870794734275963
+        },
+        {
+          "fpr_cap": 0.2,
+          "max_recall": 0.5802047781569966
+        },
+        {
+          "fpr_cap": 0.4,
+          "max_recall": 0.8722574353973671
+        },
+        {
+          "fpr_cap": 0.6,
+          "max_recall": 0.9546562652364701
+        },
+        {
+          "fpr_cap": 0.8,
+          "max_recall": 0.9858605558264262
+        },
+        {
+          "fpr_cap": 1.0,
+          "max_recall": 1.0
+        }
+      ],
+      "precision_recall_envelope_grid": [
+        {
+          "min_recall": 0.0,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.001,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.005,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.01,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.02,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.05,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.1,
+          "max_precision": 1.0
+        },
+        {
+          "min_recall": 0.2,
+          "max_precision": 0.9516129032258065
+        },
+        {
+          "min_recall": 0.4,
+          "max_precision": 0.6412037037037037
+        },
+        {
+          "min_recall": 0.6,
+          "max_precision": 0.31437297194121017
+        },
+        {
+          "min_recall": 0.8,
+          "max_precision": 0.31437297194121017
+        },
+        {
+          "min_recall": 1.0,
+          "max_precision": 0.12011009604122745
+        }
+      ],
+      "oracle_recall_at_fpr_001": 0.32813261823500733,
+      "oracle_note": "Descriptive curve from these labeled validation rows, not source-selected threshold and not independent test.",
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 0,
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "predicted_positive": 24,
+          "positive_prediction_rate": 0.014962593516209476
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 0,
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "predicted_positive": 97,
+          "positive_prediction_rate": 0.009907057501787355
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 0,
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "predicted_positive": 29,
+          "positive_prediction_rate": 0.007982383704927057
+        },
+        {
+          "attribute": "path",
+          "value": "empty",
+          "label": 1,
+          "status": "ok",
+          "rows": 204,
+          "groups": 174,
+          "predicted_positive": 168,
+          "positive_prediction_rate": 0.8235294117647058
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "label": 1,
+          "status": "ok",
+          "rows": 517,
+          "groups": 424,
+          "predicted_positive": 308,
+          "positive_prediction_rate": 0.5957446808510638
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "label": 1,
+          "status": "ok",
+          "rows": 1330,
+          "groups": 525,
+          "predicted_positive": 197,
+          "positive_prediction_rate": 0.1481203007518797
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 0,
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "predicted_positive": 100,
+          "positive_prediction_rate": 0.010301844030081385
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 0,
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "predicted_positive": 50,
+          "positive_prediction_rate": 0.009396729937981583
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "label": 1,
+          "status": "ok",
+          "rows": 224,
+          "groups": 184,
+          "predicted_positive": 148,
+          "positive_prediction_rate": 0.6607142857142857
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "label": 1,
+          "status": "ok",
+          "rows": 1827,
+          "groups": 895,
+          "predicted_positive": 525,
+          "positive_prediction_rate": 0.28735632183908044
+        }
+      ]
+    }
+  ],
+  "paired_bootstrap": [
+    {
+      "view": "V1",
+      "baseline": "V0",
+      "model": "RF",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.0011424571961947793,
+            0.000620291246081065
+          ],
+          "fpr": [
+            -0.0009544515401946419,
+            0.0012996321049408982
+          ],
+          "recall": [
+            -0.0009156630008535033,
+            0.00014198571536322148
+          ],
+          "roc_auc": [
+            0.00016414953536806888,
+            0.0008120065322167552
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V1",
+      "baseline": "V0",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.0004003537171323464,
+            0.00026670434548134865
+          ],
+          "fpr": [
+            0.00033863794793018707,
+            0.0014728665928717831
+          ],
+          "recall": [
+            -0.0010579222907989903,
+            0.002197860170668084
+          ],
+          "roc_auc": [
+            -0.020859468863484217,
+            -0.005910828240895863
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V1",
+      "baseline": "V0",
+      "model": "RF",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.1148905352503841,
+            0.00030512040447026455
+          ],
+          "fpr": [
+            -0.000898257790899315,
+            0.0006487614242042546
+          ],
+          "recall": [
+            -0.10505875280952513,
+            0.0002659985100899394
+          ],
+          "roc_auc": [
+            -0.004054853483954226,
+            0.004273805288067402
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V1",
+      "baseline": "V0",
+      "model": "RF",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.07662971886722665,
+            -0.011971631280841763
+          ],
+          "fpr": [
+            -0.001278813000387889,
+            0.0013519288698563897
+          ],
+          "recall": [
+            -0.11580848619241219,
+            -0.02138774921538324
+          ],
+          "roc_auc": [
+            -0.009500902300820676,
+            -0.002867230663555145
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V1",
+      "baseline": "V0",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.21928745043803655,
+            -0.17160489107102198
+          ],
+          "fpr": [
+            9.870789838678105e-05,
+            0.00223485238934069
+          ],
+          "recall": [
+            -0.35425956758176114,
+            -0.2892250634265579
+          ],
+          "roc_auc": [
+            -0.06980467077595985,
+            -0.05612662999578924
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V1",
+      "baseline": "V0",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            0.0015205629964183496,
+            0.004861535120995537
+          ],
+          "fpr": [
+            -0.032377250194011234,
+            -0.026913465715411363
+          ],
+          "recall": [
+            -0.019466183922657906,
+            -0.005682848950323653
+          ],
+          "roc_auc": [
+            0.0996463486288883,
+            0.14640182327401505
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V1",
+      "baseline": "V0",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.014454586739654267,
+            -0.0006846752572807142
+          ],
+          "fpr": [
+            -0.004370143343126707,
+            -0.0027414583644491523
+          ],
+          "recall": [
+            -0.013562410980245722,
+            -0.002232762262525766
+          ],
+          "roc_auc": [
+            0.14419246841464847,
+            0.17925424180096838
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V1",
+      "baseline": "V0",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.09012888788517488,
+            -0.018573329001613008
+          ],
+          "fpr": [
+            -0.002244863664711606,
+            0.0014125406222611746
+          ],
+          "recall": [
+            -0.10032328854452724,
+            -0.02373672946694207
+          ],
+          "roc_auc": [
+            -0.03955780159327981,
+            -0.021587697046260578
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V2",
+      "baseline": "V0",
+      "model": "RF",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.35938984334939267,
+            -0.2974810709701802
+          ],
+          "fpr": [
+            9.835266758020802e-05,
+            0.0030189883063007476
+          ],
+          "recall": [
+            -0.5252557572245058,
+            -0.45491046958662085
+          ],
+          "roc_auc": [
+            -0.21073002768291746,
+            -0.16677147139451243
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V2",
+      "baseline": "V0",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            0.18725521909646523,
+            0.30784056580299746
+          ],
+          "fpr": [
+            -0.7604804665066863,
+            -0.7411383842113274
+          ],
+          "recall": [
+            -0.36396699177017694,
+            -0.1485550893214549
+          ],
+          "roc_auc": [
+            0.2686053081133558,
+            0.33969807719624034
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V2",
+      "baseline": "V0",
+      "model": "RF",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.1840039351332242,
+            -0.0713777394808214
+          ],
+          "fpr": [
+            0.0015789051803453788,
+            0.0046869558753799175
+          ],
+          "recall": [
+            -0.15927868238274148,
+            -0.05732335673956283
+          ],
+          "roc_auc": [
+            -0.07151215545146523,
+            -0.044526670105587175
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V2",
+      "baseline": "V0",
+      "model": "RF",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.5460967401356985,
+            -0.24876548838158316
+          ],
+          "fpr": [
+            -0.0016572659183708741,
+            0.002156892529070933
+          ],
+          "recall": [
+            -0.61810355103903,
+            -0.30616362250432433
+          ],
+          "roc_auc": [
+            -0.2144393211815608,
+            -0.0752528502588676
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V2",
+      "baseline": "V0",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.5830611962731694,
+            -0.5117777092019947
+          ],
+          "fpr": [
+            0.0006918351084889988,
+            0.0017334949708555096
+          ],
+          "recall": [
+            -0.7300232689569447,
+            -0.6715963092376122
+          ],
+          "roc_auc": [
+            -0.28785900319213376,
+            -0.23595530404046053
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V2",
+      "baseline": "V0",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            0.07585914195779393,
+            0.3749735139039942
+          ],
+          "fpr": [
+            -0.9208209366391185,
+            -0.9104535606069771
+          ],
+          "recall": [
+            -0.7703354014804379,
+            -0.5666388864485374
+          ],
+          "roc_auc": [
+            0.2306340343183391,
+            0.4175220455385282
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V2",
+      "baseline": "V0",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.07746995982990183,
+            0.058614164655240476
+          ],
+          "fpr": [
+            0.007029098270536549,
+            0.010195623014887608
+          ],
+          "recall": [
+            -0.06349793348469639,
+            0.051974258796229335
+          ],
+          "roc_auc": [
+            0.13681633889064584,
+            0.23735999347495934
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    },
+    {
+      "view": "V2",
+      "baseline": "V0",
+      "model": "LinearSVC",
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "bootstrap": {
+        "status": "ok",
+        "iterations": 200,
+        "valid": 200,
+        "seed": 42,
+        "group_resampling": "registrable domain, with replacement, same groups for both views",
+        "interval": "percentile 2.5%–97.5%; candidate minus V0; fixed fitted models and thresholds",
+        "delta_intervals": {
+          "f1": [
+            -0.3279057254603585,
+            -0.043888057802081513
+          ],
+          "fpr": [
+            -0.0022613685691374734,
+            0.002272374157869291
+          ],
+          "recall": [
+            -0.32778934080140953,
+            -0.046119804942789396
+          ],
+          "roc_auc": [
+            -0.17578524191347383,
+            -0.06930881052888442
+          ]
+        },
+        "limitations": "conditional target sampling uncertainty only; not train/selection/campaign uncertainty"
+      }
+    }
+  ],
+  "privacy": "aggregate only; group slices below 30 rows or 5 domains suppressed",
+  "warning": "Do not select on target test; these results do not establish deployment safety or independent generalization.",
+  "audit": {
+    "input_sha256": {
+      "A": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+      "B": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1"
+    },
+    "input_rows": {
+      "A": 235795,
+      "B": 116600
+    },
+    "unsupported_url_rows_unpartitionable": {
+      "A": 1392,
+      "B": 40
+    },
+    "test_rows_excluded_without_reading_labels": {
+      "A": 33898,
+      "B": 16486
+    },
+    "dev_class_counts": {
+      "A": {
+        "train": {
+          "0": 94562,
+          "1": 71320
+        },
+        "validation": {
+          "0": 20128,
+          "1": 14495
+        }
+      },
+      "B": {
+        "train": {
+          "0": 69910,
+          "1": 13085
+        },
+        "validation": {
+          "0": 15028,
+          "1": 2051
+        }
+      }
+    },
+    "root_normalized_keys_with_multiple_original_keys_all_partitions": 2381,
+    "root_normalized_development_label_conflicts_detected": true,
+    "root_normalized_development_conflict_key_count": "suppressed_below_30",
+    "seed": 42,
+    "policy": "offline PSL; global domain partition; test and unsupported labels not inspected; original development label conflicts reject; V3 blocked on normalized label conflicts; duplicates retained",
+    "caveat": "full URL strings used only for global audit, including test; no test label or test feature/score used"
+  },
+  "v3_status": "blocked_normalized_development_label_conflict",
+  "options": {
+    "seed": 42,
+    "trees": 150,
+    "threads": 2,
+    "bootstrap_iterations": 200,
+    "max_validation_fpr": 0.01,
+    "min_validation_negatives": 100,
+    "min_validation_negative_groups": 30
+  },
+  "dependencies": {
+    "numpy": "1.26.4",
+    "scikit-learn": "1.9.1",
+    "tldextract": "5.3.0"
+  },
+  "runtime_seconds": 154.11
+}
