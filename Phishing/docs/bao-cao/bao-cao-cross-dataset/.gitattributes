@@ -1,0 +1,2 @@
+# Treat report PDFs as binary even when their streams are ASCII-encoded.
+*.pdf binary
