@@ -1,0 +1,5401 @@
+{
+  "eda_train": [
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "url_length",
+      "rows": 94562,
+      "q1": 24.0,
+      "median": 27.0,
+      "q3": 30.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "host_length",
+      "rows": 94562,
+      "q1": 16.0,
+      "median": 19.0,
+      "q3": 22.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "path_length",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "query_length",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "digits",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.026532856750068737
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "letters",
+      "rows": 94562,
+      "q1": 18.0,
+      "median": 22.0,
+      "q3": 25.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "dot",
+      "rows": 94562,
+      "q1": 2.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "hyphen",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.07567521837524586
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "underscore",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "slash",
+      "rows": 94562,
+      "q1": 2.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "question",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "equal",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "ampersand",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "percent",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "at",
+      "rows": 94562,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "https",
+      "rows": 94562,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 0,
+      "feature": "entropy",
+      "rows": 94562,
+      "q1": 3.7264740467071533,
+      "median": 3.866729259490967,
+      "q3": 3.99029940366745,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "url_length",
+      "rows": 71320,
+      "q1": 26.0,
+      "median": 34.0,
+      "q3": 47.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "host_length",
+      "rows": 71320,
+      "q1": 16.0,
+      "median": 22.0,
+      "q3": 29.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "path_length",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 4.0,
+      "nonzero_rate": 0.5943353897924846
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "query_length",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.05887549074593382
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "digits",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 5.0,
+      "nonzero_rate": 0.4727285473920359
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "letters",
+      "rows": 71320,
+      "q1": 20.0,
+      "median": 25.0,
+      "q3": 36.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "dot",
+      "rows": 71320,
+      "q1": 2.0,
+      "median": 2.0,
+      "q3": 3.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "hyphen",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "nonzero_rate": 0.3609927089175547
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "underscore",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.030734716769489624
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "slash",
+      "rows": 71320,
+      "q1": 2.0,
+      "median": 3.0,
+      "q3": 3.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "question",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.05935221536735839
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "equal",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.05304262478968031
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "ampersand",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.02490185081323612
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "percent",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.007893998878295009
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "at",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.01427369601794728
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "https",
+      "rows": 71320,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "nonzero_rate": 0.485263600673023
+    },
+    {
+      "source": "A",
+      "label": 1,
+      "feature": "entropy",
+      "rows": 71320,
+      "q1": 3.845663070678711,
+      "median": 4.060012340545654,
+      "q3": 4.314972877502441,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "url_length",
+      "rows": 69910,
+      "q1": 22.0,
+      "median": 26.0,
+      "q3": 32.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "host_length",
+      "rows": 69910,
+      "q1": 13.0,
+      "median": 16.0,
+      "q3": 20.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "path_length",
+      "rows": 69910,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "nonzero_rate": 0.8901301673580317
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "query_length",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.019782577599771135
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "digits",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.04264053783435846
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "letters",
+      "rows": 69910,
+      "q1": 16.0,
+      "median": 19.0,
+      "q3": 25.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "dot",
+      "rows": 69910,
+      "q1": 2.0,
+      "median": 2.0,
+      "q3": 3.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "hyphen",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.14560148762694894
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "underscore",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.01752252896581319
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "slash",
+      "rows": 69910,
+      "q1": 3.0,
+      "median": 3.0,
+      "q3": 3.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "question",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.019782577599771135
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "equal",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.019639536546988984
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "ampersand",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.005020740952653411
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "percent",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.0013874982119868402
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "at",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.00010012873694750393
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "https",
+      "rows": 69910,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "nonzero_rate": 0.34840509226147903
+    },
+    {
+      "source": "B",
+      "label": 0,
+      "feature": "entropy",
+      "rows": 69910,
+      "q1": 3.6069366931915283,
+      "median": 3.7803945541381836,
+      "q3": 3.9572958946228027,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "url_length",
+      "rows": 13085,
+      "q1": 29.0,
+      "median": 38.0,
+      "q3": 56.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "host_length",
+      "rows": 13085,
+      "q1": 15.0,
+      "median": 20.0,
+      "q3": 27.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "path_length",
+      "rows": 13085,
+      "q1": 1.0,
+      "median": 6.0,
+      "q3": 17.0,
+      "nonzero_rate": 0.9287734046618266
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "query_length",
+      "rows": 13085,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.14894917844860528
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "digits",
+      "rows": 13085,
+      "q1": 0.0,
+      "median": 1.0,
+      "q3": 7.0,
+      "nonzero_rate": 0.5750095529231944
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "letters",
+      "rows": 13085,
+      "q1": 22.0,
+      "median": 29.0,
+      "q3": 42.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "dot",
+      "rows": 13085,
+      "q1": 2.0,
+      "median": 2.0,
+      "q3": 2.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "hyphen",
+      "rows": 13085,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 1.0,
+      "nonzero_rate": 0.48781047000382116
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "underscore",
+      "rows": 13085,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.10072602216278181
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "slash",
+      "rows": 13085,
+      "q1": 3.0,
+      "median": 3.0,
+      "q3": 4.0,
+      "nonzero_rate": 1.0
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "question",
+      "rows": 13085,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.14910202521971724
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "equal",
+      "rows": 13085,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.15796713794421094
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "ampersand",
+      "rows": 13085,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.11050821551394727
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "percent",
+      "rows": 13085,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.01199847153228888
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "at",
+      "rows": 13085,
+      "q1": 0.0,
+      "median": 0.0,
+      "q3": 0.0,
+      "nonzero_rate": 0.009629346580053497
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "https",
+      "rows": 13085,
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0,
+      "nonzero_rate": 0.9251815055406954
+    },
+    {
+      "source": "B",
+      "label": 1,
+      "feature": "entropy",
+      "rows": 13085,
+      "q1": 3.998350143432617,
+      "median": 4.1829071044921875,
+      "q3": 4.483317852020264,
+      "nonzero_rate": 1.0
+    }
+  ],
+  "shap": [
+    {
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "model": "RF",
+      "variant": "baseline",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "source_validation_reference_checked": true,
+      "score": "predict_proba_class_1",
+      "expected_value": 0.42981898779453676,
+      "background": {
+        "method": "tree_path_dependent_train_tree_node_weights",
+        "sample_rows": null
+      },
+      "max_additivity_error": 1.9761969838327786e-14,
+      "fit_seconds": 6.147,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 100,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.0250312795005203,
+              "mean_signed_shap": -0.02384844908365575
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.006468514190923863,
+              "mean_signed_shap": -0.0043684016588275264
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.09151994382407322,
+              "mean_signed_shap": -0.09151994382407322
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 1.1825398423716165e-05,
+              "mean_signed_shap": -1.1825398423716165e-05
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.025599699117888043,
+              "mean_signed_shap": -0.0166238767795437
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.005724384544254609,
+              "mean_signed_shap": -0.003793715962080924
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.0077270995709100496,
+              "mean_signed_shap": -0.007645434565821238
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.009297880461322815,
+              "mean_signed_shap": -0.0007401881256331932
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 9.431060562922544e-06,
+              "mean_signed_shap": -9.431060562922544e-06
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.08411327758470691,
+              "mean_signed_shap": -0.08411327758470691
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0001049063374649401,
+              "mean_signed_shap": -0.0001049063374649401
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 2.4287578281972024e-05,
+              "mean_signed_shap": -2.4287578281972024e-05
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 1.1461198732714503e-05,
+              "mean_signed_shap": -1.1461198732714503e-05
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.1779371899766862,
+              "mean_signed_shap": -0.1779371899766862
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.011635132983803736,
+              "mean_signed_shap": -0.008129810089471591
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.0250312795005203,
+              "mean_signed_shap": -0.02384844908365575
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.006468514190923863,
+              "mean_signed_shap": -0.0043684016588275264
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.09151994382407322,
+              "mean_signed_shap": -0.09151994382407322
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 1.1825398423716165e-05,
+              "mean_signed_shap": -1.1825398423716165e-05
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.03042090936296052,
+              "mean_signed_shap": -0.020417592741624625
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.09654890497517984,
+              "mean_signed_shap": -0.0926489864512039
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.1779371899766862,
+              "mean_signed_shap": -0.1779371899766862
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.011635132983803736,
+              "mean_signed_shap": -0.008129810089471591
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.0366847315927587,
+              "mean_signed_shap": 0.028910633606933134
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.018473655490957218,
+              "mean_signed_shap": 0.017160900376853375
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.11653201390688855,
+              "mean_signed_shap": 0.07838156553765946
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 6.818750102872295e-05,
+              "mean_signed_shap": 4.771536307360367e-05
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.05503400471263196,
+              "mean_signed_shap": 0.03965665095277948
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.012746996782171918,
+              "mean_signed_shap": 0.012379903154976763
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.04780501276197558,
+              "mean_signed_shap": 0.042910837229038615
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.009110858181490064,
+              "mean_signed_shap": 0.004003548804688739
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 1.689634904076566e-05,
+              "mean_signed_shap": 6.085359674777015e-06
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.10965868644474522,
+              "mean_signed_shap": 0.07419372590850115
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0001781011651952165,
+              "mean_signed_shap": 8.180526636267558e-05
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 4.2617442273549735e-05,
+              "mean_signed_shap": 1.4692989928778863e-05
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 2.6919638151844628e-05,
+              "mean_signed_shap": 1.9703693049761827e-05
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.31284756166559385,
+              "mean_signed_shap": 0.25220899543512015
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.016405560582822405,
+              "mean_signed_shap": 0.010070915193486116
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.0366847315927587,
+              "mean_signed_shap": 0.028910633606933134
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.018473655490957218,
+              "mean_signed_shap": 0.017160900376853375
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.11653201390688855,
+              "mean_signed_shap": 0.07838156553765946
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 6.818750102872295e-05,
+              "mean_signed_shap": 4.771536307360367e-05
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.05920900868797755,
+              "mean_signed_shap": 0.05203655410775623
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.15627897017071396,
+              "mean_signed_shap": 0.12123039925124451
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.31284756166559385,
+              "mean_signed_shap": 0.25220899543512015
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.016405560582822405,
+              "mean_signed_shap": 0.010070915193486116
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "model": "RF",
+      "variant": "baseline",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "source_validation_reference_checked": true,
+      "score": "predict_proba_class_1",
+      "expected_value": 0.42981898779453676,
+      "background": {
+        "method": "tree_path_dependent_train_tree_node_weights",
+        "sample_rows": null
+      },
+      "max_additivity_error": 2.55351295663786e-14,
+      "fit_seconds": 6.147,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.014812422575389707,
+              "mean_signed_shap": -0.0010793866393467861
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.0035059867420764767,
+              "mean_signed_shap": -0.0005158028448977672
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.18703764720406726,
+              "mean_signed_shap": 0.16933180694797048
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.00014870389230884972,
+              "mean_signed_shap": 0.0001402821494654373
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.014982890538177772,
+              "mean_signed_shap": -0.006641374345679137
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.005643869504907299,
+              "mean_signed_shap": 0.004718831879490577
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.03989314552485145,
+              "mean_signed_shap": 0.03565118068345194
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.004052316016725556,
+              "mean_signed_shap": -0.0010124535742546037
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 1.4572153854711811e-05,
+              "mean_signed_shap": 7.303336973536136e-06
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.1683175435827197,
+              "mean_signed_shap": 0.1518031304558482
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.00029226855681052855,
+              "mean_signed_shap": 0.000227063916330731
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 7.515045983049745e-05,
+              "mean_signed_shap": 5.916315296179651e-05
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 4.216194466979695e-06,
+              "mean_signed_shap": -4.216194466979695e-06
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.21219275531305049,
+              "mean_signed_shap": 0.1403363280220367
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.00625886940311379,
+              "mean_signed_shap": -0.0028236773458204163
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.014812422575389707,
+              "mean_signed_shap": -0.0010793866393467861
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.0035059867420764767,
+              "mean_signed_shap": -0.0005158028448977672
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.18703764720406726,
+              "mean_signed_shap": 0.16933180694797048
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.00014870389230884972,
+              "mean_signed_shap": 0.0001402821494654373
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.01398612318393758,
+              "mean_signed_shap": -0.001922542466188561
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.20430969503759325,
+              "mean_signed_shap": 0.18673117177684465
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.21219275531305049,
+              "mean_signed_shap": 0.1403363280220367
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.00625886940311379,
+              "mean_signed_shap": -0.0028236773458204163
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 66,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.04258597393732037,
+              "mean_signed_shap": 0.03499183495968011
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.015927809120757384,
+              "mean_signed_shap": 0.01407134546492256
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.17752785366902923,
+              "mean_signed_shap": 0.16997079513656568
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.001234007491328866,
+              "mean_signed_shap": 0.001219071852121949
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.07249251582090414,
+              "mean_signed_shap": 0.059695683200131404
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.013285773109914441,
+              "mean_signed_shap": 0.012857591732896056
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.1010050136850544,
+              "mean_signed_shap": 0.09704491402403115
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.0129607342190745,
+              "mean_signed_shap": 0.010214777269972976
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 4.2648628961803445e-05,
+              "mean_signed_shap": 2.982101086141036e-05
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.1655241294979354,
+              "mean_signed_shap": 0.15832757989637866
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0026041207411918706,
+              "mean_signed_shap": 0.002513567707993176
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0006438547722793578,
+              "mean_signed_shap": 0.0006229939070009456
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 2.9966926829095453e-05,
+              "mean_signed_shap": 2.387094220420057e-05
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.07664869186368761,
+              "mean_signed_shap": -0.03192505026413127
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.023037604831856805,
+              "mean_signed_shap": 0.01943389536539177
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.04258597393732037,
+              "mean_signed_shap": 0.03499183495968011
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.015927809120757384,
+              "mean_signed_shap": 0.01407134546492256
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.17752785366902923,
+              "mean_signed_shap": 0.16997079513656568
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.001234007491328866,
+              "mean_signed_shap": 0.001219071852121949
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.07938337149557594,
+              "mean_signed_shap": 0.07255327493302746
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.27585720392169416,
+              "mean_signed_shap": 0.2687775247584425
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.07664869186368761,
+              "mean_signed_shap": -0.03192505026413127
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.023037604831856805,
+              "mean_signed_shap": 0.01943389536539177
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "model": "RF",
+      "variant": "tuned",
+      "params": {
+        "max_depth": 20,
+        "min_samples_leaf": 5
+      },
+      "source_validation_reference_checked": true,
+      "score": "predict_proba_class_1",
+      "expected_value": 0.42981898779453676,
+      "background": {
+        "method": "tree_path_dependent_train_tree_node_weights",
+        "sample_rows": null
+      },
+      "max_additivity_error": 5.10702591327572e-15,
+      "fit_seconds": 5.456,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 100,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.024410060565398607,
+              "mean_signed_shap": -0.022466601031958865
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.008944161316121906,
+              "mean_signed_shap": -0.006082452465668313
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.09127103173109954,
+              "mean_signed_shap": -0.09127103173109954
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 5.9673693074406955e-06,
+              "mean_signed_shap": -5.9673693074406955e-06
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.02580098582578116,
+              "mean_signed_shap": -0.018820612746254115
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.004861811797179714,
+              "mean_signed_shap": -0.0034055957318963846
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.006965458364924399,
+              "mean_signed_shap": -0.00684551264130756
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.007552981826484112,
+              "mean_signed_shap": -0.0014054684576661682
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 2.2698233599304047e-06,
+              "mean_signed_shap": -2.2698233599304047e-06
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.0824980345872856,
+              "mean_signed_shap": -0.0824980345872856
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 3.830108431467869e-05,
+              "mean_signed_shap": -3.830108431467869e-05
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 2.8768944582451038e-05,
+              "mean_signed_shap": -2.8768944582451038e-05
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 1.895664509576688e-05,
+              "mean_signed_shap": -1.895664509576688e-05
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.16595956508647228,
+              "mean_signed_shap": -0.16595956508647228
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.010022156061331404,
+              "mean_signed_shap": -0.006604322589251996
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.024410060565398607,
+              "mean_signed_shap": -0.022466601031958865
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.008944161316121906,
+              "mean_signed_shap": -0.006082452465668313
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.09127103173109954,
+              "mean_signed_shap": -0.09127103173109954
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 5.9673693074406955e-06,
+              "mean_signed_shap": -5.9673693074406955e-06
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.029547687443223034,
+              "mean_signed_shap": -0.0222262084781505
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.09226518362281569,
+              "mean_signed_shap": -0.09083731218361214
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.16595956508647228,
+              "mean_signed_shap": -0.16595956508647228
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.010022156061331404,
+              "mean_signed_shap": -0.006604322589251996
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.035402614423704855,
+              "mean_signed_shap": 0.027587995423637414
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.01895992995270348,
+              "mean_signed_shap": 0.015939742968839474
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.12450800491762187,
+              "mean_signed_shap": 0.0831090940269445
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 1.2213693039176624e-05,
+              "mean_signed_shap": 7.406529551795564e-06
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.05228645746296306,
+              "mean_signed_shap": 0.03666131632118053
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.009841341144075234,
+              "mean_signed_shap": 0.009236364021486185
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.04249891730397227,
+              "mean_signed_shap": 0.03824481505376586
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.009257792132562986,
+              "mean_signed_shap": 0.0037340511463204175
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 9.58135519477031e-06,
+              "mean_signed_shap": 7.915314091395961e-06
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.117114355713197,
+              "mean_signed_shap": 0.07863464584409063
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 3.9185745338817065e-05,
+              "mean_signed_shap": 4.072118044729945e-06
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 1.198498652048425e-05,
+              "mean_signed_shap": -1.1068789734779428e-05
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 3.11895307342364e-05,
+              "mean_signed_shap": 1.9432021074660883e-05
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.29325078567715746,
+              "mean_signed_shap": 0.23556366887745894
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.013537964999447573,
+              "mean_signed_shap": 0.00803796844540489
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.035402614423704855,
+              "mean_signed_shap": 0.027587995423637414
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.01895992995270348,
+              "mean_signed_shap": 0.015939742968839474
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.12450800491762187,
+              "mean_signed_shap": 0.0831090940269445
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 1.2213693039176624e-05,
+              "mean_signed_shap": 7.406529551795564e-06
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.05439298255905282,
+              "mean_signed_shap": 0.045897680342666725
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.15827903547575933,
+              "mean_signed_shap": 0.12063386270765292
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.29325078567715746,
+              "mean_signed_shap": 0.23556366887745894
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.013537964999447573,
+              "mean_signed_shap": 0.00803796844540489
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "model": "RF",
+      "variant": "tuned",
+      "params": {
+        "max_depth": 20,
+        "min_samples_leaf": 5
+      },
+      "source_validation_reference_checked": true,
+      "score": "predict_proba_class_1",
+      "expected_value": 0.42981898779453676,
+      "background": {
+        "method": "tree_path_dependent_train_tree_node_weights",
+        "sample_rows": null
+      },
+      "max_additivity_error": 9.43689570931383e-15,
+      "fit_seconds": 5.456,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.014504726053187613,
+              "mean_signed_shap": -0.0008273450072838556
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.005148777326953597,
+              "mean_signed_shap": -0.0029037169910179155
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.1927844033748332,
+              "mean_signed_shap": 0.1747454019543555
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 2.0796392521667315e-05,
+              "mean_signed_shap": 1.6911479541854737e-05
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.015308985277873484,
+              "mean_signed_shap": -0.0075031862416270615
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.004020769185024629,
+              "mean_signed_shap": 0.0027254229264606303
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.035859289276051205,
+              "mean_signed_shap": 0.03212562432032332
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.004082655065704273,
+              "mean_signed_shap": -0.0010745172944161712
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 8.915670774872741e-06,
+              "mean_signed_shap": 7.094977720594726e-06
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.17810573029586915,
+              "mean_signed_shap": 0.16168349181613162
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 4.664107043402915e-05,
+              "mean_signed_shap": 2.623603707939003e-05
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 1.1180283349655697e-05,
+              "mean_signed_shap": -9.24807252781921e-06
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 5.930378880815823e-06,
+              "mean_signed_shap": -5.930378880815823e-06
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.199671750164844,
+              "mean_signed_shap": 0.13226545236030332
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.005080403384757603,
+              "mean_signed_shap": -0.002453337616038915
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.014504726053187613,
+              "mean_signed_shap": -0.0008273450072838556
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.005148777326953597,
+              "mean_signed_shap": -0.0029037169910179155
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.1927844033748332,
+              "mean_signed_shap": 0.1747454019543555
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 2.0796392521667315e-05,
+              "mean_signed_shap": 1.6911479541854737e-05
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.014335804431449814,
+              "mean_signed_shap": -0.00477776331516643
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.20982410448142608,
+              "mean_signed_shap": 0.19275275140543008
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.199671750164844,
+              "mean_signed_shap": 0.13226545236030332
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.005080403384757603,
+              "mean_signed_shap": -0.002453337616038915
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 66,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.04119224554715809,
+              "mean_signed_shap": 0.03334789234529781
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.01433813463474545,
+              "mean_signed_shap": 0.011205146951819771
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.19173108688440071,
+              "mean_signed_shap": 0.18378162745943705
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.00017831002387405079,
+              "mean_signed_shap": 0.00017233485113167933
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.06908474177751614,
+              "mean_signed_shap": 0.05599635272231129
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.009082259056911027,
+              "mean_signed_shap": 0.00806562689969674
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.09024332361298158,
+              "mean_signed_shap": 0.08664609572381131
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.013770450932412484,
+              "mean_signed_shap": 0.010856878747386011
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 2.6368166278100862e-05,
+              "mean_signed_shap": 2.4307090558291578e-05
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.18045760561815116,
+              "mean_signed_shap": 0.17295985884673035
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0003704751867476033,
+              "mean_signed_shap": 0.0003453991385458285
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 2.3292848102680796e-05,
+              "mean_signed_shap": -2.4206196749481113e-06
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0,
+              "mean_signed_shap": 0.0
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 3.3195013122772295e-05,
+              "mean_signed_shap": 2.4465159044876424e-05
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.0731193306069405,
+              "mean_signed_shap": -0.03169129626524311
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.018844048284426734,
+              "mean_signed_shap": 0.014976253987759685
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.04119224554715809,
+              "mean_signed_shap": 0.03334789234529781
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.01433813463474545,
+              "mean_signed_shap": 0.011205146951819771
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.19173108688440071,
+              "mean_signed_shap": 0.18378162745943705
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.00017831002387405079,
+              "mean_signed_shap": 0.00017233485113167933
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.07375358822518506,
+              "mean_signed_shap": 0.06406197962200802
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.27726779311975464,
+              "mean_signed_shap": 0.2708545840864018
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.0731193306069405,
+              "mean_signed_shap": -0.03169129626524311
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.018844048284426734,
+              "mean_signed_shap": 0.014976253987759685
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "model": "LinearSVC",
+      "variant": "baseline",
+      "params": {
+        "C": 1.0
+      },
+      "source_validation_reference_checked": true,
+      "score": "decision_function",
+      "expected_value": 0.6355961452120464,
+      "background": {
+        "method": "independent_train_sample",
+        "sample_rows": 256,
+        "seed": 2027
+      },
+      "max_additivity_error": 1.7763568394002505e-15,
+      "fit_seconds": 0.668,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 100,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.039487332341870365,
+              "mean_signed_shap": -0.03763952664017171
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.1063155092166189,
+              "mean_signed_shap": -0.060530637634819084
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.03740634687531752,
+              "mean_signed_shap": -0.03740634687531752
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0014809550102778074,
+              "mean_signed_shap": 0.0014809550102778074
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.21494246806650025,
+              "mean_signed_shap": -0.20883090654415334
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.07887356047136201,
+              "mean_signed_shap": 0.06589125945890176
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.009697901820414294,
+              "mean_signed_shap": 0.002938088676516719
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.037816661619954825,
+              "mean_signed_shap": -0.026153160113973905
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.000206155696602716,
+              "mean_signed_shap": -0.000206155696602716
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.9206591685995192,
+              "mean_signed_shap": -0.9206591685995192
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.024803190638637486,
+              "mean_signed_shap": -0.024803190638637486
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0002887314477293861,
+              "mean_signed_shap": 0.0002887314477293861
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0010297992932988276,
+              "mean_signed_shap": -0.0010297992932988276
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0004733932179534944,
+              "mean_signed_shap": 0.0004733932179534944
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.0009758797771058348,
+              "mean_signed_shap": -0.0009758797771058348
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.4178588061931322,
+              "mean_signed_shap": -0.4178588061931322
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.026088273609059145,
+              "mean_signed_shap": 0.01758356531674813
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.039487332341870365,
+              "mean_signed_shap": -0.03763952664017171
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.1063155092166189,
+              "mean_signed_shap": -0.060530637634819084
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.03740634687531752,
+              "mean_signed_shap": -0.03740634687531752
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0014809550102778074,
+              "mean_signed_shap": 0.0014809550102778074
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.15332530732334068,
+              "mean_signed_shap": -0.14293964708525153
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.9701271407769388,
+              "mean_signed_shap": -0.9701271407769388
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.4178588061931322,
+              "mean_signed_shap": -0.4178588061931322
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.026088273609059145,
+              "mean_signed_shap": 0.01758356531674813
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.07258912824289807,
+              "mean_signed_shap": 0.022215774561066617
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.21006145749290855,
+              "mean_signed_shap": 0.057201889260948394
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.06779404787985854,
+              "mean_signed_shap": 0.018763975687751094
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.003223866052728542,
+              "mean_signed_shap": -0.00029157513237848526
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.4382258760704049,
+              "mean_signed_shap": 0.16877903833106167
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.14625965919719308,
+              "mean_signed_shap": -0.03342564380841819
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.023725618285280123,
+              "mean_signed_shap": -0.003070634258912714
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.06123338499808937,
+              "mean_signed_shap": 0.011170046249797299
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.0003339722301488665,
+              "mean_signed_shap": -7.4216049124511e-05
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 1.6664791330568172,
+              "mean_signed_shap": 0.8194726979452598
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.04547251617083539,
+              "mean_signed_shap": -0.0036378012936668313
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0004061489009531038,
+              "mean_signed_shap": 0.00016553936555108086
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0010297992932988276,
+              "mean_signed_shap": -0.0010297992932988276
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0004733932179534944,
+              "mean_signed_shap": 0.0004733932179534944
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.003435096815412538,
+              "mean_signed_shap": 0.0015223724522851019
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 1.0487436704455082,
+              "mean_signed_shap": 0.6308848642523759
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.03884151149114605,
+              "mean_signed_shap": -0.01056365005117706
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.07258912824289807,
+              "mean_signed_shap": 0.022215774561066617
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.21006145749290855,
+              "mean_signed_shap": 0.057201889260948394
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.06779404787985854,
+              "mean_signed_shap": 0.018763975687751094
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.003223866052728542,
+              "mean_signed_shap": -0.00029157513237848526
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.39936728337398575,
+              "mean_signed_shap": 0.1353533945226435
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 1.7082523141058288,
+              "mean_signed_shap": 0.8249915983358437
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 1.0487436704455082,
+              "mean_signed_shap": 0.6308848642523759
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.03884151149114605,
+              "mean_signed_shap": -0.01056365005117706
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "model": "LinearSVC",
+      "variant": "baseline",
+      "params": {
+        "C": 1.0
+      },
+      "source_validation_reference_checked": true,
+      "score": "decision_function",
+      "expected_value": 0.6355961452120464,
+      "background": {
+        "method": "independent_train_sample",
+        "sample_rows": 256,
+        "seed": 2027
+      },
+      "max_additivity_error": 3.552713678800501e-15,
+      "fit_seconds": 0.668,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.0475587293470681,
+              "mean_signed_shap": -0.033649173449516685
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.15173538613321008,
+              "mean_signed_shap": -0.12897434817418393
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.04116548801986245,
+              "mean_signed_shap": -0.004160959927642155
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.003243483822166445,
+              "mean_signed_shap": -0.00034081200202194225
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.21371246891542348,
+              "mean_signed_shap": -0.20022090824596972
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.10952871101526636,
+              "mean_signed_shap": 0.0736065550022436
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.016954759814965317,
+              "mean_signed_shap": 0.003291542759210756
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.03712133745056059,
+              "mean_signed_shap": -0.026153160134086303
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.00046591187025452757,
+              "mean_signed_shap": 5.772359098115002e-05
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 1.8554293640314676,
+              "mean_signed_shap": 1.634471163567583
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0661418417030333,
+              "mean_signed_shap": 0.017527588051303812
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0007699505272783632,
+              "mean_signed_shap": -0.00020403688972876597
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0027667274324332026,
+              "mean_signed_shap": 0.0007277248317015236
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0004733932179534944,
+              "mean_signed_shap": 0.0004733932179534944
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.0009758797771058348,
+              "mean_signed_shap": -0.0009758797771058348
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 1.2001560378660785,
+              "mean_signed_shap": 0.8825833451592977
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.03949347600328809,
+              "mean_signed_shap": 0.030530308129483347
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.0475587293470681,
+              "mean_signed_shap": -0.033649173449516685
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.15173538613321008,
+              "mean_signed_shap": -0.12897434817418393
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.04116548801986245,
+              "mean_signed_shap": -0.004160959927642155
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.003243483822166445,
+              "mean_signed_shap": -0.00034081200202194225
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.1428189621347191,
+              "mean_signed_shap": -0.1266143532437261
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 1.8666302988860597,
+              "mean_signed_shap": 1.6292160592178127
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 1.2001560378660785,
+              "mean_signed_shap": 0.8825833451592977
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.03949347600328809,
+              "mean_signed_shap": 0.030530308129483347
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 66,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.164077375263589,
+              "mean_signed_shap": 0.1280896983067527
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.2447943066749233,
+              "mean_signed_shap": -0.04464609119918116
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.08428456385225047,
+              "mean_signed_shap": 0.06283737665749543
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.09437991901617394,
+              "mean_signed_shap": -0.09192153369911277
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.7277178548729316,
+              "mean_signed_shap": 0.5045689781949814
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.32599099719287794,
+              "mean_signed_shap": -0.2425803158969346
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.032296884457428704,
+              "mean_signed_shap": 0.004351905106719082
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.11153597751984463,
+              "mean_signed_shap": 0.07816041835431657
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.0024367602912613055,
+              "mean_signed_shap": 0.0020368182398520377
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 2.3360650541979933,
+              "mean_signed_shap": 2.207172770594061
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.3973471141918772,
+              "mean_signed_shap": 0.35617381773173895
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.007212511637883236,
+              "mean_signed_shap": -0.006733217434652459
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.036791296274776196,
+              "mean_signed_shap": 0.034999445504436226
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.008937664061812779,
+              "mean_signed_shap": -0.008009813354623928
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.00466470533456589,
+              "mean_signed_shap": 0.0027714985669805695
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.5188003844735124,
+              "mean_signed_shap": -0.2500598189218508
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.05726652706435992,
+              "mean_signed_shap": -0.04796807761865974
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.164077375263589,
+              "mean_signed_shap": 0.1280896983067527
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.2447943066749233,
+              "mean_signed_shap": -0.04464609119918116
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.08428456385225047,
+              "mean_signed_shap": 0.06283737665749543
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.09437991901617394,
+              "mean_signed_shap": -0.09192153369911277
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.49667548771016645,
+              "mean_signed_shap": 0.2619886622980466
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 2.7977834138647224,
+              "mean_signed_shap": 2.6709236433088277
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.5188003844735124,
+              "mean_signed_shap": -0.2500598189218508
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.05726652706435992,
+              "mean_signed_shap": -0.04796807761865974
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "A",
+      "target": "A",
+      "partition": "validation",
+      "model": "LinearSVC",
+      "variant": "tuned",
+      "params": {
+        "C": 0.01
+      },
+      "source_validation_reference_checked": true,
+      "score": "decision_function",
+      "expected_value": 0.49543491259975503,
+      "background": {
+        "method": "independent_train_sample",
+        "sample_rows": 256,
+        "seed": 2027
+      },
+      "max_additivity_error": 1.7763568394002505e-15,
+      "fit_seconds": 0.575,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 100,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.035886847994569995,
+              "mean_signed_shap": -0.034207526591790764
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.07571880162681074,
+              "mean_signed_shap": -0.04311043023907917
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.05241164828378184,
+              "mean_signed_shap": -0.05241164828378184
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0003191170163873819,
+              "mean_signed_shap": 0.0003191170163873819
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.16566394887642993,
+              "mean_signed_shap": -0.16095354695027356
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.055106289163237704,
+              "mean_signed_shap": 0.046035994512895605
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.008453393969953552,
+              "mean_signed_shap": 0.0025610509944504894
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.03660524738105584,
+              "mean_signed_shap": -0.025315373032907106
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.00021509179935193552,
+              "mean_signed_shap": -0.00021509179935193552
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.8175888019657331,
+              "mean_signed_shap": -0.8175888019657331
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.011267906191717502,
+              "mean_signed_shap": -0.011267906191717502
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0003061929086247971,
+              "mean_signed_shap": 0.0003061929086247971
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0010460928202776255,
+              "mean_signed_shap": 0.0010460928202776255
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.00016339702134639912,
+              "mean_signed_shap": 0.00016339702134639912
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.0009650437321179502,
+              "mean_signed_shap": -0.0009650437321179502
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.4070938605158485,
+              "mean_signed_shap": -0.4070938605158485
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.01892077730472408,
+              "mean_signed_shap": 0.012752653876864174
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.035886847994569995,
+              "mean_signed_shap": -0.034207526591790764
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.07571880162681074,
+              "mean_signed_shap": -0.04311043023907917
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.05241164828378184,
+              "mean_signed_shap": -0.05241164828378184
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0003191170163873819,
+              "mean_signed_shap": 0.0003191170163873819
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.1226141225843468,
+              "mean_signed_shap": -0.11491755243737797
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.8512754829771282,
+              "mean_signed_shap": -0.8512754829771282
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.4070938605158485,
+              "mean_signed_shap": -0.4070938605158485
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.01892077730472408,
+              "mean_signed_shap": 0.012752653876864174
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.06597039751274932,
+              "mean_signed_shap": 0.02019012370479291
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.1496075402972153,
+              "mean_signed_shap": 0.04073966759453281
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.09498916868456835,
+              "mean_signed_shap": 0.026291016800701582
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0006946804655371075,
+              "mean_signed_shap": -6.282877309009121e-05
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.33775656240811086,
+              "mean_signed_shap": 0.13008412078361073
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.10218667731582297,
+              "mean_signed_shap": -0.02335336685913744
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.02068096813725411,
+              "mean_signed_shap": -0.0026765873287750634
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.0592718423524655,
+              "mean_signed_shap": 0.010812226376320561
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.0003484487166742306,
+              "mean_signed_shap": -7.743304604260162e-05
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 1.4799121372672641,
+              "mean_signed_shap": 0.7277304394587893
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.020657828018148746,
+              "mean_signed_shap": -0.0016526262414518983
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.00043071135581376605,
+              "mean_signed_shap": 0.00017555060326333218
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0010460928202776255,
+              "mean_signed_shap": 0.0010460928202776255
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.00016339702134639912,
+              "mean_signed_shap": 0.00016339702134639912
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.003396953937055186,
+              "mean_signed_shap": 0.0015054682221040021
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 1.0217257675691882,
+              "mean_signed_shap": 0.6146319070533398
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.028170188649342356,
+              "mean_signed_shap": -0.00766139121118205
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.06597039751274932,
+              "mean_signed_shap": 0.02019012370479291
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.1496075402972153,
+              "mean_signed_shap": 0.04073966759453281
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.09498916868456835,
+              "mean_signed_shap": 0.026291016800701582
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0006946804655371075,
+              "mean_signed_shap": -6.282877309009121e-05
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.3089258710553791,
+              "mean_signed_shap": 0.10673075392447323
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 1.5108672040982913,
+              "mean_signed_shap": 0.7370265278858317
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 1.0217257675691882,
+              "mean_signed_shap": 0.6146319070533398
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.028170188649342356,
+              "mean_signed_shap": -0.00766139121118205
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "model": "LinearSVC",
+      "variant": "tuned",
+      "params": {
+        "C": 0.01
+      },
+      "source_validation_reference_checked": true,
+      "score": "decision_function",
+      "expected_value": 0.49543491259975503,
+      "background": {
+        "method": "independent_train_sample",
+        "sample_rows": 256,
+        "seed": 2027
+      },
+      "max_additivity_error": 3.552713678800501e-15,
+      "fit_seconds": 0.575,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.04322228901453024,
+              "mean_signed_shap": -0.03058101677446788
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.1080672207380266,
+              "mean_signed_shap": -0.0918566176873627
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.05767874330842289,
+              "mean_signed_shap": -0.005830100677230055
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0006989077135005852,
+              "mean_signed_shap": -7.343836138131633e-05
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.16471594395997477,
+              "mean_signed_shap": -0.1543175092666682
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.0765240060777459,
+              "mean_signed_shap": 0.051426410574379286
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.014778997254863495,
+              "mean_signed_shap": 0.0028691471854236394
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.03593219713969682,
+              "mean_signed_shap": -0.025315373052375224
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.00048610746229144747,
+              "mean_signed_shap": 6.0225699574615285e-05
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 1.6477088618778588,
+              "mean_signed_shap": 1.4514875494060828
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.03004774984458,
+              "mean_signed_shap": 0.007962653708813706
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0008165144229994589,
+              "mean_signed_shap": -0.00021637632209485649
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0028105027082142952,
+              "mean_signed_shap": -0.0007392389240645972
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.00016339702134639912,
+              "mean_signed_shap": 0.00016339702134639912
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.0009650437321179502,
+              "mean_signed_shap": -0.0009650437321179502
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 1.1692374252619901,
+              "mean_signed_shap": 0.8598460912699453
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.02864303233113122,
+              "mean_signed_shap": 0.0221424065777189
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.04322228901453024,
+              "mean_signed_shap": -0.03058101677446788
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.1080672207380266,
+              "mean_signed_shap": -0.0918566176873627
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.05767874330842289,
+              "mean_signed_shap": -0.005830100677230055
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0006989077135005852,
+              "mean_signed_shap": -7.343836138131633e-05
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.11469610943928582,
+              "mean_signed_shap": -0.10289109869228893
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 1.6438076161826496,
+              "mean_signed_shap": 1.4353069409905885
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 1.1692374252619901,
+              "mean_signed_shap": 0.8598460912699453
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.02864303233113122,
+              "mean_signed_shap": 0.0221424065777189
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 66,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.1491166780894152,
+              "mean_signed_shap": 0.11641038429761486
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.17434456819206737,
+              "mean_signed_shap": -0.03179732240227902
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.11809474288148075,
+              "mean_signed_shap": 0.08804416254347794
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.020337037893996778,
+              "mean_signed_shap": -0.019807303646793714
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.5608785206134137,
+              "mean_signed_shap": 0.38888959524957445
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.22775888458142435,
+              "mean_signed_shap": -0.16948266254545044
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.02815230483628994,
+              "mean_signed_shap": 0.003793435845010188
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.10796304787642627,
+              "mean_signed_shap": 0.07565663722566299
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.00254238502391127,
+              "mean_signed_shap": 0.0021251069331685154
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 2.074536043431904,
+              "mean_signed_shap": 1.9600736111567014
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.18051185726441227,
+              "mean_signed_shap": 0.1618071329861611
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.007648698935501861,
+              "mean_signed_shap": -0.0071404187071847005
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.03737340968497065,
+              "mean_signed_shap": -0.035553208177687576
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.003084935799900776,
+              "mean_signed_shap": -0.0027646776380618352
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.004612909039523803,
+              "mean_signed_shap": 0.0027407241992149774
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.5054349656443828,
+              "mean_signed_shap": -0.24361773770477824
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.041533112609776296,
+              "mean_signed_shap": -0.034789320595105186
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.1491166780894152,
+              "mean_signed_shap": 0.11641038429761486
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.17434456819206737,
+              "mean_signed_shap": -0.03179732240227902
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.11809474288148075,
+              "mean_signed_shap": 0.08804416254347794
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.020337037893996778,
+              "mean_signed_shap": -0.019807303646793714
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.3978129233386481,
+              "mean_signed_shap": 0.219406932704124
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 2.2713030221628534,
+              "mean_signed_shap": 2.160738343822984
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.5054349656443828,
+              "mean_signed_shap": -0.24361773770477824
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.041533112609776296,
+              "mean_signed_shap": -0.034789320595105186
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "model": "RF",
+      "variant": "baseline",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "source_validation_reference_checked": true,
+      "score": "predict_proba_class_1",
+      "expected_value": 0.1577104644858124,
+      "background": {
+        "method": "tree_path_dependent_train_tree_node_weights",
+        "sample_rows": null
+      },
+      "max_additivity_error": 3.430589146091734e-14,
+      "fit_seconds": 3.942,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 100,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.026517783036616085,
+              "mean_signed_shap": -0.01949554050739408
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.014868841426471156,
+              "mean_signed_shap": -0.010358535102852708
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.03883063052957039,
+              "mean_signed_shap": -0.03878398202049767
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0017666487069664533,
+              "mean_signed_shap": -0.0017666487069664533
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.046555751489741067,
+              "mean_signed_shap": -0.036318405296461805
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.012207550674509744,
+              "mean_signed_shap": -0.001696368591166434
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.01611567647667392,
+              "mean_signed_shap": 0.0011838024769188198
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.014310545536907375,
+              "mean_signed_shap": -0.010032724361955639
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.00012064988990601193,
+              "mean_signed_shap": 0.00012053730695505302
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.03358609140236473,
+              "mean_signed_shap": -0.03257196720238057
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.00030403739297891314,
+              "mean_signed_shap": -0.0002873080145848682
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0003000298434897362,
+              "mean_signed_shap": -0.00026704774682085024
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 7.15960924240673e-05,
+              "mean_signed_shap": -2.9164906874328874e-05
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 4.684507183170022e-05,
+              "mean_signed_shap": 4.684507183170022e-05
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.0002767854845379589,
+              "mean_signed_shap": -0.0002767854845379589
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.04817747379827284,
+              "mean_signed_shap": 0.04817747379827284
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.04040753213538703,
+              "mean_signed_shap": -0.01241316843590863
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.026517783036616085,
+              "mean_signed_shap": -0.01949554050739408
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.014868841426471156,
+              "mean_signed_shap": -0.010358535102852708
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.03883063052957039,
+              "mean_signed_shap": -0.03878398202049767
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0017666487069664533,
+              "mean_signed_shap": -0.0017666487069664533
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.04926322970627441,
+              "mean_signed_shap": -0.03801477388762824
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.04624174184987431,
+              "mean_signed_shap": -0.04211381286144863
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.04817747379827284,
+              "mean_signed_shap": 0.04817747379827284
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.04040753213538703,
+              "mean_signed_shap": -0.01241316843590863
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.03710267875602726,
+              "mean_signed_shap": 0.012567673353946832
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.039899492714059466,
+              "mean_signed_shap": 0.012314967213397143
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.024431977890566184,
+              "mean_signed_shap": 0.015767831356541463
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0017368877165677065,
+              "mean_signed_shap": -0.00025027675911329004
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.13283236280084584,
+              "mean_signed_shap": 0.08452983801816362
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.01874947092136406,
+              "mean_signed_shap": 0.007948587247317378
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.04945044978956238,
+              "mean_signed_shap": -0.005169836887133133
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.017025942518255517,
+              "mean_signed_shap": 0.0034396196812190405
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.0007092039345477101,
+              "mean_signed_shap": 0.0005004535171693293
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.016813336901148935,
+              "mean_signed_shap": 0.0078737289025219
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0007331283803815417,
+              "mean_signed_shap": 0.0005015626143151021
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.001232326371652557,
+              "mean_signed_shap": 0.0007271466256710074
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0005735852157332773,
+              "mean_signed_shap": 0.0005571765837141463
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.000341367546393341,
+              "mean_signed_shap": 0.00034029593708977026
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.003066341793645731,
+              "mean_signed_shap": 0.0021304911531664027
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.10588708948674912,
+              "mean_signed_shap": 0.04510783813605441
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.07530089104418664,
+              "mean_signed_shap": 0.040062416980387476
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.03710267875602726,
+              "mean_signed_shap": 0.012567673353946832
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.039899492714059466,
+              "mean_signed_shap": 0.012314967213397143
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.024431977890566184,
+              "mean_signed_shap": 0.015767831356541463
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0017368877165677065,
+              "mean_signed_shap": -0.00025027675911329004
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.13638462736524432,
+              "mean_signed_shap": 0.092478425265481
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.05832451491867762,
+              "mean_signed_shap": 0.010900638127733566
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.10588708948674912,
+              "mean_signed_shap": 0.04510783813605441
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.07530089104418664,
+              "mean_signed_shap": 0.040062416980387476
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "model": "RF",
+      "variant": "baseline",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "source_validation_reference_checked": true,
+      "score": "predict_proba_class_1",
+      "expected_value": 0.1577104644858124,
+      "background": {
+        "method": "tree_path_dependent_train_tree_node_weights",
+        "sample_rows": null
+      },
+      "max_additivity_error": 2.353672812205332e-14,
+      "fit_seconds": 3.942,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.021306544804603384,
+              "mean_signed_shap": -0.011215461418225707
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.016532418623320534,
+              "mean_signed_shap": -0.010905141870655308
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.015550049341412638,
+              "mean_signed_shap": -0.003358785473897159
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0019590471019323204,
+              "mean_signed_shap": -0.0009877370527822192
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.0414126686232545,
+              "mean_signed_shap": -0.023113749206967505
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.0108214281232235,
+              "mean_signed_shap": -0.001358647716702092
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.024564997317938184,
+              "mean_signed_shap": -0.005580916889492655
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.01104775508830276,
+              "mean_signed_shap": -0.005763856219006805
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.00028132028496919423,
+              "mean_signed_shap": 5.833176162767265e-05
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.008040653206672944,
+              "mean_signed_shap": -0.00045494360661136213
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0002287231677466326,
+              "mean_signed_shap": -7.501611372212628e-05
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0004121940164000374,
+              "mean_signed_shap": -0.00021873854630927937
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.00016854721321942645,
+              "mean_signed_shap": -5.0334296568982665e-05
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 5.773767444682794e-05,
+              "mean_signed_shap": 4.9134843554921133e-05
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.0004043352628887709,
+              "mean_signed_shap": -0.0004043352628887709
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.08418639554336313,
+              "mean_signed_shap": -0.015465783985163692
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.04512364981759622,
+              "mean_signed_shap": -0.011188966853964605
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.021306544804603384,
+              "mean_signed_shap": -0.011215461418225707
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.016532418623320534,
+              "mean_signed_shap": -0.010905141870655308
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.015550049341412638,
+              "mean_signed_shap": -0.003358785473897159
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0019590471019323204,
+              "mean_signed_shap": -0.0009877370527822192
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.04377822863104396,
+              "mean_signed_shap": -0.0244723969236696
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.03267953069853767,
+              "mean_signed_shap": -0.01244067432941739
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.08418639554336313,
+              "mean_signed_shap": -0.015465783985163692
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.04512364981759622,
+              "mean_signed_shap": -0.011188966853964605
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 66,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.041849918303703146,
+              "mean_signed_shap": 0.0386769240255261
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.06836192307707077,
+              "mean_signed_shap": 0.05182760489657235
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.08464478092724897,
+              "mean_signed_shap": 0.07728553581051191
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.008567712348295672,
+              "mean_signed_shap": 0.005865929152375233
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.1623064608715384,
+              "mean_signed_shap": 0.12177166305381029
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.031056409715918675,
+              "mean_signed_shap": 0.028557725168556827
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.07706626687569179,
+              "mean_signed_shap": 0.03608508874514448
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.039416201820334756,
+              "mean_signed_shap": 0.03081450843428685
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.0010526094253108125,
+              "mean_signed_shap": 0.0005470097070678679
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.03138886995815662,
+              "mean_signed_shap": 0.017729489508253607
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0017187503193783168,
+              "mean_signed_shap": 0.0009575187179924977
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0028186457755248716,
+              "mean_signed_shap": 0.0019334423727518475
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0015041647159270428,
+              "mean_signed_shap": 0.0006865604435106462
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.00046817445650412315,
+              "mean_signed_shap": 0.00025217710503650984
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.0027783887233097486,
+              "mean_signed_shap": 0.0013602742227296696
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.15943089982632136,
+              "mean_signed_shap": 0.13838938592268643
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.11060573310436757,
+              "mean_signed_shap": 0.09726427593482238
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.041849918303703146,
+              "mean_signed_shap": 0.0386769240255261
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.06836192307707077,
+              "mean_signed_shap": 0.05182760489657235
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.08464478092724897,
+              "mean_signed_shap": 0.07728553581051191
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.008567712348295672,
+              "mean_signed_shap": 0.005865929152375233
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.16991110816158161,
+              "mean_signed_shap": 0.15032938822236713
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.12489992725262869,
+              "mean_signed_shap": 0.09036606925677397
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.15943089982632136,
+              "mean_signed_shap": 0.13838938592268643
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.11060573310436757,
+              "mean_signed_shap": 0.09726427593482238
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "model": "RF",
+      "variant": "tuned",
+      "params": {
+        "max_depth": 20,
+        "min_samples_leaf": 5
+      },
+      "source_validation_reference_checked": true,
+      "score": "predict_proba_class_1",
+      "expected_value": 0.1577104644858124,
+      "background": {
+        "method": "tree_path_dependent_train_tree_node_weights",
+        "sample_rows": null
+      },
+      "max_additivity_error": 8.992806499463768e-15,
+      "fit_seconds": 3.463,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 100,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.020217518160778818,
+              "mean_signed_shap": -0.014501092792911808
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.01466055901386153,
+              "mean_signed_shap": -0.01011283650418817
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.036048434589566726,
+              "mean_signed_shap": -0.036048434589566726
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0013936068173313787,
+              "mean_signed_shap": -0.0013936068173313787
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.04832175521631808,
+              "mean_signed_shap": -0.037312149645250134
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.011915935617713895,
+              "mean_signed_shap": -0.0018204443747221694
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.014127767860458487,
+              "mean_signed_shap": 0.000988284826218782
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.014326925407916986,
+              "mean_signed_shap": -0.009464864428966028
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 6.667668658045549e-05,
+              "mean_signed_shap": 6.667668658045549e-05
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.025187951858915442,
+              "mean_signed_shap": -0.025187951858915442
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 8.065101267853629e-05,
+              "mean_signed_shap": 3.262970534947767e-05
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.00045017381216048177,
+              "mean_signed_shap": -0.0004346549440993089
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0002234351166207594,
+              "mean_signed_shap": -0.00021876656705213397
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 3.711758618661879e-05,
+              "mean_signed_shap": 3.436978650774082e-05
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.00017485339707573093,
+              "mean_signed_shap": -0.00017485339707573093
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.050676706476582886,
+              "mean_signed_shap": 0.050676706476582886
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.040458749723447346,
+              "mean_signed_shap": -0.0157340244200172
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.020217518160778818,
+              "mean_signed_shap": -0.014501092792911808
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.01466055901386153,
+              "mean_signed_shap": -0.01011283650418817
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.036048434589566726,
+              "mean_signed_shap": -0.036048434589566726
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0013936068173313787,
+              "mean_signed_shap": -0.0013936068173313787
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.049907428098849335,
+              "mean_signed_shap": -0.03913259401997231
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.03589878893866739,
+              "mean_signed_shap": -0.03435913019145218
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.050676706476582886,
+              "mean_signed_shap": 0.050676706476582886
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.040458749723447346,
+              "mean_signed_shap": -0.0157340244200172
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.03257173585856138,
+              "mean_signed_shap": 0.012434335369535577
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.03654255103865593,
+              "mean_signed_shap": 0.012101945388093902
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.021891366838428173,
+              "mean_signed_shap": 0.01469671799127618
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0016315484066504087,
+              "mean_signed_shap": -0.0005681121273812022
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.1382110458454381,
+              "mean_signed_shap": 0.08864516441646497
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.01669162061671582,
+              "mean_signed_shap": 0.007241131838956277
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.045674206642880695,
+              "mean_signed_shap": -0.003964991343376898
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.016780971553369748,
+              "mean_signed_shap": 0.003596178487603271
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.0005184397346045674,
+              "mean_signed_shap": 0.00037235813573304236
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.015774788315637004,
+              "mean_signed_shap": 0.007606459361670932
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0006692526190106858,
+              "mean_signed_shap": 0.0005727693552266163
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0010992299265224555,
+              "mean_signed_shap": 0.0005750099200449975
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.00033695495320750147,
+              "mean_signed_shap": 0.00021493315511928983
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.00023425381290924783,
+              "mean_signed_shap": 0.00023106490350320317
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.001910733464270275,
+              "mean_signed_shap": 0.001411643159617716
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.10582766371576016,
+              "mean_signed_shap": 0.043778062918112495
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.07513804615572045,
+              "mean_signed_shap": 0.039859923499770925
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.03257173585856138,
+              "mean_signed_shap": 0.012434335369535577
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.03654255103865593,
+              "mean_signed_shap": 0.012101945388093902
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.021891366838428173,
+              "mean_signed_shap": 0.01469671799127618
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0016315484066504087,
+              "mean_signed_shap": -0.0005681121273812022
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.1391699657603486,
+              "mean_signed_shap": 0.09588629625542122
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.05248868772253345,
+              "mean_signed_shap": 0.010615425135142171
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.10582766371576016,
+              "mean_signed_shap": 0.043778062918112495
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.07513804615572045,
+              "mean_signed_shap": 0.039859923499770925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "model": "RF",
+      "variant": "tuned",
+      "params": {
+        "max_depth": 20,
+        "min_samples_leaf": 5
+      },
+      "source_validation_reference_checked": true,
+      "score": "predict_proba_class_1",
+      "expected_value": 0.1577104644858124,
+      "background": {
+        "method": "tree_path_dependent_train_tree_node_weights",
+        "sample_rows": null
+      },
+      "max_additivity_error": 8.215650382226158e-15,
+      "fit_seconds": 3.463,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.01629571352972164,
+              "mean_signed_shap": -0.008206168374934503
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.015560821487621472,
+              "mean_signed_shap": -0.011280748978635107
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.014814347059410515,
+              "mean_signed_shap": -0.0030524392389233625
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0018675100680967352,
+              "mean_signed_shap": -0.0008531895098952695
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.04303838109033037,
+              "mean_signed_shap": -0.023038285119847755
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.009328055230215548,
+              "mean_signed_shap": -0.0021763232661892334
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.022844765982095123,
+              "mean_signed_shap": -0.003767635895502328
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.01025820880093662,
+              "mean_signed_shap": -0.0064287017729502795
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.00020385988715672016,
+              "mean_signed_shap": 7.870336289871533e-05
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.007158343284125287,
+              "mean_signed_shap": -0.00015282160161486947
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.00023406698532846138,
+              "mean_signed_shap": 1.9828555719674756e-05
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0004402642219282942,
+              "mean_signed_shap": -0.0002800478297972839
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.00018453545836442386,
+              "mean_signed_shap": -0.00017145288662129713
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 3.55494332943555e-05,
+              "mean_signed_shap": 2.4964832323055137e-05
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.0002553309584977729,
+              "mean_signed_shap": -0.0002553309584977729
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.08327688142499304,
+              "mean_signed_shap": -0.015947897603882745
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.04539928892841564,
+              "mean_signed_shap": -0.015316886506878227
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.01629571352972164,
+              "mean_signed_shap": -0.008206168374934503
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.015560821487621472,
+              "mean_signed_shap": -0.011280748978635107
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.014814347059410515,
+              "mean_signed_shap": -0.0030524392389233625
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0018675100680967352,
+              "mean_signed_shap": -0.0008531895098952695
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.045292949130868274,
+              "mean_signed_shap": -0.025214608386036997
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.027592285707635042,
+              "mean_signed_shap": -0.010932494194042386
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.08327688142499304,
+              "mean_signed_shap": -0.015947897603882745
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.04539928892841564,
+              "mean_signed_shap": -0.015316886506878227
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 66,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.037511240595332646,
+              "mean_signed_shap": 0.03506907893042602
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.05952035687773805,
+              "mean_signed_shap": 0.04339931825079782
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.07703782576265703,
+              "mean_signed_shap": 0.06992421526250178
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.007368098491348035,
+              "mean_signed_shap": 0.005027221141677141
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.16929825724441736,
+              "mean_signed_shap": 0.12566369251140463
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.02583262206069435,
+              "mean_signed_shap": 0.02483873659519669
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.07193943132477221,
+              "mean_signed_shap": 0.02879098942836064
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.035156662119012604,
+              "mean_signed_shap": 0.02711772241132715
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.0009691989537635491,
+              "mean_signed_shap": 0.000660709018833847
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.026356605057718765,
+              "mean_signed_shap": 0.014973831758117187
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.0014889146700168574,
+              "mean_signed_shap": 0.00044374321944245213
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0029918927043411903,
+              "mean_signed_shap": 0.002236027516729322
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.0008972610728552311,
+              "mean_signed_shap": 0.0007094822678045559
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0003203935575764319,
+              "mean_signed_shap": 0.00010339282932517971
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.0016211055660315173,
+              "mean_signed_shap": 0.0008844357173672174
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.16107484907280184,
+              "mean_signed_shap": 0.13898845262947557
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.109635659981691,
+              "mean_signed_shap": 0.09408259100896314
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.037511240595332646,
+              "mean_signed_shap": 0.03506907893042602
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.05952035687773805,
+              "mean_signed_shap": 0.04339931825079782
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.07703782576265703,
+              "mean_signed_shap": 0.06992421526250178
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.007368098491348035,
+              "mean_signed_shap": 0.005027221141677141
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.17193759080241278,
+              "mean_signed_shap": 0.1505024291066013
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.1091489839274735,
+              "mean_signed_shap": 0.07592033416730756
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.16107484907280184,
+              "mean_signed_shap": 0.13898845262947557
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.109635659981691,
+              "mean_signed_shap": 0.09408259100896314
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "model": "LinearSVC",
+      "variant": "baseline",
+      "params": {
+        "C": 1.0
+      },
+      "source_validation_reference_checked": true,
+      "score": "decision_function",
+      "expected_value": -1.112287680884782,
+      "background": {
+        "method": "independent_train_sample",
+        "sample_rows": 256,
+        "seed": 2027
+      },
+      "max_additivity_error": 1.1102230246251565e-15,
+      "fit_seconds": 0.436,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 100,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 0.9640938992134274,
+              "mean_signed_shap": -0.8890055200254882
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.1316940829343123,
+              "mean_signed_shap": 0.04853361292414784
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.03125753707196565,
+              "mean_signed_shap": -0.03125753707196565
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.02003112606375029,
+              "mean_signed_shap": -0.02003112606375029
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.061103525130794534,
+              "mean_signed_shap": 0.05560092256760754
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 0.855392363235623,
+              "mean_signed_shap": 0.5859979074005008
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.14832524333732303,
+              "mean_signed_shap": 0.03450684675678954
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.03721564359025048,
+              "mean_signed_shap": 0.02754648272737281
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.0014222012148684795,
+              "mean_signed_shap": 0.0014222012148684795
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.03552868046132617,
+              "mean_signed_shap": 0.03552868046132617
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.02000366063348685,
+              "mean_signed_shap": 0.02000366063348685
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0066440748410058915,
+              "mean_signed_shap": -0.0066440748410058915
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.028020735312520327,
+              "mean_signed_shap": 0.028020735312520327
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0066640262799715945,
+              "mean_signed_shap": 0.0066640262799715945
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.007328704087340011,
+              "mean_signed_shap": -0.007328704087340011
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.5044669207205441,
+              "mean_signed_shap": 0.5044669207205441
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.2909749866796793,
+              "mean_signed_shap": 0.006186669858542957
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 0.9640938992134274,
+              "mean_signed_shap": -0.8890055200254882
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.1316940829343123,
+              "mean_signed_shap": 0.04853361292414784
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.03125753707196565,
+              "mean_signed_shap": -0.03125753707196565
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.02003112606375029,
+              "mean_signed_shap": -0.02003112606375029
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 0.8800308813118177,
+              "mean_signed_shap": 0.6415988299681088
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.22645105117728853,
+              "mean_signed_shap": 0.13971985445798984
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.5044669207205441,
+              "mean_signed_shap": 0.5044669207205441
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.2909749866796793,
+              "mean_signed_shap": 0.006186669858542957
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 2.0252067602841186,
+              "mean_signed_shap": 0.789160120835424
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.2979679298954578,
+              "mean_signed_shap": 0.20842537179512044
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.04392288431250445,
+              "mean_signed_shap": 0.0013592904513952276
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.025454063536899118,
+              "mean_signed_shap": -0.014207566069326459
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.21517639369509847,
+              "mean_signed_shap": -0.1461064144450237
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 1.8038632015399672,
+              "mean_signed_shap": -0.652642627193502
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.38264660299153314,
+              "mean_signed_shap": -0.06377443321245516
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.05628832904481519,
+              "mean_signed_shap": -0.005604925839718706
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.001757840705482054,
+              "mean_signed_shap": 0.0010581176999575363
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.024999073145653528,
+              "mean_signed_shap": 0.013420002411416493
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.026004758714614353,
+              "mean_signed_shap": 0.013602489339689612
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.00728432206706844,
+              "mean_signed_shap": -0.005870946118123225
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.028020735312520327,
+              "mean_signed_shap": 0.028020735312520327
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0066640262799715945,
+              "mean_signed_shap": 0.0066640262799715945
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.04455852085102725,
+              "mean_signed_shap": 0.03019426083984084
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.4248142490278265,
+              "mean_signed_shap": 0.07965267169271745
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.5754590627181934,
+              "mean_signed_shap": 0.37189776542649855
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 2.0252067602841186,
+              "mean_signed_shap": 0.789160120835424
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.2979679298954578,
+              "mean_signed_shap": 0.20842537179512044
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.04392288431250445,
+              "mean_signed_shap": 0.0013592904513952276
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.025454063536899118,
+              "mean_signed_shap": -0.014207566069326459
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 1.9372746650081365,
+              "mean_signed_shap": -0.7987490416385258
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.407247450388767,
+              "mean_signed_shap": 0.017709326713099327
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.4248142490278265,
+              "mean_signed_shap": 0.07965267169271745
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.5754590627181934,
+              "mean_signed_shap": 0.37189776542649855
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "model": "LinearSVC",
+      "variant": "baseline",
+      "params": {
+        "C": 1.0
+      },
+      "source_validation_reference_checked": true,
+      "score": "decision_function",
+      "expected_value": -1.112287680884782,
+      "background": {
+        "method": "independent_train_sample",
+        "sample_rows": 256,
+        "seed": 2027
+      },
+      "max_additivity_error": 5.329070518200751e-15,
+      "fit_seconds": 0.436,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 1.2230267800385326,
+              "mean_signed_shap": -0.777127810723097
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.1361256063998151,
+              "mean_signed_shap": -0.04441933499381141
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.029512181371122707,
+              "mean_signed_shap": -0.011952698087973612
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.02521520662026444,
+              "mean_signed_shap": -0.014045800464686129
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.06093926823278114,
+              "mean_signed_shap": 0.0510017326207882
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 1.2369183464693336,
+              "mean_signed_shap": 0.6822199727287139
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.2700025269274604,
+              "mean_signed_shap": 0.04028809754248102
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.03651170743462413,
+              "mean_signed_shap": 0.02754648272737281
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.0021219242217394158,
+              "mean_signed_shap": 0.0006940341837001743
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.015720075134851404,
+              "mean_signed_shap": 0.0030653052342930836
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.03200585679574185,
+              "mean_signed_shap": 0.007201318045892373
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.00947082664337522,
+              "mean_signed_shap": -0.003551560044996325
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.038496178639225186,
+              "mean_signed_shap": 0.016984877279565068
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.0066640262799715945,
+              "mean_signed_shap": 0.0066640262799715945
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.007328704087340011,
+              "mean_signed_shap": -0.007328704087340011
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.4056976078215744,
+              "mean_signed_shap": -0.0223027480739609
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.4150510382942413,
+              "mean_signed_shap": -0.16202775599663805
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 1.2230267800385326,
+              "mean_signed_shap": -0.777127810723097
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.1361256063998151,
+              "mean_signed_shap": -0.04441933499381141
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.029512181371122707,
+              "mean_signed_shap": -0.011952698087973612
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.02521520662026444,
+              "mean_signed_shap": -0.014045800464686129
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 1.2632815608369,
+              "mean_signed_shap": 0.733221705349502
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.32798085357132706,
+              "mean_signed_shap": 0.09156387716093974
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.4056976078215744,
+              "mean_signed_shap": -0.0223027480739609
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.4150510382942413,
+              "mean_signed_shap": -0.16202775599663805
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 66,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 4.642164429832011,
+              "mean_signed_shap": 3.7575518208437124
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.3200883733207401,
+              "mean_signed_shap": 0.07010630812165991
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.04642924424570358,
+              "mean_signed_shap": 0.026951711227828353
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.32008981137813364,
+              "mean_signed_shap": 0.28683814211230824
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.38025446556755826,
+              "mean_signed_shap": -0.32547482685198176
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 4.115735232014833,
+              "mean_signed_shap": -3.2611355932035275
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.5206739863665292,
+              "mean_signed_shap": 0.057631856234279105
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.09889638733815115,
+              "mean_signed_shap": -0.06510745186808686
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.007526289086653807,
+              "mean_signed_shap": -0.0047672187298089565
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.02004692165627453,
+              "mean_signed_shap": -0.004210968329825824
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.12842350017779997,
+              "mean_signed_shap": -0.09521742352621185
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.04845342487999603,
+              "mean_signed_shap": 0.03742426064392625
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.24697044214665367,
+              "mean_signed_shap": -0.19821436270286832
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.036252301564431245,
+              "mean_signed_shap": -0.023190810055686906
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.06317342923287088,
+              "mean_signed_shap": 0.048955743303431276
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.4917224932497093,
+              "mean_signed_shap": 0.4364966408760918
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.9136069778330571,
+              "mean_signed_shap": 0.8578859546192804
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 4.642164429832011,
+              "mean_signed_shap": 3.7575518208437124
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.3200883733207401,
+              "mean_signed_shap": 0.07010630812165991
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.04642924424570358,
+              "mean_signed_shap": 0.026951711227828353
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.32008981137813364,
+              "mean_signed_shap": 0.28683814211230824
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 4.42225805232043,
+              "mean_signed_shap": -3.586610420055509
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.8236530331216417,
+              "mean_signed_shap": -0.2466963750308521
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.4917224932497093,
+              "mean_signed_shap": 0.4364966408760918
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.9136069778330571,
+              "mean_signed_shap": 0.8578859546192804
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "B",
+      "target": "A",
+      "partition": "validation",
+      "model": "LinearSVC",
+      "variant": "tuned",
+      "params": {
+        "C": 10.0
+      },
+      "source_validation_reference_checked": true,
+      "score": "decision_function",
+      "expected_value": -1.1142323076833809,
+      "background": {
+        "method": "independent_train_sample",
+        "sample_rows": 256,
+        "seed": 2027
+      },
+      "max_additivity_error": 3.774758283725532e-15,
+      "fit_seconds": 0.647,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 100,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 1.595362150248492,
+              "mean_signed_shap": -1.471107491882041
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.13775630192627097,
+              "mean_signed_shap": 0.05076774055890187
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.040171152042063396,
+              "mean_signed_shap": -0.040171152042063396
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.0220069380366281,
+              "mean_signed_shap": -0.0220069380366281
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.15077029873373055,
+              "mean_signed_shap": 0.13719286550890694
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 1.3278187396877268,
+              "mean_signed_shap": 0.9096398755781813
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.17350180639827262,
+              "mean_signed_shap": 0.040364000831575576
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.07944093733332036,
+              "mean_signed_shap": 0.0588010362575564
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.005448758110860098,
+              "mean_signed_shap": 0.005448758110860098
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.1593538430340254,
+              "mean_signed_shap": 0.1593538430340254
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.02325561885411863,
+              "mean_signed_shap": 0.02325561885411863
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0012818587339416562,
+              "mean_signed_shap": 0.0012818587339416562
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.03511031597324109,
+              "mean_signed_shap": 0.03511031597324109
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.009678005901468304,
+              "mean_signed_shap": 0.009678005901468304
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.006936983154609364,
+              "mean_signed_shap": -0.006936983154609364
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.5054165475557941,
+              "mean_signed_shap": 0.5054165475557941
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.29132107713795163,
+              "mean_signed_shap": 0.006194028385923465
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 1.595362150248492,
+              "mean_signed_shap": -1.471107491882041
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.13775630192627097,
+              "mean_signed_shap": 0.05076774055890187
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.040171152042063396,
+              "mean_signed_shap": -0.040171152042063396
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.0220069380366281,
+              "mean_signed_shap": -0.0220069380366281
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 1.3886132146832808,
+              "mean_signed_shap": 1.046832741087088
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.3869367581474206,
+              "mean_signed_shap": 0.3263564545421777
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.5054165475557941,
+              "mean_signed_shap": 0.5054165475557941
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.29132107713795163,
+              "mean_signed_shap": 0.006194028385923465
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 3.3512692222413922,
+              "mean_signed_shap": 1.305885441546239
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.3116841637866026,
+              "mean_signed_shap": 0.21801973032019295
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.056448237101382706,
+              "mean_signed_shap": 0.0017469150965607047
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.02796477827827406,
+              "mean_signed_shap": -0.015608959034249576
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.5309384211207611,
+              "mean_signed_shap": -0.3605112422832817
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 2.800122453487573,
+              "mean_signed_shap": -1.0130919423088824
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.4475966149619524,
+              "mean_signed_shap": -0.0745994351023774
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.12015370927020377,
+              "mean_signed_shap": -0.011964338633865456
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.00673466503998249,
+              "mean_signed_shap": 0.004053876019520503
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.11212626887128396,
+              "mean_signed_shap": 0.06019162350014507
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.030232304383728977,
+              "mean_signed_shap": 0.01581382094742592
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0014053833055712472,
+              "mean_signed_shap": 0.0011326969876332318
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.03511031597324109,
+              "mean_signed_shap": 0.03511031597324109
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.009678005901468304,
+              "mean_signed_shap": 0.009678005901468304
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.04217685758002496,
+              "mean_signed_shap": 0.028580370596990586
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.4256139347838267,
+              "mean_signed_shap": 0.0798026127719675
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.5761435232383423,
+              "mean_signed_shap": 0.37234010677527096
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 3.3512692222413922,
+              "mean_signed_shap": 1.305885441546239
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.3116841637866026,
+              "mean_signed_shap": 0.21801973032019295
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.056448237101382706,
+              "mean_signed_shap": 0.0017469150965607047
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.02796477827827406,
+              "mean_signed_shap": -0.015608959034249576
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 3.1679853845540906,
+              "mean_signed_shap": -1.3736031845921644
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.5341891803550488,
+              "mean_signed_shap": 0.06799693619018185
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.4256139347838267,
+              "mean_signed_shap": 0.0798026127719675
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.5761435232383423,
+              "mean_signed_shap": 0.37234010677527096
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "B",
+      "target": "B",
+      "partition": "validation",
+      "model": "LinearSVC",
+      "variant": "tuned",
+      "params": {
+        "C": 10.0
+      },
+      "source_validation_reference_checked": true,
+      "score": "decision_function",
+      "expected_value": -1.1142323076833809,
+      "background": {
+        "method": "independent_train_sample",
+        "sample_rows": 256,
+        "seed": 2027
+      },
+      "max_additivity_error": 3.552713678800501e-14,
+      "fit_seconds": 0.647,
+      "class_summaries": [
+        {
+          "label": 0,
+          "rows": 100,
+          "groups": 98,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 2.023838793301834,
+              "mean_signed_shap": -1.2859746297996653
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.14239181986986496,
+              "mean_signed_shap": -0.046464071782357744
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.037928078665404846,
+              "mean_signed_shap": -0.01536121195663589
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.027702361210592982,
+              "mean_signed_shap": -0.015431237341198095
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.1503650019602703,
+              "mean_signed_shap": 0.12584456374185132
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 1.9200584790036617,
+              "mean_signed_shap": 1.059004619765246
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.31583245777979324,
+              "mean_signed_shap": 0.047126554743439006
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.07793830718559344,
+              "mean_signed_shap": 0.0588010362575564
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.008129547136480503,
+              "mean_signed_shap": 0.00265899392302249
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.07050794887384035,
+              "mean_signed_shap": 0.013748559271392746
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.037208989913339326,
+              "mean_signed_shap": 0.008372023040733203
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.0018272313513885501,
+              "mean_signed_shap": 0.0006852117671370953
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.04823617156047999,
+              "mean_signed_shap": 0.02128225406653737
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.009678005901468304,
+              "mean_signed_shap": 0.009678005901468304
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.006936983154609364,
+              "mean_signed_shap": -0.006936983154609364
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.40646130771855454,
+              "mean_signed_shap": -0.022344731576150877
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.41554470685898226,
+              "mean_signed_shap": -0.16222047448754892
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 2.023838793301834,
+              "mean_signed_shap": -1.2859746297996653
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.14239181986986496,
+              "mean_signed_shap": -0.046464071782357744
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.037928078665404846,
+              "mean_signed_shap": -0.01536121195663589
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.027702361210592982,
+              "mean_signed_shap": -0.015431237341198095
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 1.9851085673131512,
+              "mean_signed_shap": 1.1848491835070973
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 0.42508157105106426,
+              "mean_signed_shap": 0.15541565581667724
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.40646130771855454,
+              "mean_signed_shap": -0.022344731576150877
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.41554470685898226,
+              "mean_signed_shap": -0.16222047448754892
+            }
+          ]
+        },
+        {
+          "label": 1,
+          "rows": 100,
+          "groups": 66,
+          "features": [
+            {
+              "feature": "url_length",
+              "mean_absolute_shap": 7.681755306849386,
+              "mean_signed_shap": 6.21791711104303
+            },
+            {
+              "feature": "host_length",
+              "mean_absolute_shap": 0.3348228683915477,
+              "mean_signed_shap": 0.07333348266953403
+            },
+            {
+              "feature": "path_length",
+              "mean_absolute_shap": 0.05966932792875247,
+              "mean_signed_shap": 0.034637447187031184
+            },
+            {
+              "feature": "query_length",
+              "mean_absolute_shap": 0.3516625387277766,
+              "mean_signed_shap": 0.315131021586974
+            },
+            {
+              "feature": "digits",
+              "mean_absolute_shap": 0.9382614054710647,
+              "mean_signed_shap": -0.8030950222551327
+            },
+            {
+              "feature": "letters",
+              "mean_absolute_shap": 6.3888229583795715,
+              "mean_signed_shap": -5.062234758490024
+            },
+            {
+              "feature": "dot",
+              "mean_absolute_shap": 0.6090526140161788,
+              "mean_signed_shap": 0.06741422388900184
+            },
+            {
+              "feature": "hyphen",
+              "mean_absolute_shap": 0.21110535654097945,
+              "mean_signed_shap": -0.1389791094500873
+            },
+            {
+              "feature": "underscore",
+              "mean_absolute_shap": 0.02883482890947688,
+              "mean_signed_shap": -0.018264238174408278
+            },
+            {
+              "feature": "slash",
+              "mean_absolute_shap": 0.0899147946236485,
+              "mean_signed_shap": -0.018887106910225774
+            },
+            {
+              "feature": "question",
+              "mean_absolute_shap": 0.14930107177718915,
+              "mean_signed_shap": -0.11069674447935224
+            },
+            {
+              "feature": "equal",
+              "mean_absolute_shap": 0.009348245972257222,
+              "mean_signed_shap": -0.0072203604739140715
+            },
+            {
+              "feature": "ampersand",
+              "mean_absolute_shap": 0.30945691335750086,
+              "mean_signed_shap": -0.24836496356406135
+            },
+            {
+              "feature": "percent",
+              "mean_absolute_shap": 0.05264835007281362,
+              "mean_signed_shap": -0.03367945850593573
+            },
+            {
+              "feature": "at",
+              "mean_absolute_shap": 0.05979679479273274,
+              "mean_signed_shap": 0.04633904747279054
+            },
+            {
+              "feature": "https",
+              "mean_absolute_shap": 0.4926481295122793,
+              "mean_signed_shap": 0.43731831799038184
+            },
+            {
+              "feature": "entropy",
+              "mean_absolute_shap": 0.9146936370722143,
+              "mean_signed_shap": 0.8589063383524929
+            }
+          ],
+          "feature_groups": [
+            {
+              "group": "Độ dài URL",
+              "mean_absolute_shap": 7.681755306849386,
+              "mean_signed_shap": 6.21791711104303
+            },
+            {
+              "group": "Hostname",
+              "mean_absolute_shap": 0.3348228683915477,
+              "mean_signed_shap": 0.07333348266953403
+            },
+            {
+              "group": "Path",
+              "mean_absolute_shap": 0.05966932792875247,
+              "mean_signed_shap": 0.034637447187031184
+            },
+            {
+              "group": "Query",
+              "mean_absolute_shap": 0.3516625387277766,
+              "mean_signed_shap": 0.315131021586974
+            },
+            {
+              "group": "Chữ số và chữ cái",
+              "mean_absolute_shap": 7.157350403815994,
+              "mean_signed_shap": -5.865329780745157
+            },
+            {
+              "group": "Dấu ký tự",
+              "mean_absolute_shap": 1.1885885956786,
+              "mean_signed_shap": -0.46233871019619227
+            },
+            {
+              "group": "Scheme HTTPS",
+              "mean_absolute_shap": 0.4926481295122793,
+              "mean_signed_shap": 0.43731831799038184
+            },
+            {
+              "group": "Entropy",
+              "mean_absolute_shap": 0.9146936370722143,
+              "mean_signed_shap": 0.8589063383524929
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sampling": {
+    "evaluation_partition": "validation",
+    "source_target_cohort_same": true,
+    "sampling_unit": "row",
+    "seed": 2026,
+    "each_class": 100,
+    "balanced_artificially": true
+  },
+  "scope": "exploratory; test A/B observed previously; explanations use validation only",
+  "protocol": "PROTOCOL-SHAP-VA-EDA-DAC-TRUNG.md",
+  "audit": {
+    "input_sha256": {
+      "A": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+      "B": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1"
+    },
+    "input_rows": {
+      "A": 235795,
+      "B": 116600
+    },
+    "excluded_unsupported_urls": {
+      "A": 1392,
+      "B": 40
+    },
+    "included_rows": {
+      "A": 234403,
+      "B": 116560
+    },
+    "class_counts": {
+      "A": {
+        "train": {
+          "0": 94562,
+          "1": 71320
+        },
+        "validation": {
+          "0": 20128,
+          "1": 14495
+        },
+        "test": {
+          "0": 20160,
+          "1": 13738
+        }
+      },
+      "B": {
+        "train": {
+          "0": 69910,
+          "1": 13085
+        },
+        "validation": {
+          "0": 15028,
+          "1": 2051
+        },
+        "test": {
+          "0": 15053,
+          "1": 1433
+        }
+      }
+    },
+    "unique_canonical_urls": 348359,
+    "unique_groups": 284031,
+    "cross_source_canonical_urls": 595,
+    "cross_source_groups": 7135,
+    "duplicate_rows_global": 2604,
+    "seed": 42,
+    "policy": "global registrable-domain hash 70/15/15; offline PSL; duplicates retained; label conflicts rejected",
+    "invalid_url_policy": "drop"
+  },
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.9.1",
+    "shap": "0.49.1",
+    "tldextract": "5.3.0"
+  },
+  "runtime_seconds": 159.75,
+  "privacy": "Aggregates only; no URL, domain, row scores or trained models."
+}

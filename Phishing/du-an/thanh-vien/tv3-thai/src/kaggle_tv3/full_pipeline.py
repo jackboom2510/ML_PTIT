@@ -4,10 +4,7 @@ Audit and group split occur before training; no test scores are computed until
 all six models and thresholds are frozen in memory. This is an experiment
 baseline, not a hardened test-access control or a paper reproduction.
 """
-from collections import Counter
 from dataclasses import dataclass
-from urllib.parse import urlsplit
-import math
 import random
 import numpy as np
 import torch
@@ -20,6 +17,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
 
+from .baseline_core import _feature, _threshold
 from .data_audit import audit_csvs
 from .url_groups import verify_global_partitions
 
@@ -39,17 +37,6 @@ class Options:
     invalid_url_policy: str = 'drop'
 
 
-def _feature(url):
-    """Lexical numeric features from the URL only; no content, DNS or request."""
-    p = urlsplit(url)
-    n = max(len(url), 1)
-    counts = Counter(url)
-    entropy = -sum((v/n) * math.log2(v/n) for v in counts.values())
-    return [len(url), len(p.hostname or ''), len(p.path), len(p.query),
-            sum(c.isdigit() for c in url), sum(c.isalpha() for c in url),
-            *(url.count(c) for c in ('.', '-', '_', '/', '?', '=', '&', '%', '@')),
-            int(p.scheme.lower() == 'https'), entropy]
-
 
 def _select(rows, source, part):
     return [r for r in rows if r['source'] == source and r['partition'] == part]
@@ -59,27 +46,6 @@ def _xy(rows):
     return np.asarray([_feature(r['url']) for r in rows], dtype=np.float32), np.array([r['label'] for r in rows], dtype=np.int64)
 
 
-def _threshold(rows, scores, fallback, opts):
-    """Choose validation-only threshold, or recorded fallback if evidence is weak."""
-    y = np.asarray([r['label'] for r in rows], dtype=np.int64)
-    scores = np.asarray(scores, dtype=np.float64)
-    if len(y) != len(scores) or not np.isfinite(scores).all():
-        raise ValueError('Invalid validation scores')
-    negatives = int((y == 0).sum())
-    groups = len({r['group'] for r in rows if r['label'] == 0})
-    if negatives < opts.min_validation_negatives or groups < opts.min_validation_negative_groups:
-        return float(fallback), 'fallback_insufficient_validation_negatives_or_groups'
-    order = np.argsort(-scores, kind='stable')
-    y, scores = y[order], scores[order]
-    # Examine score boundaries only, keeping ties together; select the highest
-    # recall subject to FPR, then the highest threshold for equal recall.
-    tp = np.cumsum(y == 1); fp = np.cumsum(y == 0)
-    ends = np.r_[np.flatnonzero(scores[:-1] != scores[1:]), len(scores)-1]
-    eligible = ends[fp[ends] / negatives <= opts.max_validation_fpr]
-    if not len(eligible):
-        return float(fallback), 'fallback_no_finite_candidate'
-    best = eligible[np.argmax(tp[eligible])]
-    return float(scores[best]), 'validation_max_recall_under_fpr'
 
 
 class _TokenDataset(Dataset):
