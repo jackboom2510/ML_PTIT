@@ -1,0 +1,13 @@
+# Đối chiếu báo cáo hiện tại với các tài liệu đã gửi
+
+Phạm vi: bản bảy chương theo `Tieuluan.pdf` và bản phân tích SHAP; các điểm dưới đây là lựa chọn trình bày, không phải sao chép số liệu hay kết luận của báo cáo mẫu.
+
+| Nguồn | Điểm tích cực quan sát được | Điều chỉnh áp dụng cho báo cáo phishing | Giới hạn khi áp dụng |
+| --- | --- | --- | --- |
+| `Tieuluan.pdf`, mục lục trang 2–3, danh mục hình/bảng trang 5–6, chương 3–7 | Tổ chức theo bài toán, dữ liệu, phương pháp, kết quả từng bộ, phân tích lỗi và giới hạn; hình có chú thích, SHAP và ma trận nhầm lẫn | Giữ bảy chương, bổ sung EDA theo lớp, F1, ma trận nhầm lẫn theo chiều train/test và diễn giải ngay cạnh hình | Không tự tạo ROC, PR, đường học, hiệu chỉnh xác suất hay kết quả conformal vì chưa lưu dữ liệu cần thiết |
+| `BAO_CAO_v1.6.pdf`, trang 2–4 và mục 3.6–3.7 | Bảng phân công công việc; lấy một chỉ số làm trọng tâm; phân tích lỗi và so sánh từng thay đổi | Thêm khung phân công để nhóm tự điền; F1 phishing làm chỉ số trình bày chính, giữ precision/recall/FPR; các thay đổi tiếp tục so riêng với đối chứng | Mẫu sentiment dùng macro-F1 đa lớp; báo cáo này dùng F1 của lớp phishing nhị phân. Siêu tham số RF/SVC thực tế đã chọn bằng AP CV, không sửa thành chọn bằng F1 |
+| `Đồ án Chuyên Ngành IT - Phát Hiện Website Lừa Đảo Bằng Machine Learning - Studocu.pdf`, mục lục trang 7–10 | Kết nối phishing, mô hình, đặc trưng, chỉ số, thực nghiệm và kết luận; có so sánh trực quan và mô tả giao diện | Bổ sung cơ sở lý thuyết, định nghĩa ký hiệu, sơ đồ đánh giá; dành vị trí cho demo và giao diện nếu nhóm thực hiện | Không nhận số liệu, ảnh demo hay kết luận của tài liệu mẫu làm kết quả nhóm |
+| `HƯỚNG DẪN TRÌNH BÀY LUẬN VĂN ĐỀ ÁN TỐT NGHIỆP .pdf`, trang 1–3 | A4, Times New Roman 13, lề 35/30/35/20 mm, giãn 1,5; quy tắc bảng, hình và số trang | Giữ kích thước trang/lề, hình đen trắng và bảng không màu; đặt tên hình/bảng, bảo toàn chỗ cho mục lục và danh mục | Yêu cầu riêng của người dùng bỏ in đậm được ưu tiên so với hướng dẫn mặc định dùng đậm cho tiêu đề; số trang cập nhật sau khi dàn trang |
+| `Random-Forest.md`, `SVM.md`, `Logistic-Regression.md` | Giải thích mục tiêu, siêu tham số và kiểm tra ảnh hưởng tham số trên cùng split | Bổ sung các công thức và ý nghĩa C, số cây, độ sâu, min_samples_leaf, chuẩn hóa, mất mát, ngưỡng | Nội dung là lý thuyết/đề bài tham khảo; không mặc định nhóm đã chạy mọi phép thử trong đó |
+
+Các tài liệu mẫu có thể có cấu hình, đối tượng và hệ nhãn khác. Báo cáo chỉ ghi các kết quả đã có trong JSON của thành viên 3; mục của thành viên còn lại là mẫu chờ điền và cần phân biệt rõ split, nhãn, dataset, mô hình, ngưỡng và chỉ số.

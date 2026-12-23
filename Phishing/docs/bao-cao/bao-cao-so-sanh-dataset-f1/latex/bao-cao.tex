@@ -1,0 +1,1210 @@
+% XeLaTeX; nội dung: noi-dung-day-du.md và các hình SHAP đã đối chiếu.
+\documentclass[13pt,a4paper]{extreport}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[top=35mm,bottom=30mm,left=35mm,right=20mm]{geometry}
+\usepackage{setspace,graphicx,float,longtable,array,caption,amsmath,amssymb,hyperref,fancyhdr,titlesec}
+\hypersetup{hidelinks,breaklinks=true}
+\setstretch{1.5}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}{\normalfont\Large}{\thechapter}{1em}{}
+\titleformat{\section}{\normalfont\large}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize}{\thesubsection}{1em}{}
+\captionsetup{labelformat=empty,listformat=empty,font=small}
+\pagestyle{fancy}\fancyhf{}\fancyhead[C]{\thepage}\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\begin{center}
+{\Large PHÂN LOẠI URL PHISHING VÀ ĐÁNH GIÁ KHẢ NĂNG TỔNG QUÁT HÓA GIỮA HAI NGUỒN DỮ LIỆU}\\[1.5em]
+BÁO CÁO TIỂU LUẬN HỌC MÁY\\[2em]
+Cơ sở đào tạo: [Cần xác nhận]\\
+Giảng viên hướng dẫn: [Cần xác nhận]\\
+Thành viên thực hiện và mã sinh viên: [Cần xác nhận]\\
+Lớp và nhóm: [Cần xác nhận]\\
+Thời gian: [Cần xác nhận]
+\end{center}
+\clearpage
+\tableofcontents
+\clearpage
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\listoffigures
+\clearpage
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\listoftables
+\clearpage
+\chapter*{LỜI CẢM ƠN}
+\addcontentsline{toc}{chapter}{LỜI CẢM ƠN}
+Nhóm xin cảm ơn giảng viên và những người đã hỗ trợ trong quá trình học tập, thực hiện đề tài. Thông tin cá nhân và lời cảm ơn cụ thể cần được nhóm kiểm tra, bổ sung trước khi nộp.
+
+\chapter*{CHƯƠNG 1. GIỚI THIỆU}
+\addcontentsline{toc}{chapter}{CHƯƠNG 1. GIỚI THIỆU}
+\section*{1.1. Bối cảnh và bài toán}
+\addcontentsline{toc}{section}{1.1. Bối cảnh và bài toán}
+Phishing thường sử dụng thông điệp hoặc trang giả mạo để thuyết phục người dùng cung cấp thông tin. Phân loại URL có thể hỗ trợ sàng lọc trước khi truy cập, nhưng không thay thế việc xác minh website. Một cảnh báo nhầm gây phiền hà cho người dùng; một URL phishing bị bỏ sót có thể dẫn đến rủi ro. Vì vậy, accuracy đơn lẻ không đủ để đánh giá hệ thống.
+
+Bài toán có đầu vào là chuỗi URL, nhãn 0 là benign và nhãn 1 là phishing. Nghiên cứu chỉ dùng thông tin từ chuỗi, không mở website hoặc thu thập HTML, DNS. Điểm mô hình được chuyển thành dự đoán bằng ngưỡng chọn trên validation của nguồn huấn luyện. Điểm của LinearSVC là margin, không phải xác suất đã hiệu chỉnh.
+
+\section*{1.2. Mục tiêu}
+\addcontentsline{toc}{section}{1.2. Mục tiêu}
+Nghiên cứu khảo sát tài liệu và đặc điểm dữ liệu; so sánh ba baseline khi đánh giá cùng nguồn và chéo nguồn; kiểm định siêu tham số RF và LinearSVC; phân tích từng thay đổi đặc trưng so với đối chứng; và dùng SHAP mô tả cách hai mô hình sử dụng đặc trưng. Hai bộ là PhiUSIIL (A) và URL-Phish v2 (B). Ký hiệu A\ensuremath{\rightarrow}B nghĩa là train trên A và đánh giá trên B, với phân vùng cụ thể ghi riêng trong bảng.
+
+Character CNN baseline và đối chứng tiền xử lý mới đều chạy một epoch; không tuning CNN. Kết quả test A/B từng được xem trước khi thiết kế các phân tích bổ sung; các so sánh vì vậy mang tính thăm dò, không phải kiểm chứng cuối cùng độc lập.
+
+\section*{1.3. Quy trình thực hiện}
+\addcontentsline{toc}{section}{1.3. Quy trình thực hiện}
+Quy trình gồm khảo sát nguồn và nghiên cứu liên quan; chuẩn hóa nhãn, lọc URL và chia theo nhóm miền; phân tích đặc trưng train; huấn luyện và đánh giá baseline; kiểm định RF/LinearSVC và thay từng nhóm đặc trưng; cuối cùng giải thích bằng SHAP và phân tích hạn chế. Bảng hỏi người dùng không được tiến hành; phần khảo sát ở đây là khảo sát tài liệu và khảo sát dữ liệu, không có số liệu điều tra được tạo thêm.
+
+\subsection*{Phân công thực hiện và phạm vi kết quả}
+Kế hoạch đề xuất: thành viên 1 (chưa gán tên) phụ trách RF, Logistic Regression, EBM; thành viên 2 @Tân phụ trách Logistic Regression, SVM tuyến tính, XGBoost; thành viên 3 @Thái phụ trách RF, SVM tuyến tính, Character CNN. Mỗi người thực hiện pipeline đầy đủ, không chia cứng một người chỉ làm dữ liệu hoặc báo cáo. Protocol A/B/C và việc gán TV1 cần nhóm phê duyệt.
+
+Phần đã có trong tài liệu này là kết quả của @Thái trên A/B; CNN baseline và đối chứng tiền xử lý mới đều chạy một epoch. Kết quả của TV1, @Tân và nguồn C được chừa trống. Các mô hình trùng nhau dùng để kiểm chéo, không tự xem là phép thử độc lập.
+
+Thành viên 1 / MSSV: \_\_\_\_\_\_\_\_\_\_; @Tân / MSSV: \_\_\_\_\_\_\_\_\_\_; @Thái / MSSV: \_\_\_\_\_\_\_\_\_\_. Trạng thái phê duyệt, đối chiếu và đường dẫn minh chứng: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\chapter*{CHƯƠNG 2. CƠ SỞ LÝ THUYẾT}
+\addcontentsline{toc}{chapter}{CHƯƠNG 2. CƠ SỞ LÝ THUYẾT}
+\section*{2.1. Các thuật toán}
+\addcontentsline{toc}{section}{2.1. Các thuật toán}
+Random Forest [4] gồm nhiều cây quyết định; mỗi cây được học trên mẫu bootstrap và xem xét một tập đặc trưng ứng viên khi phân chia. Điểm lớp phishing là trung bình tỷ lệ lớp tại các lá của các cây. Baseline đã chạy dùng 150 cây, seed 42 và các mặc định còn lại theo phiên bản thư viện. Điểm này không tự bảo đảm được hiệu chỉnh xác suất cho một nguồn mới.
+
+LinearSVC [5] học điểm tuyến tính f(x)=w·z+b với z là vector 17 đặc trưng sau StandardScaler. Scaler chỉ được fit trên train tương ứng và fit lại trong từng fold. Giá trị C điều khiển đánh đổi giữa điều chuẩn và lỗi biên; score của LinearSVC là margin, không phải xác suất. C và các tham số khác không được suy ra từ tập test.
+
+Character CNN biểu diễn URL theo chuỗi ký tự: ASCII in được có mã riêng, ký tự khác dùng UNK, chuỗi ngắn được padding. Chiều dài lấy phân vị 95\% của train nguồn và giới hạn 3–256 ký tự. Kiến trúc gồm embedding 32 chiều, Conv1d 64 bộ lọc kích thước 3, ReLU, masked max pooling, dropout 0,2 và lớp một logit. Mô hình dùng Adam learning rate 0,001, batch 256 và BCEWithLogitsLoss. Lần baseline đã lưu chỉ chạy một epoch. Đây là mô hình baseline đơn giản của nhóm, không phải toàn bộ URLNet [6].
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/cnn.png}
+\caption{Hình 2.1. Kiến trúc Character CNN baseline}
+\end{figure}
+
+\subsection*{2.1.1. Cơ sở toán học của các mô hình}
+Xét tập học D = \{(xᵢ, yᵢ)\}ᵢ₌₁ⁿ, trong đó xᵢ là đặc trưng URL hoặc chuỗi ký tự, yᵢ \ensuremath{\in} \{0,1\}; 0 là lành tính, 1 là phishing. Mô hình cho điểm s(x); dự đoán 1 khi s(x) ≥ τ và 0 nếu ngược lại. τ được chọn trên validation nguồn rồi cố định trước khi đo test, không phải là xác suất đối với mọi mô hình.
+
+\[z_{ij}=\frac{x_{ij}-\mu_j}{\sigma_j},\quad p_i=\sigma(w^\top z_i+b)=\frac{1}{1+e^{-(w^\top z_i+b)}}\]
+\[L(w,b)=-\frac1n\sum_i[y_i\log p_i+(1-y_i)\log(1-p_i)]+\frac{\lambda}{2}\lVert w\rVert_2^2\]
+μ\textsubscript{j}, σ\textsubscript{j} là trung bình và độ lệch chuẩn đặc trưng j tính trên train; các tập khác chỉ biến đổi bằng tham số train. w là trọng số, b là hệ số chặn, σ là sigmoid, λ ≥ 0 kiểm soát phạt L2. Công thức này là một quy ước mục tiêu phổ biến; hệ số phạt và xử lý b phụ thuộc thư viện. Logistic Regression chỉ là lý thuyết tham khảo, không phải một baseline mới ở các hình sau.
+
+\[\min_{w,b}\;\frac12\lVert w\rVert_2^2+C\sum_i\max(0,1-t_i(w^\top z_i+b))^2,\quad t_i=2y_i-1\]
+tᵢ \ensuremath{\in} \{\ensuremath{-}1,+1\}; w và b xác định siêu phẳng; hạng bình phương là squared hinge loss, C > 0 điều khiển đánh đổi biên và lỗi. Đây là dạng nguyên lý; cấu hình mặc định/điều chuẩn intercept phụ thuộc thư viện. Baseline LinearSVC dùng StandardScaler fit trên train và decision\_function làm điểm; margin không phải xác suất.
+
+\[G(Q)=1-\sum_k p_k^2,\quad\Delta G=G(Q)-\frac{N^L}{N}G(Q^L)-\frac{N^R}{N}G(Q^R)\]
+\[\hat p_{RF}(1\mid x)=\frac1T\sum_{t=1}^T\hat p_t(1\mid x)\]
+Q là nút chứa N mẫu, pₖ là tỷ lệ lớp k; Qᴸ, Qᴿ chứa Nᴸ, Nᴿ mẫu sau phép chia. ΔG càng lớn thì giảm tạp chất càng nhiều. T là số cây; p̂ₜ là tỷ lệ lớp 1 ở lá của cây t; RF trung bình đầu ra cây. n\_estimators quy định T; max\_depth giới hạn độ sâu; min\_samples\_leaf ràng buộc số mẫu ở lá; max\_features hạn chế số đặc trưng xét mỗi phép chia. Tăng độ phức tạp có thể gây quá khớp; không đồng nhất cấu hình baseline với mô hình đã tuning.
+
+\[h_{k,i}=\operatorname{ReLU}(\sum_{j=0}^{r-1}\sum_d W_{k,j,d}E_{i+j,d}+b_k),\quad g_k=\max_i h_{k,i},\quad s=v^\top g+c\]
+\[\ell(s,y)=\log(1+e^s)-ys\]
+E là ma trận embedding ký tự; r là độ rộng kernel; Wₖ,bₖ là trọng số và bias bộ lọc k; max-pooling lấy cực đại trên các vị trí hợp lệ; v,c tạo logit s. Hàm ℓ là binary cross-entropy viết theo logit, trong thực thi dùng dạng số ổn định. Baseline thực tế: embedding 32, 64 bộ lọc kích thước 3, dropout 0,2, Adam 0,001, 1 epoch; chiều dài cắt theo phân vị 95 train nguồn và không quá 256. Không suy ra CNN đã được tối ưu đầy đủ.
+
+\section*{2.2. Các độ đo đánh giá}
+\addcontentsline{toc}{section}{2.2. Các độ đo đánh giá}
+Với phishing là lớp dương, TP là phishing được phát hiện, FN là phishing bị bỏ sót, FP là benign bị cảnh báo nhầm, còn TN là benign không bị cảnh báo. Recall = TP/(TP+FN); precision = TP/(TP+FP); FPR = FP/(FP+TN); F1 = 2TP/(2TP+FP+FN). FPR có mẫu số là nhóm benign, không phải tổng tất cả URL. AP là tổng precision có trọng số theo phần tăng recall; AP phụ thuộc tỷ lệ lớp dương và không mặc định là diện tích hình thang của đường PR [7].
+
+Ngưỡng cho mỗi mô hình được chọn trên validation nguồn bằng cách tối đa recall trong các ranh giới điểm thỏa FPR không quá 1\%, nếu có ít nhất 100 dòng benign và 30 nhóm miền benign. Nếu điều kiện không đủ hoặc không tìm thấy ứng viên hữu hạn, mã dùng ngưỡng dự phòng và ghi phương pháp. Ngưỡng sau chọn được giữ cố định khi đánh giá trên nguồn còn lại. FPR \ensuremath{\leq}1\% trên validation nguồn không bảo đảm điều kiện tương tự trên test hoặc nguồn đích. Validation nguồn vừa tham gia chọn ngưỡng vừa báo điểm nên không độc lập.
+
+\subsection*{2.2.1. Ma trận nhầm lẫn, F1 và chọn ngưỡng}
+Hàng là nhãn thật, cột là nhãn dự đoán: [[TN, FP], [FN, TP]]. TP là phishing phát hiện đúng; FN là phishing bỏ lọt; FP là URL lành bị cảnh báo nhầm; TN là URL lành nhận đúng. N = TP + TN + FP + FN.
+
+\[\mathrm{Accuracy}=\frac{TP+TN}{N},\quad\mathrm{Precision}=\frac{TP}{TP+FP},\quad\mathrm{Recall}=\frac{TP}{TP+FN}\]
+\[F_1=\frac{2\,\mathrm{Precision}\,\mathrm{Recall}}{\mathrm{Precision}+\mathrm{Recall}}=\frac{2TP}{2TP+FP+FN}\]
+\[\mathrm{FPR}=\frac{FP}{FP+TN},\quad\mathrm{Specificity}=\frac{TN}{TN+FP}\]
+Chỉ số so sánh chính là F1 của lớp phishing, không phải macro-F1. Các tỷ số có mẫu bằng 0 được quy ước 0 trong pipeline. F1 cân bằng precision và recall nhưng không nêu trực tiếp số cảnh báo nhầm; do đó luôn đọc thêm FPR và số lượng TN, FP, FN, TP, nhất là khi tỷ lệ lớp thay đổi.
+
+\[\tau^*\in\arg\max_{\tau}\;\mathrm{Recall}_{val}(\tau),\quad\mathrm{FPR}_{val}(\tau)\le 0.01\]
+Trong baseline, ngưỡng được chọn trên validation của nguồn huấn luyện với ràng buộc FPR; số lượng nhóm âm phải đạt điều kiện tối thiểu. Ngưỡng cố định áp dụng cho cả test cùng nguồn và test nguồn còn lại. F1 là chỉ số báo cáo chính, KHÔNG phải mục tiêu chọn ngưỡng này. Với RF/SVC tuning ở phân tích riêng, group 3-fold CV dùng average precision (AP), không phải F1. AP tổng hợp precision theo các bước tăng recall; các kết quả tuning và baseline không được trộn.
+
+\subsection*{Quy ước metric: F1 là chỉ số chính}
+
+F1 lớp phishing là chỉ số chính để đọc và so sánh mô hình trong từng tập đích; precision (P), recall (R), FPR, ROC-AUC và average precision (AP) được báo đầy đủ để thấy đánh đổi và khả năng xếp hạng. Tất cả sáu cột đều là \%, kể cả AUC/AP. F1/P/R/FPR phụ thuộc ngưỡng; ROC-AUC/AP dùng score không phụ thuộc một ngưỡng. AP là average precision, không mặc định đồng nhất với diện tích PR tính bằng nội suy khác. F1 nhạy với tỷ lệ lớp. Ngưỡng các mô hình cũ vẫn được chọn bằng tối đa recall dưới ràng buộc FPR trên validation nguồn; CV cũ chọn AP, không phải F1; các bảng theo fold chỉ ghi AP do chỉ AP được lưu cho từng fold, không suy ra các metric khác. Không thay đổi lịch sử thí nghiệm hoặc lựa chọn theo test.
+
+\section*{2.3. Kiến thức mở rộng ngoài chương trình}
+\addcontentsline{toc}{section}{2.3. Kiến thức mở rộng ngoài chương trình}
+\subsection*{2.3.1. Giải thích dự đoán bằng SHAP}
+\addcontentsline{toc}{subsection}{2.3.1. Giải thích dự đoán bằng SHAP}
+SHAP dựa trên giá trị Shapley, một cách phân bổ đóng góp của từng đặc trưng cho chênh lệch giữa đầu ra mô hình và giá trị nền [8]. Với $M$ đặc trưng, mô hình giải thích một quan sát $x$ dưới dạng
+\[
+f(x)=\varphi_0+\sum_{j=1}^{M}\varphi_j(x).
+\]
+Trong đó $\varphi_0$ là giá trị nền, còn $\varphi_j$ là phần đóng góp được phân bổ cho đặc trưng $j$. Với $F$ là tập $M$ đặc trưng và $v_x(S)$ là giá trị mô hình khi biết tập con $S$ theo cách định nghĩa của bộ giải thích:
+\[
+\varphi_j(x)=\sum_{S\subseteq F\setminus\{j\}}
+\frac{|S|!\,(M-|S|-1)!}{M!}\left[v_x(S\cup\{j\})-v_x(S)\right].
+\]
+Tổng lấy trên mọi tập con không chứa $j$; trọng số phản ánh các thứ tự khác nhau khi đưa đặc trưng vào mô hình.
+Định nghĩa giá trị mô hình khi một phần đặc trưng vắng mặt phụ thuộc phương pháp và tập nền. Vì vậy, SHAP không có một kết quả duy nhất tách rời lựa chọn phương pháp, phân phối nền và dữ liệu được giải thích. Giá trị dương đẩy score về phía phishing so với nền; giá trị âm kéo score theo chiều ngược lại. Dấu của SHAP không tự nói giá trị đặc trưng cao hay thấp, và không chứng minh đặc trưng gây ra hành vi phishing.
+
+Trong nghiên cứu này, TreeExplainer [9] với tree\_path\_dependent giải thích đầu ra predict\_proba lớp phishing của RF, dựa vào thống kê trọng số mẫu tại các nút cây đã fit trên train nguồn. LinearExplainer sử dụng masker Independent với 256 dòng train nguồn đã được chuẩn hóa để giải thích margin của LinearSVC. Giả định thay thế độc lập có thể tạo tổ hợp đặc trưng không thực tế khi các cột tương quan; phương pháp của RF và LinearSVC không dùng cùng định nghĩa nền. Giá trị SHAP RF theo thang đầu ra xác suất của mô hình còn LinearSVC theo margin, do đó không so sánh trực tiếp độ lớn giữa hai thuật toán.
+
+Với mỗi nhóm G, báo cáo tính mean(|\ensuremath{\Sigma}j\ensuremath{\in}G \ensuremath{\varphi}j|) trên tập mẫu và nhãn đang xét. Các đóng góp trái dấu trong cùng nhóm có thể triệt tiêu trước khi lấy trị tuyệt đối. Đây là tổng đóng góp của các đặc trưng đã được gán vào nhóm, không phải một phép tính lại Shapley xem cả nhóm là một người chơi. SHAP mô tả hành vi mô hình đối với mẫu và nền đã chọn; không phải kiểm định nhân quả hay thước đo hiệu quả phát hiện.
+
+\subsection*{2.3.2. Khảo sát các hướng nghiên cứu}
+\addcontentsline{toc}{subsection}{2.3.2. Khảo sát các hướng nghiên cứu}
+Khảo sát dưới đây lựa chọn các công trình gần câu hỏi nghiên cứu, không phải tổng quan hệ thống. Tang và Mahmoud [10] phân loại các hướng phát hiện phishing dựa trên URL, nội dung và thông tin bên ngoài. Cách tiếp cận chỉ dùng URL giảm nhu cầu truy cập trang nhưng cũng bỏ qua thông tin nội dung có thể hữu ích.
+
+Le và cộng sự [6] đề xuất URLNet, kết hợp CNN mức ký tự và mức từ để học biểu diễn URL. Baseline Character CNN trong báo cáo chỉ xử lý ký tự và đơn giản hơn; không coi đó là bản tái hiện URLNet. Prasad và Chandra [11] giới thiệu PhiUSIIL cùng phương pháp dùng đặc trưng URL, HTML và học tăng dần. Nghiên cứu hiện tại chỉ dùng lại chuỗi URL, nên kết quả không thể so trực tiếp với hệ thống gốc.
+
+Rashid và cộng sự [12] nghiên cứu chuyển mô hình giữa các bộ URL phishing và thảo luận ảnh hưởng của khác biệt biểu diễn; kết quả cho thấy cần đánh giá ngoài nguồn. Nghiên cứu này trước hết giữ ngưỡng nguồn khi chuyển sang bộ đích; không gọi việc sử dụng nhãn đích để hiệu chỉnh là zero-shot. Sự khác biệt về nguồn dữ liệu, phân vùng và metric khiến điểm số giữa các công trình không thể so trực tiếp.
+
+\chapter*{CHƯƠNG 3. DỮ LIỆU}
+\addcontentsline{toc}{chapter}{CHƯƠNG 3. DỮ LIỆU}
+\section*{3.1. Nguồn dữ liệu}
+\addcontentsline{toc}{section}{3.1. Nguồn dữ liệu}
+Nguồn A là PhiUSIIL [2], nguồn B là URL-Phish v2 [3]. Mỗi bộ cung cấp URL và nhãn nhưng có thêm những trường khác nhau; nghiên cứu chỉ lấy URL và nhãn rồi tính lại biểu diễn chung. Quy ước của A là 0 phishing, 1 legitimate; nhãn được đảo về 0 benign, 1 phishing. Với B, nhãn được ánh xạ về cùng quy ước. Bản A dùng trong lần thực nghiệm bổ sung được khôi phục từ một mirror, kiểm tra SHA-256 khớp bản thực nghiệm gốc; không tự suy ra quyền phân phối của mirror.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.250000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.250000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.250000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.250000\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 3.1. Dữ liệu đầu vào và lọc URL}\\
+\hline
+Dataset & Số dòng đầu vào & URL không hỗ trợ & Số dòng giữ lại \\ \hline
+\endfirsthead
+\hline
+Dataset & Số dòng đầu vào & URL không hỗ trợ & Số dòng giữ lại \\ \hline
+\endhead
+A & 235.795 & 1.392 & 234.403 \\ \hline
+B & 116.600 & 40 & 116.560 \\ \hline
+\end{longtable}
+}
+
+\section*{3.2. Bộ 1: PhiUSIIL}
+\addcontentsline{toc}{section}{3.2. Bộ 1: PhiUSIIL}
+UCI mô tả bản gốc gồm 235.795 dòng, trong đó 134.850 legitimate và 100.945 phishing [2]. Sau lọc URL không hỗ trợ, thực nghiệm giữ 234.403 dòng. Không dùng các cột HTML hay điểm tính sẵn làm đầu vào. Các tỷ lệ dưới đây tính trên train, tách theo nhãn và theo dòng, không đại diện toàn bộ Internet.
+
+Trong train A, tất cả benign có scheme HTTPS và path rỗng, trong khi tỷ lệ HTTPS của phishing là 48,53\% và path rỗng là 40,57\%. Sự khác biệt này mô tả dữ liệu được lấy mẫu, không phải quy tắc chung để nhận diện website an toàn.
+
+\section*{3.3. Bộ 2: URL-Phish v2}
+\addcontentsline{toc}{section}{3.3. Bộ 2: URL-Phish v2}
+Bộ B được cung cấp với URL và nhãn nhị phân; sau lọc còn 116.560 dòng. Phân bố train B khác A: benign/phishing có tỷ lệ HTTPS tương ứng 34,84\%/92,52\%; path rỗng 10,99\%/7,12\%. Tập benign B có nhiều path chỉ gồm dấu /, trong khi benign A được ghi với path rỗng. Việc hai nguồn ghi URL khác nhau có thể ảnh hưởng đến mô hình học từ chuỗi.
+
+\section*{3.4. So sánh hai bộ dữ liệu}
+\addcontentsline{toc}{section}{3.4. So sánh hai bộ dữ liệu}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/https-train.png}
+\caption{Hình 3.1. Tỷ lệ HTTPS theo nguồn và nhãn trên train; mỗi cột tính trong từng nhóm.}
+\end{figure}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 3.2. Cấu trúc URL theo dataset và nhãn trên train (\%)}\\
+\hline
+Dataset & Nhãn & HTTPS & Path rỗng & Path / & Path khác & Có query \\ \hline
+\endfirsthead
+\hline
+Dataset & Nhãn & HTTPS & Path rỗng & Path / & Path khác & Có query \\ \hline
+\endhead
+A & Benign & 100,00 & 100,00 & 0,00 & 0,00 & 0,00 \\ \hline
+A & Phishing & 48,53 & 40,57 & 33,80 & 25,64 & 5,89 \\ \hline
+B & Benign & 34,84 & 10,99 & 65,79 & 23,22 & 1,98 \\ \hline
+B & Phishing & 92,52 & 7,12 & 38,46 & 54,42 & 14,89 \\ \hline
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/path.png}
+\caption{Hình 3.2. Phân bố loại path theo nguồn và nhãn trên train}
+\end{figure}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 3.3. Trung vị [Q1–Q3] của 17 đặc trưng theo dataset và nhãn trên train}\\
+\hline
+Đặc trưng & A benign & A phishing & B benign & B phishing \\ \hline
+\endfirsthead
+\hline
+Đặc trưng & A benign & A phishing & B benign & B phishing \\ \hline
+\endhead
+url\_length & 27 [24–30] & 34 [26–47] & 26 [22–32] & 38 [29–56] \\ \hline
+host\_length & 19 [16–22] & 22 [16–29] & 16 [13–20] & 20 [15–27] \\ \hline
+path\_length & 0 [0–0] & 1 [0–4] & 1 [1–1] & 6 [1–17] \\ \hline
+query\_length & 0 [0–0] & 0 [0–0] & 0 [0–0] & 0 [0–0] \\ \hline
+digits & 0 [0–0] & 0 [0–5] & 0 [0–0] & 1 [0–7] \\ \hline
+letters & 22 [18–25] & 25 [20–36] & 19 [16–25] & 29 [22–42] \\ \hline
+dot & 2 [2–2] & 2 [2–3] & 2 [2–3] & 2 [2–2] \\ \hline
+hyphen & 0 [0–0] & 0 [0–1] & 0 [0–0] & 0 [0–1] \\ \hline
+underscore & 0 [0–0] & 0 [0–0] & 0 [0–0] & 0 [0–0] \\ \hline
+slash & 2 [2–2] & 3 [2–3] & 3 [3–3] & 3 [3–4] \\ \hline
+question & 0 [0–0] & 0 [0–0] & 0 [0–0] & 0 [0–0] \\ \hline
+equal & 0 [0–0] & 0 [0–0] & 0 [0–0] & 0 [0–0] \\ \hline
+ampersand & 0 [0–0] & 0 [0–0] & 0 [0–0] & 0 [0–0] \\ \hline
+percent & 0 [0–0] & 0 [0–0] & 0 [0–0] & 0 [0–0] \\ \hline
+at & 0 [0–0] & 0 [0–0] & 0 [0–0] & 0 [0–0] \\ \hline
+https & 1 [1–1] & 0 [0–1] & 0 [0–1] & 1 [1–1] \\ \hline
+entropy & 3,87 [3,73–3,99] & 4,06 [3,85–4,31] & 3,78 [3,61–3,96] & 4,18 [4,00–4,48] \\ \hline
+\end{longtable}
+}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.200000\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 3.4. Tỷ lệ đặc trưng khác 0 theo dataset và nhãn trên train (\%)}\\
+\hline
+Đặc trưng & A benign & A phishing & B benign & B phishing \\ \hline
+\endfirsthead
+\hline
+Đặc trưng & A benign & A phishing & B benign & B phishing \\ \hline
+\endhead
+url\_length & 100,00 & 100,00 & 100,00 & 100,00 \\ \hline
+host\_length & 100,00 & 100,00 & 100,00 & 100,00 \\ \hline
+path\_length & 0,00 & 59,43 & 89,01 & 92,88 \\ \hline
+query\_length & 0,00 & 5,89 & 1,98 & 14,89 \\ \hline
+digits & 2,65 & 47,27 & 4,26 & 57,50 \\ \hline
+letters & 100,00 & 100,00 & 100,00 & 100,00 \\ \hline
+dot & 100,00 & 100,00 & 100,00 & 100,00 \\ \hline
+hyphen & 7,57 & 36,10 & 14,56 & 48,78 \\ \hline
+underscore & 0,00 & 3,07 & 1,75 & 10,07 \\ \hline
+slash & 100,00 & 100,00 & 100,00 & 100,00 \\ \hline
+question & 0,00 & 5,94 & 1,98 & 14,91 \\ \hline
+equal & 0,00 & 5,30 & 1,96 & 15,80 \\ \hline
+ampersand & 0,00 & 2,49 & 0,50 & 11,05 \\ \hline
+percent & 0,00 & 0,79 & 0,14 & 1,20 \\ \hline
+at & 0,00 & 1,43 & 0,01 & 0,96 \\ \hline
+https & 100,00 & 48,53 & 34,84 & 92,52 \\ \hline
+entropy & 100,00 & 100,00 & 100,00 & 100,00 \\ \hline
+\end{longtable}
+}
+
+Trung vị độ dài URL benign/phishing là 27/34 ký tự ở A và 26/38 ở B. Tỷ lệ query không rỗng ở A benign/phishing là 0\%/5,89\%, ở B là 1,98\%/14,89\%. Trung vị không mô tả hết nhóm thiểu số; bảng tỷ lệ khác 0 bổ sung cho các đặc trưng có nhiều giá trị bằng 0. Các đặc trưng có thể tương quan, do đó không nên xem chúng là bằng chứng độc lập.
+
+Một phân tích riêng trên danh sách tối đa 10.000 character 3–5 gram được chọn từ train mỗi nguồn cho thấy giao nhau 6.121 đặc trưng, còn 3.879 đặc trưng nằm riêng trong từng danh sách. Top-K riêng không có nghĩa đặc trưng vắng mặt hoàn toàn ở nguồn kia. Phép phân tích dùng train không nhãn của cả hai nguồn và không phải thiết lập chỉ biết nguồn huấn luyện.
+
+\subsection*{Đặc trưng chung, khác biệt và lý do chọn A/B}
+
+Lý do chọn: PhiUSIIL (A) và URL-Phish v2 (B) đều cung cấp chuỗi URL và nhãn nhị phân phishing/benign. Sau ánh xạ nhãn về 1 phishing, 0 benign, cùng một bộ trích xuất URL-only và cùng quy trình huấn luyện có thể chạy theo hai chiều A\ensuremath{\rightarrow}B và B\ensuremath{\rightarrow}A. Đây là điều kiện so sánh cùng bài toán, không chứng minh nhãn hai nguồn có chất lượng hoặc thời điểm tương đồng.
+
+Đặc điểm chung quan sát trên train gốc, sau lọc URL không hỗ trợ: cả hai nguồn đều có hai lớp và có thể tính cùng 17 đặc trưng lexical. Phishing có URL trung vị dài hơn benign: A 34 so với 27 ký tự, B 38 so với 26; hostname trung vị A 22 so với 19, B 20 so với 16. Tỷ lệ URL có chữ số ở phishing/benign tương ứng A 47,27\%/2,65\% và B 57,50\%/4,26\%. Đây là chênh lệch mô tả trong từng nguồn, không chứng minh mọi phishing dài hay có chữ số.
+
+Khác biệt có thể gây shortcut: trên train A, HTTPS xuất hiện ở 100\% benign và 48,53\% phishing; ở B là 34,84\% benign và 92,52\% phishing — chiều liên hệ với nhãn đảo ngược. Path rỗng ở A benign là 100\% nhưng B benign khoảng 10,99\%; path khác rỗng và khác / ở phishing là A 25,64\%, B 54,42\%. Query ở phishing là A 5,89\%, B 14,89\%. Các tỷ lệ là theo dòng trong từng nhóm nguồn–nhãn, không phải theo miền; mô tả trên dữ liệu baseline gốc còn trùng.
+
+Khác biệt tỷ lệ lớp cũng làm thay đổi precision/F1: train A có 71.320/165.882 phishing (42,99\%), train B 13.085/82.995 (15,77\%); test A 13.738/33.898 (40,53\%), test B 1.433/16.486 (8,69\%). Vì thế khi so F1 giữa đích, báo kèm precision, recall và cỡ mẫu; không diễn giải toàn bộ chênh lệch là do mô hình hoặc domain shift.
+
+Kết luận về tính phù hợp: hai bộ đủ tương đồng về đầu vào và nhãn để khảo sát chuyển nguồn, đồng thời khác nhau về phân bố cấu trúc để phép thử có ý nghĩa. Tuy nhiên 595 URL chuẩn hóa và 7.135 miền đăng ký cùng xuất hiện trong cả hai nguồn; chia miền toàn cục giữ một miền trong một phân vùng, nhưng baseline còn duplicate trong phân vùng. Đối chứng bảo thủ sau đó loại các miền chung và trùng trong nguồn, đổi quần thể test; cả hai kết quả phải được ghi riêng. Chưa xác nhận độc lập xuất xứ, giai đoạn, chiến dịch hoặc tính đại diện; không gọi kết quả là kiểm định độc lập hay chứng minh tổng quát cho mọi nguồn.
+
+\subsection*{3.5. Phân bố nhãn và độ dài URL}
+Nguồn A: PhiUSIIL; nguồn B: URL-Phish v2. Số liệu là aggregate của thí nghiệm baseline, seed 42, theo KET-QUA-CHAN-DOAN-CHEO-DATASET.json và KET-QUA-SHAP-VA-EDA-DAC-TRUNG.json trong ghi-chú/tv3-thai. Phân chia theo nhóm và chính sách lọc đã ghi trong báo cáo gốc. Không có URL hoặc điểm từng dòng trong hình.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/eda-phan-bo-nhan.png}
+\caption{Hình 3.3. Số dòng benign/phishing sau lọc theo nguồn và phân vùng; số hiển thị trên cùng mỗi cột là số phishing.}
+\end{figure}
+
+B có ít phishing hơn benign. Vì tỷ lệ lớp khác nhau giữa nguồn và phân vùng, không thể xem F1 giữa hai test là so sánh hoàn toàn đồng nhất. Train/validation/test có mục đích khác nhau; không dùng test làm dữ liệu học hoặc chọn ngưỡng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/eda-do-dai-url.png}
+\caption{Hình 3.4. Độ dài URL trên train: Q1, trung vị và Q3 của từng nhóm. Đoạn là khoảng tứ phân vị, không phải toàn bộ phân phối.}
+\end{figure}
+
+Trung vị phishing dài hơn benign trên cả hai nguồn (A: 34 so với 27; B: 38 so với 26 ký tự). Đây là mô tả kết hợp theo nguồn và nhãn, không chứng minh quan hệ nhân quả hoặc bảo đảm tổng quát hóa.
+
+\subsection*{Dữ liệu nguồn C (CompPhish v4) — chờ nhóm kiểm định}
+Nguồn C là ứng viên theo kế hoạch, chưa xác nhận quyền sử dụng, mapping nhãn, audit, tệp hay đủ hai lớp. Không đưa vào các kết quả A/B đã thực hiện.
+
+Thành viên 1 / @Tân / @Thái bổ sung: phiên bản, quyền, hash, số lớp, xử lý URL, kiểm trùng và split: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+[Chèn EDA và kết quả các hướng A/B/C sau khi có bằng chứng; ô chưa chạy giữ trống.]
+
+\chapter*{CHƯƠNG 4. PHƯƠNG PHÁP}
+\addcontentsline{toc}{chapter}{CHƯƠNG 4. PHƯƠNG PHÁP}
+\section*{4.1. Chia dữ liệu và chống rò rỉ}
+\addcontentsline{toc}{section}{4.1. Chia dữ liệu và chống rò rỉ}
+Nhóm miền đăng ký được xác định bằng Public Suffix List offline, bao gồm private suffix. Hàm băm seed 42 phân miền vào train, validation và test theo tỷ lệ mục tiêu 70/15/15. Cùng miền trong A và B được đưa vào cùng phân vùng; tỷ lệ dòng thực tế không nhất thiết bằng tỷ lệ mục tiêu. Bản ghi trùng được giữ trong cùng phân vùng và miền không được đưa vào như đặc trưng định danh.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 4.1. Phân bố nhãn sau lọc theo dataset và phân vùng}\\
+\hline
+Dataset & Tập & Benign & Phishing & Tổng & Phishing (\%) \\ \hline
+\endfirsthead
+\hline
+Dataset & Tập & Benign & Phishing & Tổng & Phishing (\%) \\ \hline
+\endhead
+A & train & 94.562 & 71.320 & 165.882 & 42,99 \\ \hline
+A & validation & 20.128 & 14.495 & 34.623 & 41,87 \\ \hline
+A & test & 20.160 & 13.738 & 33.898 & 40,53 \\ \hline
+B & train & 69.910 & 13.085 & 82.995 & 15,77 \\ \hline
+B & validation & 15.028 & 2.051 & 17.079 & 12,01 \\ \hline
+B & test & 15.053 & 1.433 & 16.486 & 8,69 \\ \hline
+\end{longtable}
+}
+
+Audit trên toàn bộ dữ liệu, kể cả test đã xem, ghi nhận 595 URL chuẩn hóa và 7.135 nhóm miền xuất hiện ở cả A và B; có 2.604 dòng trùng lặp toàn cục theo audit. Tách miền giảm nguy cơ trùng miền qua các phân vùng, nhưng chưa loại trừ liên hệ chiến dịch hoặc thời gian.
+
+\section*{4.2. Sự khác nhau giữa tập train và tập test}
+\addcontentsline{toc}{section}{4.2. Sự khác nhau giữa tập train và tập test}
+Train dùng để fit mô hình và chọn siêu tham số bằng CV theo nhóm; validation nguồn dùng chọn ngưỡng; test dùng báo hiệu năng. Hai test có tỷ lệ lớp khác nhau, do đó precision và F1 có thể đổi theo tỷ lệ lớp ngay cả khi đặc tính phân loại khác không đổi. Báo cáo chưa thực hiện kiểm định tổng quát chênh lệch phân phối train–test cho toàn bộ đặc trưng; không coi bảng thống kê train là kết quả kiểm định này.
+
+\section*{4.3. Tiền xử lý và tạo đặc trưng}
+\addcontentsline{toc}{section}{4.3. Tiền xử lý và tạo đặc trưng}
+Theo cấu trúc URI [1], trong ví dụ giả lập \url{https://example.com/login?next=account,} https là scheme, example.com là hostname, /login là path và next=account là query. URL không có path và URL có path chỉ gồm / được parser phân biệt; không mặc định các phép sửa chuỗi đều giữ nguyên nội dung hay nhãn. HTTPS mô tả scheme được ghi trong URL, không chứng minh website an toàn.
+
+RF và LinearSVC dùng cấu hình V0 gồm 17 đặc trưng tính từ cùng chuỗi URL cho cả A/B. Nhóm đặc trưng, cách tính và phạm vi đo được tóm tắt trong bảng dưới đây. Những cột có sẵn khác trong dataset gốc không được dùng làm đầu vào V0. Số chữ số, chữ cái và dấu là số đếm trên toàn URL, không được hiểu là chỉ tính trong hostname hay path.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.333333\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.333333\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.333333\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 4.2. Nhóm đặc trưng URL-only của V0}\\
+\hline
+Nhóm & Tên cột & Mô tả \\ \hline
+\endfirsthead
+\hline
+Nhóm & Tên cột & Mô tả \\ \hline
+\endhead
+Độ dài URL & url\_length & Số ký tự của toàn chuỗi \\ \hline
+Hostname & host\_length & Số ký tự hostname \\ \hline
+Path & path\_length & Số ký tự path \\ \hline
+Query & query\_length & Số ký tự query \\ \hline
+Chữ số, chữ cái & digits; letters & Số chữ số và chữ cái trong toàn URL \\ \hline
+Dấu ký tự & dot, hyphen, underscore & Số dấu chấm, gạch nối và gạch dưới trong URL \\ \hline
+Dấu ký tự & slash, question, equal & Số dấu /, ? và = trong URL \\ \hline
+Dấu ký tự & ampersand, percent, at & Số dấu \&, \% và @ trong URL \\ \hline
+Scheme & https & 1 nếu scheme HTTPS, ngược lại 0 \\ \hline
+Entropy & entropy & Entropy ký tự tính trong toàn chuỗi \\ \hline
+\end{longtable}
+}
+
+SHAP được tính trên RF và LinearSVC V0, cả cấu hình baseline và cấu hình được chọn bằng kiểm định, với train nguồn A hoặc B. Với mỗi nguồn validation, chọn ngẫu nhiên không hoàn lại 100 benign và 100 phishing theo dòng, seed 2026; cùng một mẫu đích dùng cho các cấu hình. Việc cân bằng lớp là chủ đích để mô tả từng nhãn, không tái hiện tỷ lệ phishing trong dữ liệu. Số miền khác số dòng vì nhiều URL có thể cùng miền.
+
+Không dùng SHAP để chọn ngưỡng hoặc chọn mô hình. Mỗi mô hình được fit lại và đối chiếu F1, recall cùng nguồn với kết quả validation đã lưu trước khi giải thích. Với từng mẫu, kiểm tra \ensuremath{\varphi}\textsubscript{0}+\ensuremath{\Sigma}\ensuremath{\varphi}j so với score; sai số cộng tính tối đa được báo ở chương 4. Không xuất URL, tên miền, background hay bảng giá trị SHAP từng dòng; biểu đồ chấm thể hiện vị trí SHAP của từng dòng ẩn danh. Validation nguồn đã tham gia chọn ngưỡng, còn test từng được xem trước đó; phân tích này là hậu nghiệm, không phải xác nhận độc lập.
+
+\subsection*{Tiền xử lý bảo thủ cho kiểm thử chéo — thử nghiệm riêng}
+
+Thử nghiệm bổ sung, tách biệt baseline gốc: dùng kiểm kê toàn cục để phát hiện miền đăng ký xuất hiện ở cả hai nguồn, sau đó loại toàn bộ dòng thuộc các miền đó ở cả A và B. Trên phần còn lại, giữ một URL chuẩn hóa cho mỗi nguồn; nếu xung đột nhãn thì dừng, không bỏ phiếu. Giữ nguyên phân vùng theo miền ban đầu; không đưa cùng miền giữa train, validation và test. Metadata nguồn/miền của toàn bộ tập chỉ phục vụ kiểm tra và loại trùng, không dùng nhãn hoặc score test để chọn mô hình.
+
+Trong 7.135 miền chung giữa A/B, loại 20.421 dòng A và 20.372 dòng B; tiếp tục loại lần lượt 469 và 1.031 bản sao URL chuẩn hóa trong từng nguồn. Còn A 213.513 dòng và B 95.157 dòng; miền chung giữa nguồn còn 0. Test A còn 31.781 dòng (18.885 benign, 12.896 phishing); test B còn 14.315 dòng (12.994 benign, 1.321 phishing). Loại toàn bộ miền chung là chính sách bảo thủ và làm thay đổi quần thể đánh giá; đây không phải kết quả của baseline gốc.
+
+Biểu diễn thử nghiệm bỏ scheme, cổng, path, query, fragment và định danh hostname: ánh xạ chữ thành a, số thành 0, giữ dấu chấm và gạch nối trong hostname rồi gắn scheme giả cố định. RF/LinearSVC tính 17 đặc trưng trên biểu diễn đó; CharCNN nhận chuỗi tương ứng. Điều này cố ý loại cả tín hiệu phishing hữu ích; độ dài, cấu trúc và tỷ lệ lớp vẫn có thể tiết lộ nguồn, do đó không bảo đảm triệt shortcut. Trên train A, 107.040/149.917 dòng rơi vào biểu diễn trùng giữa hai nhãn; train B là 43.276/66.503. Biểu diễn này chỉ là đối chứng thô, không đề xuất đưa vào vận hành.
+
+Scaler chỉ fit train; ngưỡng chọn trên validation nguồn. Cấu hình thử nghiệm: seed 42, RF 150 cây, LinearSVC, CharCNN một epoch; mỗi mô hình fit lại trên train đã lọc và được so với baseline gốc trên cùng các dòng test còn lại. Khác biệt gộp cả tập train, biểu diễn và ngưỡng; không thể gán hiệu ứng cho riêng bước loại trùng hay che đặc trưng. Không chọn phương án theo test; test đã được xem trước, cần nguồn độc lập và kiểm định lặp lại.
+
+\subsection*{Ý nghĩa các đặc trưng URL được sử dụng}
+
+Hai dataset không dùng nguyên bộ cột số có sẵn: RF và LinearSVC tính lại 17 đặc trưng dưới đây cùng một cách từ URL. CharCNN thay vào đó nhận chuỗi ký tự (baseline gốc cắt theo độ dài học từ train); không khẳng định CNN dùng trực tiếp 17 cột. Các quan hệ giữa đặc trưng thường tương quan, ví dụ độ dài URL với chữ cái và path.
+
+{\small
+\begin{longtable}{p{.19\textwidth}p{.75\textwidth}}
+Đặc trưng & Ý nghĩa và giới hạn \\ \hline
+url\_length & Số ký tự toàn URL; mô tả độ dài tổng thể, nhạy với cách ghi và cắt chuỗi. \\ 
+host\_length & Số ký tự hostname đã phân tích; phản ánh độ dài tên miền/subdomain, không chứng minh giả mạo. \\ 
+path\_length & Số ký tự path; đo phần sau hostname, phân biệt path rỗng và /. \\ 
+query\_length & Số ký tự query, không gồm dấu ? phân cách; có thể phản ánh tham số nhưng cũng phụ thuộc cách thu thập. \\ 
+digits & Số ký tự thỏa isdigit trên toàn URL; không chỉ đếm số trong hostname. \\ 
+letters & Số ký tự thỏa isalpha trên toàn URL; có thể tương quan mạnh với độ dài. \\ 
+dot & Số dấu chấm trong toàn URL; có thể phản ánh cấu trúc nhiều thành phần, không phải số subdomain chính xác. \\ 
+hyphen & Số dấu gạch nối trong toàn URL; cách đặt tên và path đều có thể ảnh hưởng. \\ 
+underscore & Số dấu gạch dưới trong toàn URL; có thể xuất hiện trong đường dẫn hoặc tham số. \\ 
+slash & Số dấu / trên toàn URL, bao gồm hai dấu trong ://; nhạy với dấu / cuối và chuẩn hóa nguồn. \\ 
+question & Số dấu ? trên toàn URL; gợi ý phân cách query nhưng không đồng nhất với độ dài query. \\ 
+equal & Số dấu = trên toàn URL; thường đi cùng tham số, cũng có thể nằm ở phần khác. \\ 
+ampersand & Số dấu \& trên toàn URL; có thể phản ánh nhiều tham số, không phải số tham số chính xác. \\ 
+percent & Số dấu \% trên toàn URL; có thể gợi ý mã hóa phần trăm, không xác thực mã hóa. \\ 
+at & Số dấu @ trên toàn URL; có thể xuất hiện trong nhiều thành phần, không đủ để xác định phishing. \\ 
+https & Cờ 1 nếu scheme là HTTPS, 0 nếu không; chỉ phản ánh chuỗi, không bảo đảm website an toàn. \\ 
+entropy & Entropy Shannon theo tần suất ký tự của toàn chuỗi; mô tả độ phân tán ký tự, không phải bằng chứng mã độc. \\ 
+\end{longtable}}
+
+Bảng diễn giải ý nghĩa cú pháp và rủi ro, không phải bảng xếp hạng tầm quan trọng. Các đặc trưng này có thể đồng thời chứa tín hiệu hợp lệ và dấu vết nguồn. Ví dụ HTTPS có liên hệ nhãn trái chiều giữa A/B, còn slash và path phân bố khác nhau; bỏ chúng có thể giảm shortcut nhưng cũng bỏ thông tin và không bảo đảm cải thiện. Ý nghĩa theo mô hình chỉ được mô tả qua các thực nghiệm và SHAP đã thực hiện, không suy quan hệ nhân quả.
+
+\section*{4.4. Cách chọn siêu tham số, mô hình và ngưỡng}
+\addcontentsline{toc}{section}{4.4. Cách chọn siêu tham số, mô hình và ngưỡng}
+Baseline huấn luyện riêng trên train A và train B. Mỗi mô hình nhận ngưỡng từ validation cùng nguồn và được đánh giá test A và B. Kết quả baseline cũ được giữ riêng. Trong thực nghiệm kiểm định bổ sung, RF khảo sát bốn tổ hợp max\_depth \ensuremath{\in} \{None,20\}, min\_samples\_leaf \ensuremath{\in} \{1,5\}, giữ 150 cây; LinearSVC thử C \ensuremath{\in} \{0,01; 0,1; 1; 10\}. Ba fold StratifiedGroupKFold theo miền trên train từng nguồn được dùng để chọn AP trung bình cao nhất; scaler được fit trong từng fold. Chênh lệch AP nhỏ và ba fold không bảo đảm lựa chọn ổn định. Tất cả cấu hình trong lần chạy đều hội tụ theo cảnh báo được ghi nhận.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 4.3. AP (\%) qua ba fold train; * là cấu hình được chọn}\\
+\hline
+Dataset train & Mô hình & Cấu hình & Fold 1 & Fold 2 & Fold 3 & TB & ĐLC \\ \hline
+\endfirsthead
+\hline
+Dataset train & Mô hình & Cấu hình & Fold 1 & Fold 2 & Fold 3 & TB & ĐLC \\ \hline
+\endhead
+A & RF & max\_depth=None, min\_samples\_leaf=1 & 99,7263 & 99,6693 & 99,6595 & 99,6850 & 0,0294 \\ \hline
+A & RF & max\_depth=None, min\_samples\_leaf=5 & 99,8366 & 99,7775 & 99,7742 & 99,7961 & 0,0287 \\ \hline
+A & RF & max\_depth=20, min\_samples\_leaf=1 & 99,8161 & 99,7553 & 99,7645 & 99,7786 & 0,0268 \\ \hline
+A & RF & max\_depth=20, min\_samples\_leaf=5 * & 99,8423 & 99,7884 & 99,7851 & 99,8053 & 0,0262 \\ \hline
+A & LinearSVC & C=0.01 * & 99,7355 & 99,7041 & 99,6675 & 99,7024 & 0,0278 \\ \hline
+A & LinearSVC & C=0.1 & 99,7332 & 99,7023 & 99,6597 & 99,6984 & 0,0302 \\ \hline
+A & LinearSVC & C=1.0 & 99,7325 & 99,7015 & 99,6514 & 99,6951 & 0,0334 \\ \hline
+A & LinearSVC & C=10.0 & 99,7303 & 99,7014 & 99,6521 & 99,6946 & 0,0323 \\ \hline
+B & RF & max\_depth=None, min\_samples\_leaf=1 & 78,0040 & 91,4339 & 88,2384 & 85,8921 & 5,7283 \\ \hline
+B & RF & max\_depth=None, min\_samples\_leaf=5 & 82,6916 & 93,0204 & 92,1134 & 89,2751 & 4,6700 \\ \hline
+B & RF & max\_depth=20, min\_samples\_leaf=1 & 82,9128 & 93,0517 & 91,2252 & 89,0632 & 4,4125 \\ \hline
+B & RF & max\_depth=20, min\_samples\_leaf=5 * & 82,9550 & 93,0667 & 92,5500 & 89,5239 & 4,6497 \\ \hline
+B & LinearSVC & C=0.01 & 76,4937 & 72,7889 & 88,4741 & 79,2522 & 6,6940 \\ \hline
+B & LinearSVC & C=0.1 & 76,6418 & 72,9100 & 88,5034 & 79,3517 & 6,6481 \\ \hline
+B & LinearSVC & C=1.0 & 76,7062 & 72,9742 & 88,5914 & 79,4240 & 6,6590 \\ \hline
+B & LinearSVC & C=10.0 * & 76,5770 & 73,0281 & 88,6760 & 79,4271 & 6,6986 \\ \hline
+\end{longtable}
+}
+
+Ngưỡng cho từng mô hình tối đa recall trên validation nguồn trong các ngưỡng có FPR \ensuremath{\leq}1\%, nếu đủ tối thiểu 100 benign và 30 nhóm miền benign; nếu không đủ điều kiện, mã dùng ngưỡng dự phòng và ghi lại phương pháp. Ngưỡng được giữ khi áp sang nguồn khác. Điều kiện FPR trên validation không bảo đảm FPR tương tự trên test hay trong vận hành. Validation nguồn vừa chọn ngưỡng vừa báo điểm nên không độc lập.
+
+\chapter*{CHƯƠNG 5. KẾT QUẢ TRÊN BỘ 1 (PHIUSIIL)}
+\addcontentsline{toc}{chapter}{CHƯƠNG 5. KẾT QUẢ TRÊN BỘ 1 (PHIUSIIL)}
+\section*{5.1. So sánh các mô hình}
+\addcontentsline{toc}{section}{5.1. So sánh các mô hình}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/f1-baseline-tong-hop.png}
+\caption{Hình 5.1. F1 lớp phishing của các baseline trên test A/B đã quan sát; ngưỡng chọn trên validation nguồn.}
+\end{figure}
+
+Bảng dưới dùng test đã quan sát, các cột train và test được tách riêng. Chênh lệch F1 giữa hai tập còn chịu ảnh hưởng của tỷ lệ lớp.
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 5.1. Baseline trên test đã quan sát (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & A\ensuremath{\rightarrow}A & Gốc & 98,96 & 98,77 & 99,14 & 0,84 & 99,63 & 99,68 \\ \hline
+RF & A\ensuremath{\rightarrow}B & Gốc & 16,68 & 9,11 & 98,26 & 93,28 & 51,73 & 8,97 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & Gốc & 98,65 & 98,71 & 98,58 & 0,88 & 99,61 & 99,68 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & Gốc & 16,91 & 9,25 & 98,26 & 91,78 & 50,53 & 13,29 \\ \hline
+CharCNN & A\ensuremath{\rightarrow}A & Gốc & 99,16 & 98,73 & 99,60 & 0,87 & 99,84 & 99,87 \\ \hline
+CharCNN & A\ensuremath{\rightarrow}B & Gốc & 16,61 & 9,06 & 99,65 & 95,20 & 63,81 & 12,15 \\ \hline
+\end{longtable}
+}
+
+RF train A đạt F1 98,96\% trên test A và 16,68\% trên test B. Trong 15.053 benign B-test, 14.042 bị cảnh báo nhầm, tương ứng FPR 93,28\%. CNN có F1 99,16\% trên A-test và 16,61\% trên B-test; đây là baseline một epoch, không đủ căn cứ kết luận về tiềm năng tốt nhất của CNN.
+
+\subsection*{5.1.1. F1 và ma trận nhầm lẫn baseline của @Thái}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/f1-train-a.png}
+\caption{Hình 5.6. F1 lớp phishing của RF, LinearSVC và CharCNN baseline: train A, test A/B; ngưỡng riêng chọn ở validation A.}
+\end{figure}
+
+Ngưỡng validation A: RF 0,138435; LinearSVC \ensuremath{-}0,690851; CNN \ensuremath{-}3,838659. Ngưỡng validation B: RF 0,673333; LinearSVC 0,153253; CNN \ensuremath{-}0,157055. RF là điểm xác suất dự đoán, SVC là margin, CNN là logit; không so trực tiếp các ngưỡng khác thang.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/cm-rf-a-a.png}
+\caption{Hình 5.7. RF baseline train A, test A; ngưỡng 0,138435. Hàng nhãn thật, cột dự đoán; phần trăm chuẩn hóa theo hàng.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/cm-rf-a-b.png}
+\caption{Hình 5.8. RF baseline train A, test B; cùng ngưỡng 0,138435 chọn trên validation A.}
+\end{figure}
+
+RF A\ensuremath{\rightarrow}B có 14.042 FP trên 15.053 URL lành (FPR khoảng 93,28\%), dù bắt được 1.408/1.433 phishing; F1 thấp do nhiều cảnh báo nhầm. Độ lệch nguồn có thể góp phần nhưng không quy kết nguyên nhân chỉ từ biểu đồ.
+
+\subsection*{ROC-AUC màu của baseline gốc}
+
+ROC dùng score thực của mô hình tái huấn luyện, không suy từ confusion matrix: xác suất phishing của RF, margin của LinearSVC, logit của CNN. Hash đầu vào, ngưỡng, confusion matrix, F1, ROC-AUC và AP của 12 ô được đối chiếu với baseline đã lưu. ROC/AUC tổng hợp mọi ngưỡng; F1 và FPR trong các bảng dùng ngưỡng chọn từ validation nguồn. Hai hình dùng test gốc, còn giữ duplicate cùng phân vùng, không phải test đã lọc. Test đã xem nên chỉ mang tính thăm dò.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/roc-baseline-cung-nguon.png}
+\caption{ROC baseline gốc trên test cùng nguồn}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/roc-baseline-cheo-nguon.png}
+\caption{ROC baseline gốc trên test chéo nguồn}
+\end{figure}
+
+\section*{5.2. Mô hình được chọn và độ tin cậy}
+\addcontentsline{toc}{section}{5.2. Mô hình được chọn và độ tin cậy}
+Không chọn một mô hình triển khai cuối cùng vì chưa có tập xác nhận độc lập. Hai bảng sau đối chiếu RF và LinearSVC với chính baseline, mỗi mô hình có ngưỡng được chọn lại riêng; thay đổi do đó bao gồm cả cấu hình lẫn ngưỡng.
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 5.2. RF: baseline và sau kiểm định, trên test (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & A\ensuremath{\rightarrow}A & Baseline & 98,96 & 98,77 & 99,14 & 0,84 & 99,63 & 99,68 \\ \hline
+RF & A\ensuremath{\rightarrow}A & Sau CV & 99,09 & 98,90 & 99,29 & 0,75 & 99,74 & 99,79 \\ \hline
+RF & A\ensuremath{\rightarrow}B & Baseline & 16,68 & 9,11 & 98,26 & 93,28 & 51,73 & 8,97 \\ \hline
+RF & A\ensuremath{\rightarrow}B & Sau CV & 16,74 & 9,15 & 98,67 & 93,30 & 47,45 & 8,20 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 5.3. LinearSVC: baseline và sau kiểm định, trên test (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+LinearSVC & A\ensuremath{\rightarrow}A & Baseline & 98,65 & 98,71 & 98,58 & 0,88 & 99,61 & 99,68 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & Sau CV & 98,53 & 98,45 & 98,60 & 1,06 & 99,62 & 99,68 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & Baseline & 16,91 & 9,25 & 98,26 & 91,78 & 50,53 & 13,29 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & Sau CV & 16,90 & 9,25 & 98,26 & 91,80 & 47,73 & 12,29 \\ \hline
+\end{longtable}
+}
+
+RF chọn max\_depth=20, min\_samples\_leaf=5; LinearSVC chọn C=0,01. RF A\ensuremath{\rightarrow}A có F1 test từ 98,96\% lên 99,09\%, nhưng FPR A\ensuremath{\rightarrow}B sau kiểm định vẫn 93,30\%. Ba fold và một seed không đủ chứng minh độ ổn định; chưa có khoảng tin cậy cho sai số test do thay đổi dữ liệu huấn luyện.
+
+\section*{5.3. Quá khớp, dưới khớp và ảnh hưởng của tham số}
+\addcontentsline{toc}{section}{5.3. Quá khớp, dưới khớp và ảnh hưởng của tham số}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 5.4. AP (\%) qua ba fold train; * là cấu hình được chọn}\\
+\hline
+Dataset train & Mô hình & Cấu hình & Fold 1 & Fold 2 & Fold 3 & TB & ĐLC \\ \hline
+\endfirsthead
+\hline
+Dataset train & Mô hình & Cấu hình & Fold 1 & Fold 2 & Fold 3 & TB & ĐLC \\ \hline
+\endhead
+A & RF & max\_depth=None, min\_samples\_leaf=1 & 99,7263 & 99,6693 & 99,6595 & 99,6850 & 0,0294 \\ \hline
+A & RF & max\_depth=None, min\_samples\_leaf=5 & 99,8366 & 99,7775 & 99,7742 & 99,7961 & 0,0287 \\ \hline
+A & RF & max\_depth=20, min\_samples\_leaf=1 & 99,8161 & 99,7553 & 99,7645 & 99,7786 & 0,0268 \\ \hline
+A & RF & max\_depth=20, min\_samples\_leaf=5 * & 99,8423 & 99,7884 & 99,7851 & 99,8053 & 0,0262 \\ \hline
+A & LinearSVC & C=0.01 * & 99,7355 & 99,7041 & 99,6675 & 99,7024 & 0,0278 \\ \hline
+A & LinearSVC & C=0.1 & 99,7332 & 99,7023 & 99,6597 & 99,6984 & 0,0302 \\ \hline
+A & LinearSVC & C=1.0 & 99,7325 & 99,7015 & 99,6514 & 99,6951 & 0,0334 \\ \hline
+A & LinearSVC & C=10.0 & 99,7303 & 99,7014 & 99,6521 & 99,6946 & 0,0323 \\ \hline
+\end{longtable}
+}
+
+Các giá trị AP trên ba fold cho thấy ảnh hưởng trong lưới đã thử, không chứng minh tham số tối ưu nói chung. Chưa xây dựng learning curve hay so sánh đầy đủ train–validation để chẩn đoán quá khớp hoặc dưới khớp, và không quy chênh lệch chéo nguồn đơn thuần cho một trong hai hiện tượng đó.
+
+\section*{5.4. Thử nghiệm đặc trưng và độ nhạy với làm sạch}
+\addcontentsline{toc}{section}{5.4. Thử nghiệm đặc trưng và độ nhạy với làm sạch}
+Mỗi bảng so một biến thể với V0 trên cùng mô hình, nguồn train và validation. Các mô hình dùng cấu hình đối chứng ban đầu, fit lại và chọn ngưỡng riêng. V1 bỏ cờ HTTPS; V2 dùng hostname; H+S, H+P và H+Q thêm lần lượt scheme, path và query vào hostname. Ngoại trừ V1, mỗi biến thể thay nhiều thành phần nên không cô lập một nguyên nhân.
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 5.5. Đối chiếu V1 với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & A\ensuremath{\rightarrow}A & V0 & 99,03 & 98,83 & 99,22 & 0,84 & 99,65 & 99,70 \\ \hline
+RF & A\ensuremath{\rightarrow}A & V1 & 99,00 & 98,81 & 99,19 & 0,86 & 99,70 & 99,74 \\ \hline
+RF & A\ensuremath{\rightarrow}B & V0 & 22,31 & 12,57 & 98,78 & 93,75 & 51,72 & 12,38 \\ \hline
+RF & A\ensuremath{\rightarrow}B & V1 & 22,30 & 12,57 & 98,83 & 93,84 & 50,41 & 12,08 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & V0 & 98,77 & 98,79 & 98,75 & 0,87 & 99,60 & 99,68 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & V1 & 79,24 & 97,96 & 66,53 & 1,00 & 93,27 & 93,13 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & V0 & 22,54 & 12,72 & 98,68 & 92,39 & 45,97 & 18,69 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & V1 & 22,88 & 12,96 & 97,56 & 89,44 & 58,22 & 24,71 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 5.6. Đối chiếu V2 với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & A\ensuremath{\rightarrow}A & V0 & 99,03 & 98,83 & 99,22 & 0,84 & 99,65 & 99,70 \\ \hline
+RF & A\ensuremath{\rightarrow}A & V2 & 66,00 & 97,32 & 49,93 & 0,99 & 80,87 & 82,80 \\ \hline
+RF & A\ensuremath{\rightarrow}B & V0 & 22,31 & 12,57 & 98,78 & 93,75 & 51,72 & 12,38 \\ \hline
+RF & A\ensuremath{\rightarrow}B & V2 & 47,77 & 35,21 & 74,26 & 18,65 & 82,51 & 32,55 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & V0 & 98,77 & 98,79 & 98,75 & 0,87 & 99,60 & 99,68 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & V2 & 43,88 & 95,36 & 28,50 & 1,00 & 73,57 & 74,83 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & V0 & 22,54 & 12,72 & 98,68 & 92,39 & 45,97 & 18,69 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & V2 & 45,31 & 84,44 & 30,96 & 0,78 & 79,64 & 52,19 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 5.7. Đối chiếu H+S với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & A\ensuremath{\rightarrow}A & V0 & 99,03 & 98,83 & 99,22 & 0,84 & 99,65 & 99,70 \\ \hline
+RF & A\ensuremath{\rightarrow}A & H+S & 91,37 & 98,40 & 85,28 & 1,00 & 96,09 & 96,51 \\ \hline
+RF & A\ensuremath{\rightarrow}B & V0 & 22,31 & 12,57 & 98,78 & 93,75 & 51,72 & 12,38 \\ \hline
+RF & A\ensuremath{\rightarrow}B & H+S & 21,55 & 12,55 & 76,16 & 72,40 & 50,25 & 11,76 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & V0 & 98,77 & 98,79 & 98,75 & 0,87 & 99,60 & 99,68 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & H+S & 81,02 & 98,03 & 69,04 & 1,00 & 90,50 & 92,41 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & V0 & 22,54 & 12,72 & 98,68 & 92,39 & 45,97 & 18,69 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & H+S & 12,30 & 7,35 & 37,84 & 65,13 & 38,92 & 19,03 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 5.8. Đối chiếu H+P với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & A\ensuremath{\rightarrow}A & V0 & 99,03 & 98,83 & 99,22 & 0,84 & 99,65 & 99,70 \\ \hline
+RF & A\ensuremath{\rightarrow}A & H+P & 80,56 & 98,01 & 68,38 & 1,00 & 87,11 & 89,03 \\ \hline
+RF & A\ensuremath{\rightarrow}B & V0 & 22,31 & 12,57 & 98,78 & 93,75 & 51,72 & 12,38 \\ \hline
+RF & A\ensuremath{\rightarrow}B & H+P & 22,61 & 12,78 & 98,20 & 91,48 & 52,29 & 12,52 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & V0 & 98,77 & 98,79 & 98,75 & 0,87 & 99,60 & 99,68 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & H+P & 78,92 & 97,95 & 66,08 & 0,99 & 84,25 & 87,51 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & V0 & 22,54 & 12,72 & 98,68 & 92,39 & 45,97 & 18,69 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & H+P & 22,90 & 12,97 & 97,71 & 89,46 & 76,69 & 27,16 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 5.9. Đối chiếu H+Q với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & A\ensuremath{\rightarrow}A & V0 & 99,03 & 98,83 & 99,22 & 0,84 & 99,65 & 99,70 \\ \hline
+RF & A\ensuremath{\rightarrow}A & H+Q & 67,17 & 97,37 & 51,27 & 1,00 & 81,31 & 83,30 \\ \hline
+RF & A\ensuremath{\rightarrow}B & V0 & 22,31 & 12,57 & 98,78 & 93,75 & 51,72 & 12,38 \\ \hline
+RF & A\ensuremath{\rightarrow}B & H+Q & 49,58 & 35,49 & 82,25 & 20,41 & 84,33 & 33,92 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & V0 & 98,77 & 98,79 & 98,75 & 0,87 & 99,60 & 99,68 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}A & H+Q & 48,13 & 95,86 & 32,13 & 1,00 & 74,68 & 76,17 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & V0 & 22,54 & 12,72 & 98,68 & 92,39 & 45,97 & 18,69 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & H+Q & 53,77 & 69,31 & 43,93 & 2,66 & 83,56 & 57,28 \\ \hline
+\end{longtable}
+}
+
+LinearSVC A\ensuremath{\rightarrow}B validation: V0 có recall 98,68\%, FPR 92,39\%; V2 có recall 30,96\%, FPR 0,78\%. H+Q đạt recall 43,93\%, F1 53,77\% và FPR 2,66\%, so với F1 22,54\% của V0. Mức FPR thấp hơn đi cùng giảm recall; không thể kết luận mô hình mới tốt hơn cho mọi mục tiêu. Bootstrap ghép cặp 200 lần theo miền cho chênh lệch F1 H+Q\ensuremath{-}V0 là [19,02; 42,55] điểm phần trăm, có điều kiện mô hình và ngưỡng đã fit; không bao gồm biến thiên huấn luyện lại.
+
+Độ nhạy với các quy tắc làm sạch chưa được thử nghiệm riêng. Việc so sánh trước và sau lọc không được suy ra từ các bảng ablation đặc trưng.
+
+\section*{5.5. Giải thích mô hình bằng SHAP}
+\addcontentsline{toc}{section}{5.5. Giải thích mô hình bằng SHAP}
+Mỗi chấm là một dòng ẩn danh; mỗi mẫu validation gồm 100 benign và 100 phishing, được cân bằng có chủ ý. Vị trí ngang là giá trị SHAP, màu xanh–hồng thể hiện giá trị tương đối của từng đặc trưng. Không so trực tiếp SHAP RF với LinearSVC do khác thang và nền; không suy luận nhân quả.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/shap-rf-a-a.png}
+\caption{Hình 5.2. SHAP của RF sau CV: train A, validation A.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/shap-linearsvc-a-a.png}
+\caption{Hình 5.3. SHAP của LinearSVC sau CV: train A, validation A; thang margin.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/shap-rf-a-b.png}
+\caption{Hình 5.4. SHAP của RF sau CV: train A, validation B.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/shap-linearsvc-a-b.png}
+\caption{Hình 5.5. SHAP của LinearSVC sau CV: train A, validation B; thang margin.}
+\end{figure}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 5.10. SHAP nhóm: RF sau CV, validation (100 dòng/nhãn)}\\
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Miền & Ba nhóm có mean(abs(\ensuremath{\Sigma}SHAP)) lớn nhất \\ \hline
+\endfirsthead
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Miền & Ba nhóm có mean(abs(\ensuremath{\Sigma}SHAP)) lớn nhất \\ \hline
+\endhead
+RF & A & A & Benign & 100 & Scheme HTTPS 0,1660; Dấu ký tự 0,0923; Path 0,0913 \\ \hline
+RF & A & A & Phishing & 98 & Scheme HTTPS 0,2933; Dấu ký tự 0,1583; Path 0,1245 \\ \hline
+RF & A & B & Benign & 98 & Dấu ký tự 0,2098; Scheme HTTPS 0,1997; Path 0,1928 \\ \hline
+RF & A & B & Phishing & 66 & Dấu ký tự 0,2773; Path 0,1917; Chữ số và chữ cái 0,0738 \\ \hline
+\end{longtable}
+}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 5.11. SHAP nhóm: LinearSVC sau CV, validation (100 dòng/nhãn)}\\
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Miền & Ba nhóm có mean(abs(\ensuremath{\Sigma}SHAP)) lớn nhất \\ \hline
+\endfirsthead
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Miền & Ba nhóm có mean(abs(\ensuremath{\Sigma}SHAP)) lớn nhất \\ \hline
+\endhead
+LinearSVC & A & A & Benign & 100 & Dấu ký tự 0,8513; Scheme HTTPS 0,4071; Chữ số và chữ cái 0,1226 \\ \hline
+LinearSVC & A & A & Phishing & 98 & Dấu ký tự 1,5109; Scheme HTTPS 1,0217; Chữ số và chữ cái 0,3089 \\ \hline
+LinearSVC & A & B & Benign & 98 & Dấu ký tự 1,6438; Scheme HTTPS 1,1692; Chữ số và chữ cái 0,1147 \\ \hline
+LinearSVC & A & B & Phishing & 66 & Dấu ký tự 2,2713; Scheme HTTPS 0,5054; Chữ số và chữ cái 0,3978 \\ \hline
+\end{longtable}
+}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.142857\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 5.12. Năm đặc trưng riêng lẻ lớn nhất theo mean(abs(SHAP)), train A và validation B}\\
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Đặc trưng & TB trị tuyệt đối & TB có dấu \\ \hline
+\endfirsthead
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Đặc trưng & TB trị tuyệt đối & TB có dấu \\ \hline
+\endhead
+RF & A & B & Benign & https & 0,1997 & 0,1323 \\ \hline
+RF & A & B & Benign & path\_length & 0,1928 & 0,1747 \\ \hline
+RF & A & B & Benign & slash & 0,1781 & 0,1617 \\ \hline
+RF & A & B & Benign & dot & 0,0359 & 0,0321 \\ \hline
+RF & A & B & Benign & digits & 0,0153 & -0,0075 \\ \hline
+RF & A & B & Phishing & path\_length & 0,1917 & 0,1838 \\ \hline
+RF & A & B & Phishing & slash & 0,1805 & 0,1730 \\ \hline
+RF & A & B & Phishing & dot & 0,0902 & 0,0866 \\ \hline
+RF & A & B & Phishing & https & 0,0731 & -0,0317 \\ \hline
+RF & A & B & Phishing & digits & 0,0691 & 0,0560 \\ \hline
+LinearSVC & A & B & Benign & slash & 1,6477 & 1,4515 \\ \hline
+LinearSVC & A & B & Benign & https & 1,1692 & 0,8598 \\ \hline
+LinearSVC & A & B & Benign & digits & 0,1647 & -0,1543 \\ \hline
+LinearSVC & A & B & Benign & host\_length & 0,1081 & -0,0919 \\ \hline
+LinearSVC & A & B & Benign & letters & 0,0765 & 0,0514 \\ \hline
+LinearSVC & A & B & Phishing & slash & 2,0745 & 1,9601 \\ \hline
+LinearSVC & A & B & Phishing & digits & 0,5609 & 0,3889 \\ \hline
+LinearSVC & A & B & Phishing & https & 0,5054 & -0,2436 \\ \hline
+LinearSVC & A & B & Phishing & letters & 0,2278 & -0,1695 \\ \hline
+LinearSVC & A & B & Phishing & question & 0,1805 & 0,1618 \\ \hline
+\end{longtable}
+}
+
+Trên RF sau CV huấn luyện A, đóng góp path có dấu trung bình ở 100 benign A-validation là -0,0913, trong khi ở 100 benign B-validation là +0,1747 theo thang đầu ra RF; các mẫu dùng cùng mô hình và cùng nền cây. Sự khác chiều này phù hợp với khác biệt path quan sát trong EDA, nhưng không chứng minh path gây ra lỗi. Với LinearSVC huấn luyện A, đóng góp có dấu trung bình của đặc trưng đếm dấu / ở hai mẫu benign A/B lần lượt là -0,8176 và +1,4515 theo margin. Dấu / được đếm trên toàn URL; không thể đồng nhất đặc trưng này với chỉ riêng path. Sai số cộng tính tuyệt đối lớn nhất trong tất cả các mẫu giải thích là 3.55e-14.
+
+Các bảng dùng 100 dòng cho mỗi lớp trong từng tập validation, với nền và thang đo riêng theo mô hình. Giá trị nhóm là mean(abs(tổng SHAP của nhóm)), trong đó các đóng góp trái dấu có thể triệt tiêu. SHAP mô tả mô hình và mẫu được chọn, không chứng minh quan hệ nhân quả.
+
+\section*{5.6. Hiệu chỉnh xác suất và conformal prediction}
+\addcontentsline{toc}{section}{5.6. Hiệu chỉnh xác suất và conformal prediction}
+Chưa thực hiện hiệu chỉnh xác suất, reliability curve hoặc conformal prediction. Điểm RF không được mặc định là xác suất đã hiệu chỉnh; margin của LinearSVC không phải xác suất. Ngưỡng dự đoán là một bước khác với hiệu chỉnh xác suất.
+
+\section*{5.7. Phân tích lỗi}
+\addcontentsline{toc}{section}{5.7. Phân tích lỗi}
+Mô hình RF train A báo nhầm phần lớn benign của B-test, trong khi kết quả cùng nguồn cao hơn nhiều. HTTPS, cấu trúc path và phân bố ký tự cùng thay đổi giữa các nguồn; EDA, ablation và SHAP phù hợp với giả thuyết mô hình nhạy với cách ghi URL, nhưng chưa xác định được nguyên nhân duy nhất. Không công bố URL hoặc tên miền của từng trường hợp lỗi.
+
+\subsection*{Thành viên 1: Random Forest, Logistic Regression và EBM (nguồn A) — chờ bổ sung}
+Theo bảng phân công đề xuất, thành viên 1 tự thực hiện toàn bộ pipeline cho RF, Logistic Regression và EBM với nguồn huấn luyện A; danh tính TV1 và việc duyệt EBM cần nhóm xác nhận. Không gán tên hoặc khẳng định đã hoàn tất.
+
+RF — nguồn huấn luyện A và từng đích, split, cấu hình, ngưỡng, F1/precision/recall/FPR và TN/FP/FN/TP: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Logistic Regression — nguồn huấn luyện A và từng đích, split, cấu hình, ngưỡng, F1/precision/recall/FPR và TN/FP/FN/TP: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+EBM — trạng thái phê duyệt; cấu hình/bagging, nguồn, ngưỡng, chỉ số và ma trận nhầm lẫn: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+[Chèn các hình EDA, biểu đồ F1, ma trận nhầm lẫn, giải thích và nhận xét thực tế; ghi đường dẫn bằng chứng, model–source–target và ngưỡng.]
+
+\subsection*{Thành viên 2 (@Tân): Logistic Regression, SVM và XGBoost (nguồn A) — chờ bổ sung}
+Theo phân công đề xuất, @Tân tự thực hiện toàn bộ pipeline cho Logistic Regression, SVM tuyến tính và XGBoost với nguồn huấn luyện A, đồng thời review pipeline thành viên 3. Các kết quả dưới đây chưa được cung cấp.
+
+Logistic Regression — nguồn huấn luyện A và từng đích, split, cấu hình, ngưỡng, F1/precision/recall/FPR và TN/FP/FN/TP: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+SVM tuyến tính — phiên bản, scaler, C, nguồn A/từng đích, ngưỡng margin, chỉ số và ma trận nhầm lẫn: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+XGBoost — cấu hình, early stopping trên validation nguồn, nguồn A/từng đích, ngưỡng, chỉ số và ma trận nhầm lẫn: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+[Chèn hình EDA, F1, ma trận nhầm lẫn và phân tích lỗi thực tế; ghi mã, seed, nguồn và bằng chứng review.]
+
+\chapter*{CHƯƠNG 6. KẾT QUẢ TRÊN BỘ 2 (URL-PHISH V2)}
+\addcontentsline{toc}{chapter}{CHƯƠNG 6. KẾT QUẢ TRÊN BỘ 2 (URL-PHISH V2)}
+\section*{6.1. So sánh các mô hình}
+\addcontentsline{toc}{section}{6.1. So sánh các mô hình}
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 6.1. Baseline trên test đã quan sát (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & B\ensuremath{\rightarrow}A & Gốc & 47,26 & 96,89 & 31,25 & 0,68 & 77,05 & 75,61 \\ \hline
+RF & B\ensuremath{\rightarrow}B & Gốc & 75,67 & 84,38 & 68,60 & 1,21 & 95,53 & 81,69 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & Gốc & 42,42 & 96,54 & 27,18 & 0,66 & 50,68 & 60,91 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & Gốc & 54,56 & 75,31 & 42,78 & 1,34 & 92,81 & 65,93 \\ \hline
+CharCNN & B\ensuremath{\rightarrow}A & Gốc & 59,27 & 100,00 & 42,12 & 0,00 & 65,01 & 75,16 \\ \hline
+CharCNN & B\ensuremath{\rightarrow}B & Gốc & 82,89 & 89,42 & 77,25 & 0,87 & 98,65 & 90,97 \\ \hline
+\end{longtable}
+}
+
+CNN baseline train B đạt F1 82,89\% trên B-test và 59,27\% trên A-test; recall chiều B\ensuremath{\rightarrow}A là 42,12\%. RF baseline B\ensuremath{\rightarrow}A có recall 31,25\%, khác với kiểu lỗi cảnh báo nhầm cao ở chiều A\ensuremath{\rightarrow}B. Các kết quả là mô tả trên hai tập test đã xem.
+
+\subsection*{6.1.1. F1 và ma trận nhầm lẫn baseline của @Thái}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/f1-train-b.png}
+\caption{Hình 6.3. F1 lớp phishing của các baseline: train B, test A/B; ngưỡng riêng chọn ở validation B.}
+\end{figure}
+
+Train A cho F1 nội nguồn khoảng 98,65–99,16\%, nhưng trên test B chỉ khoảng 16,61–16,91\%; train B cho F1 nội nguồn 54,56–82,89\%, trên test A khoảng 42,42–59,27\%. Đây là kết quả thăm dò trên các test đã quan sát; không kết luận chênh lệch có ý nghĩa thống kê hoặc CNN tốt nhất sau huấn luyện đầy đủ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/cm-rf-b-a.png}
+\caption{Hình 6.4. RF baseline train B, test A; ngưỡng 0,673333. Hàng nhãn thật, cột dự đoán; phần trăm chuẩn hóa theo hàng.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/cm-rf-b-b.png}
+\caption{Hình 6.5. RF baseline train B, test B; cùng ngưỡng 0,673333 chọn trên validation B.}
+\end{figure}
+
+RF B\ensuremath{\rightarrow}A bỏ lọt 9.445/13.738 phishing, cho thấy chiều chuyển nguồn ngược có kiểu lỗi khác với A\ensuremath{\rightarrow}B. Bốn ma trận là của baseline RF, không phải RF đã chọn siêu tham số. Các phân tích bổ sung được thực hiện sau khi test đã được quan sát nên chưa phải đánh giá xác nhận độc lập.
+
+\section*{6.2. Xử lý mất cân bằng lớp}
+\addcontentsline{toc}{section}{6.2. Xử lý mất cân bằng lớp}
+B-train có 69.910 benign và 13.085 phishing; B-test có 15.053 benign và 1.433 phishing. Vì tỷ lệ lớp lệch, báo cáo dùng precision, recall, F1, FPR và AP thay cho chỉ accuracy. Chưa thực hiện so sánh có kiểm soát giữa các phương án lấy mẫu lại hay trọng số lớp; không kết luận một kỹ thuật xử lý mất cân bằng là tốt nhất.
+
+\section*{6.3. Mô hình được chọn và độ tin cậy}
+\addcontentsline{toc}{section}{6.3. Mô hình được chọn và độ tin cậy}
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 6.2. RF: baseline và sau kiểm định, trên test (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & B\ensuremath{\rightarrow}A & Baseline & 47,26 & 96,89 & 31,25 & 0,68 & 77,05 & 75,61 \\ \hline
+RF & B\ensuremath{\rightarrow}A & Sau CV & 50,93 & 99,09 & 34,27 & 0,21 & 73,26 & 76,90 \\ \hline
+RF & B\ensuremath{\rightarrow}B & Baseline & 75,67 & 84,38 & 68,60 & 1,21 & 95,53 & 81,69 \\ \hline
+RF & B\ensuremath{\rightarrow}B & Sau CV & 76,65 & 85,23 & 69,64 & 1,15 & 96,90 & 84,27 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 6.3. LinearSVC: baseline và sau kiểm định, trên test (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+LinearSVC & B\ensuremath{\rightarrow}A & Baseline & 42,42 & 96,54 & 27,18 & 0,66 & 50,68 & 60,91 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & Sau CV & 42,30 & 96,67 & 27,07 & 0,63 & 50,66 & 60,89 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & Baseline & 54,56 & 75,31 & 42,78 & 1,34 & 92,81 & 65,93 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & Sau CV & 54,53 & 76,29 & 42,43 & 1,26 & 92,82 & 65,91 \\ \hline
+\end{longtable}
+}
+
+RF chọn max\_depth=20, min\_samples\_leaf=5; LinearSVC chọn C=10. RF B\ensuremath{\rightarrow}B tăng F1 test từ 75,67\% lên 76,65\%; B\ensuremath{\rightarrow}A tăng từ 47,26\% lên 50,93\%, recall từ 31,25\% lên 34,27\%. Ngưỡng được chọn lại, các kết quả mang tính thăm dò và chưa chứng minh hiệu năng với nguồn mới.
+
+\section*{6.4. Quá khớp, dưới khớp và ảnh hưởng của tham số}
+\addcontentsline{toc}{section}{6.4. Quá khớp, dưới khớp và ảnh hưởng của tham số}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.125000\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 6.4. AP (\%) qua ba fold train; * là cấu hình được chọn}\\
+\hline
+Dataset train & Mô hình & Cấu hình & Fold 1 & Fold 2 & Fold 3 & TB & ĐLC \\ \hline
+\endfirsthead
+\hline
+Dataset train & Mô hình & Cấu hình & Fold 1 & Fold 2 & Fold 3 & TB & ĐLC \\ \hline
+\endhead
+B & RF & max\_depth=None, min\_samples\_leaf=1 & 78,0040 & 91,4339 & 88,2384 & 85,8921 & 5,7283 \\ \hline
+B & RF & max\_depth=None, min\_samples\_leaf=5 & 82,6916 & 93,0204 & 92,1134 & 89,2751 & 4,6700 \\ \hline
+B & RF & max\_depth=20, min\_samples\_leaf=1 & 82,9128 & 93,0517 & 91,2252 & 89,0632 & 4,4125 \\ \hline
+B & RF & max\_depth=20, min\_samples\_leaf=5 * & 82,9550 & 93,0667 & 92,5500 & 89,5239 & 4,6497 \\ \hline
+B & LinearSVC & C=0.01 & 76,4937 & 72,7889 & 88,4741 & 79,2522 & 6,6940 \\ \hline
+B & LinearSVC & C=0.1 & 76,6418 & 72,9100 & 88,5034 & 79,3517 & 6,6481 \\ \hline
+B & LinearSVC & C=1.0 & 76,7062 & 72,9742 & 88,5914 & 79,4240 & 6,6590 \\ \hline
+B & LinearSVC & C=10.0 * & 76,5770 & 73,0281 & 88,6760 & 79,4271 & 6,6986 \\ \hline
+\end{longtable}
+}
+
+AP giữa các fold B dao động đáng kể. LinearSVC C=10 đạt AP trung bình 79,4271\%, chỉ hơn C=1 khoảng 0,0031 điểm phần trăm; không đủ bằng chứng để nói lựa chọn này ổn định. Chưa có learning curve hay phân tích đầy đủ để kết luận quá khớp, dưới khớp.
+
+\section*{6.5. Thử nghiệm đặc trưng và độ nhạy với làm sạch}
+\addcontentsline{toc}{section}{6.5. Thử nghiệm đặc trưng và độ nhạy với làm sạch}
+Mỗi bảng sau giữ V0 làm đối chứng riêng cho một biến thể, trên validation và cấu hình ban đầu. Ngưỡng được chọn lại cho từng mô hình; các số liệu không phải kết quả test độc lập.
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 6.5. Đối chiếu V1 với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & B\ensuremath{\rightarrow}A & V0 & 51,68 & 97,36 & 35,17 & 0,69 & 79,04 & 78,73 \\ \hline
+RF & B\ensuremath{\rightarrow}A & V1 & 46,86 & 97,07 & 30,89 & 0,67 & 79,06 & 78,19 \\ \hline
+RF & B\ensuremath{\rightarrow}B & V0 & 84,73 & 91,56 & 78,84 & 0,99 & 97,06 & 90,28 \\ \hline
+RF & B\ensuremath{\rightarrow}B & V1 & 81,03 & 90,90 & 73,09 & 1,00 & 96,49 & 88,26 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & V0 & 47,41 & 97,74 & 31,29 & 0,52 & 54,54 & 64,95 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & V1 & 46,72 & 99,22 & 30,56 & 0,17 & 70,71 & 73,54 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & V0 & 66,57 & 87,98 & 53,53 & 1,00 & 95,33 & 81,02 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & V1 & 61,36 & 87,02 & 47,39 & 0,96 & 92,44 & 74,59 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 6.6. Đối chiếu V2 với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & B\ensuremath{\rightarrow}A & V0 & 51,68 & 97,36 & 35,17 & 0,69 & 79,04 & 78,73 \\ \hline
+RF & B\ensuremath{\rightarrow}A & V2 & 39,49 & 94,86 & 24,93 & 0,97 & 73,16 & 73,17 \\ \hline
+RF & B\ensuremath{\rightarrow}B & V0 & 84,73 & 91,56 & 78,84 & 0,99 & 97,06 & 90,28 \\ \hline
+RF & B\ensuremath{\rightarrow}B & V2 & 44,45 & 80,74 & 30,67 & 1,00 & 83,42 & 56,99 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & V0 & 47,41 & 97,74 & 31,29 & 0,52 & 54,54 & 64,95 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & V2 & 45,54 & 94,06 & 30,04 & 1,37 & 73,37 & 75,34 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & V0 & 66,57 & 87,98 & 53,53 & 1,00 & 95,33 & 81,02 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & V2 & 46,83 & 81,77 & 32,81 & 1,00 & 82,74 & 54,82 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 6.7. Đối chiếu H+S với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & B\ensuremath{\rightarrow}A & V0 & 51,68 & 97,36 & 35,17 & 0,69 & 79,04 & 78,73 \\ \hline
+RF & B\ensuremath{\rightarrow}A & H+S & 40,41 & 85,62 & 26,44 & 3,20 & 56,86 & 61,76 \\ \hline
+RF & B\ensuremath{\rightarrow}B & V0 & 84,73 & 91,56 & 78,84 & 0,99 & 97,06 & 90,28 \\ \hline
+RF & B\ensuremath{\rightarrow}B & H+S & 55,12 & 84,89 & 40,81 & 0,99 & 89,13 & 68,06 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & V0 & 47,41 & 97,74 & 31,29 & 0,52 & 54,54 & 64,95 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & H+S & 42,36 & 91,48 & 27,56 & 1,85 & 49,28 & 61,85 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & V0 & 66,57 & 87,98 & 53,53 & 1,00 & 95,33 & 81,02 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & H+S & 51,30 & 83,59 & 37,01 & 0,99 & 91,87 & 67,58 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 6.8. Đối chiếu H+P với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & B\ensuremath{\rightarrow}A & V0 & 51,68 & 97,36 & 35,17 & 0,69 & 79,04 & 78,73 \\ \hline
+RF & B\ensuremath{\rightarrow}A & H+P & 46,59 & 97,67 & 30,59 & 0,53 & 79,78 & 79,64 \\ \hline
+RF & B\ensuremath{\rightarrow}B & V0 & 84,73 & 91,56 & 78,84 & 0,99 & 97,06 & 90,28 \\ \hline
+RF & B\ensuremath{\rightarrow}B & H+P & 76,63 & 90,11 & 66,65 & 1,00 & 95,12 & 85,31 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & V0 & 47,41 & 97,74 & 31,29 & 0,52 & 54,54 & 64,95 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & H+P & 50,19 & 97,61 & 33,78 & 0,60 & 78,22 & 80,55 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & V0 & 66,57 & 87,98 & 53,53 & 1,00 & 95,33 & 81,02 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & H+P & 52,68 & 83,99 & 38,37 & 1,00 & 93,58 & 76,73 \\ \hline
+\end{longtable}
+}
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Bảng 6.9. Đối chiếu H+Q với V0 trên validation (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & B\ensuremath{\rightarrow}A & V0 & 51,68 & 97,36 & 35,17 & 0,69 & 79,04 & 78,73 \\ \hline
+RF & B\ensuremath{\rightarrow}A & H+Q & 41,33 & 95,15 & 26,40 & 0,97 & 73,84 & 73,94 \\ \hline
+RF & B\ensuremath{\rightarrow}B & V0 & 84,73 & 91,56 & 78,84 & 0,99 & 97,06 & 90,28 \\ \hline
+RF & B\ensuremath{\rightarrow}B & H+Q & 48,26 & 82,35 & 34,13 & 1,00 & 89,10 & 65,00 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & V0 & 47,41 & 97,74 & 31,29 & 0,52 & 54,54 & 64,95 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & H+Q & 44,49 & 96,06 & 28,95 & 0,85 & 74,06 & 76,28 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & V0 & 66,57 & 87,98 & 53,53 & 1,00 & 95,33 & 81,02 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}B & H+Q & 54,53 & 84,62 & 40,22 & 1,00 & 87,63 & 63,80 \\ \hline
+\end{longtable}
+}
+
+Các đánh đổi giữa recall và FPR cần được đọc riêng theo từng bảng; không suy rộng kết luận ở chiều A\ensuremath{\rightarrow}B sang chiều B\ensuremath{\rightarrow}A. Chưa có thí nghiệm thay quy tắc làm sạch để ước lượng độ nhạy của kết quả.
+
+\section*{6.6. Giải thích mô hình bằng SHAP}
+\addcontentsline{toc}{section}{6.6. Giải thích mô hình bằng SHAP}
+Mỗi chấm là một dòng ẩn danh; mỗi mẫu validation gồm 100 benign và 100 phishing, được cân bằng có chủ ý. Vị trí ngang là giá trị SHAP, màu xanh–hồng thể hiện giá trị tương đối của từng đặc trưng. Không so trực tiếp SHAP RF với LinearSVC do khác thang và nền; không suy luận nhân quả.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/shap-rf-b-a.png}
+\caption{Hình 6.1. SHAP của RF sau CV: train B, validation A.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.95\textwidth]{hinh/shap-rf-b-b.png}
+\caption{Hình 6.2. SHAP của RF sau CV: train B, validation B.}
+\end{figure}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 6.10. SHAP nhóm: RF sau CV, validation (100 dòng/nhãn)}\\
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Miền & Ba nhóm có mean(abs(\ensuremath{\Sigma}SHAP)) lớn nhất \\ \hline
+\endfirsthead
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Miền & Ba nhóm có mean(abs(\ensuremath{\Sigma}SHAP)) lớn nhất \\ \hline
+\endhead
+RF & B & A & Benign & 100 & Scheme HTTPS 0,0507; Chữ số và chữ cái 0,0499; Entropy 0,0405 \\ \hline
+RF & B & A & Phishing & 98 & Chữ số và chữ cái 0,1392; Scheme HTTPS 0,1058; Entropy 0,0751 \\ \hline
+RF & B & B & Benign & 98 & Scheme HTTPS 0,0833; Entropy 0,0454; Chữ số và chữ cái 0,0453 \\ \hline
+RF & B & B & Phishing & 66 & Chữ số và chữ cái 0,1719; Scheme HTTPS 0,1611; Entropy 0,1096 \\ \hline
+\end{longtable}
+}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.166667\textwidth-2\tabcolsep\relax}|}
+\caption{Bảng 6.11. SHAP nhóm: LinearSVC sau CV, validation (100 dòng/nhãn)}\\
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Miền & Ba nhóm có mean(abs(\ensuremath{\Sigma}SHAP)) lớn nhất \\ \hline
+\endfirsthead
+\hline
+Mô hình & Dataset train & Dataset validation & Nhãn & Miền & Ba nhóm có mean(abs(\ensuremath{\Sigma}SHAP)) lớn nhất \\ \hline
+\endhead
+LinearSVC & B & A & Benign & 100 & Độ dài URL 1,5954; Chữ số và chữ cái 1,3886; Scheme HTTPS 0,5054 \\ \hline
+LinearSVC & B & A & Phishing & 98 & Độ dài URL 3,3513; Chữ số và chữ cái 3,1680; Entropy 0,5761 \\ \hline
+LinearSVC & B & B & Benign & 98 & Độ dài URL 2,0238; Chữ số và chữ cái 1,9851; Dấu ký tự 0,4251 \\ \hline
+LinearSVC & B & B & Phishing & 66 & Độ dài URL 7,6818; Chữ số và chữ cái 7,1574; Dấu ký tự 1,1886 \\ \hline
+\end{longtable}
+}
+
+SHAP được tính theo từng mô hình train B, cho mẫu validation ở cả hai nguồn. Giá trị phụ thuộc dữ liệu nền và cách giải thích; không so trực tiếp độ lớn RF với LinearSVC và không xem thứ hạng mẫu nhỏ là thứ hạng ổn định trên toàn bộ dữ liệu.
+
+\section*{6.7. Hiệu chỉnh xác suất và conformal prediction}
+\addcontentsline{toc}{section}{6.7. Hiệu chỉnh xác suất và conformal prediction}
+Chưa tiến hành hiệu chỉnh xác suất hoặc conformal prediction cho bộ B. Không có số đo coverage, calibration error hay biểu đồ hiệu chỉnh để báo cáo.
+
+\section*{6.8. Phân tích lỗi}
+\addcontentsline{toc}{section}{6.8. Phân tích lỗi}
+Trong chiều B\ensuremath{\rightarrow}A, recall RF baseline test là 31,25\%, nghĩa là phần lớn phishing trong A-test bị bỏ sót ở ngưỡng đã chọn. Chênh lệch phân bố và tỷ lệ lớp là các yếu tố cần xem xét, nhưng kết quả hiện tại chưa chỉ ra nguyên nhân riêng cho từng lỗi. Cần một cohort mới để kiểm tra các giả thuyết này.
+
+\subsection*{Thành viên 1: Random Forest, Logistic Regression và EBM (nguồn B) — chờ bổ sung}
+Theo bảng phân công đề xuất, thành viên 1 tự thực hiện toàn bộ pipeline cho RF, Logistic Regression và EBM với nguồn huấn luyện B; danh tính TV1 và việc duyệt EBM cần nhóm xác nhận. Không gán tên hoặc khẳng định đã hoàn tất.
+
+RF — nguồn huấn luyện B và từng đích, split, cấu hình, ngưỡng, F1/precision/recall/FPR và TN/FP/FN/TP: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Logistic Regression — nguồn huấn luyện B và từng đích, split, cấu hình, ngưỡng, F1/precision/recall/FPR và TN/FP/FN/TP: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+EBM — trạng thái phê duyệt; cấu hình/bagging, nguồn, ngưỡng, chỉ số và ma trận nhầm lẫn: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+[Chèn các hình EDA, biểu đồ F1, ma trận nhầm lẫn, giải thích và nhận xét thực tế; ghi đường dẫn bằng chứng, model–source–target và ngưỡng.]
+
+\subsection*{Thành viên 2 (@Tân): Logistic Regression, SVM và XGBoost (nguồn B) — chờ bổ sung}
+Theo phân công đề xuất, @Tân tự thực hiện toàn bộ pipeline cho Logistic Regression, SVM tuyến tính và XGBoost với nguồn huấn luyện B, đồng thời review pipeline thành viên 3. Các kết quả dưới đây chưa được cung cấp.
+
+Logistic Regression — nguồn huấn luyện B và từng đích, split, cấu hình, ngưỡng, F1/precision/recall/FPR và TN/FP/FN/TP: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+SVM tuyến tính — phiên bản, scaler, C, nguồn B/từng đích, ngưỡng margin, chỉ số và ma trận nhầm lẫn: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+XGBoost — cấu hình, early stopping trên validation nguồn, nguồn B/từng đích, ngưỡng, chỉ số và ma trận nhầm lẫn: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+[Chèn hình EDA, F1, ma trận nhầm lẫn và phân tích lỗi thực tế; ghi mã, seed, nguồn và bằng chứng review.]
+
+\chapter*{CHƯƠNG 7. TỔNG HỢP, TRIỂN KHAI VÀ KẾT LUẬN}
+\addcontentsline{toc}{chapter}{CHƯƠNG 7. TỔNG HỢP, TRIỂN KHAI VÀ KẾT LUẬN}
+\section*{7.1. So sánh xu hướng giữa hai thí nghiệm}
+\addcontentsline{toc}{section}{7.1. So sánh xu hướng giữa hai thí nghiệm}
+Kết quả cùng nguồn cao không bảo đảm chuyển nguồn. A\ensuremath{\rightarrow}B có FPR rất cao ở RF và LinearSVC; B\ensuremath{\rightarrow}A lại có recall thấp. Chọn tham số bằng AP theo ba fold chưa giải quyết được vấn đề đó. Việc thay nhóm đặc trưng có thể đổi đánh đổi giữa cảnh báo nhầm và bỏ sót, nhưng chưa có cấu hình được xác nhận là tối ưu cho dữ liệu mới.
+
+\subsection*{Tổng hợp liên thành viên — chờ bổ sung}
+Nhóm bổ sung đối chiếu RF TV1–@Thái, Logistic Regression TV1–@Tân và SVM @Tân–@Thái; chỉ so trực tiếp khi manifest, nguồn/đích, feature, cấu hình và seed tương thích. Khác biệt/giới hạn: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Tổng hợp F1 lớp phishing, precision, recall, FPR và confusion matrix cho từng model–source–target; so sánh 3×3 chỉ khi đủ dữ liệu thật, không suy kết quả từ ô thiếu. Biểu đồ và nhận xét: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\subsection*{Đối chiếu tiền xử lý trên cùng test đã lọc}
+
+Bảng dưới đối chiếu trên cùng test đã lọc; gốc dùng mô hình train trên dữ liệu và biểu diễn ban đầu, mới dùng train đã lọc và hostname che cấu trúc. Các chỉ số đều theo phần trăm; N test A là 31.781, N test B là 14.315.
+
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}p{.14\textwidth}p{.1\textwidth}p{.1\textwidth}*{6}{>{\raggedleft\arraybackslash}p{.095\textwidth}}@{}}
+\caption{Đối chiếu trên cùng test đã lọc (\%)}\\
+\hline
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endfirsthead
+Mô hình & Train/đích & Cấu hình & F1 & P & R & FPR & ROC-AUC & AP \\ \hline
+\endhead
+RF & A\ensuremath{\rightarrow}B & Gốc & 17,47 & 9,59 & 98,18 & 94,13 & 51,02 & 9,40 \\ \hline
+RF & A\ensuremath{\rightarrow}B & Mới & 42,12 & 29,99 & 70,70 & 16,78 & 81,81 & 26,46 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & Gốc & 17,72 & 9,74 & 98,18 & 92,50 & 49,64 & 14,41 \\ \hline
+LinearSVC & A\ensuremath{\rightarrow}B & Mới & 50,29 & 84,04 & 35,88 & 0,69 & 85,69 & 60,14 \\ \hline
+CharCNN & A\ensuremath{\rightarrow}B & Gốc & 17,49 & 9,58 & 99,62 & 95,54 & 62,91 & 12,62 \\ \hline
+CharCNN & A\ensuremath{\rightarrow}B & Mới & 42,64 & 81,76 & 28,84 & 0,65 & 75,01 & 42,30 \\ \hline
+RF & B\ensuremath{\rightarrow}A & Gốc & 45,96 & 96,62 & 30,15 & 0,72 & 75,73 & 74,37 \\ \hline
+RF & B\ensuremath{\rightarrow}A & Mới & 43,68 & 94,89 & 28,37 & 1,04 & 73,11 & 73,96 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & Gốc & 42,90 & 96,42 & 27,59 & 0,70 & 48,25 & 59,64 \\ \hline
+LinearSVC & B\ensuremath{\rightarrow}A & Mới & 44,38 & 94,23 & 29,02 & 1,21 & 73,22 & 73,70 \\ \hline
+CharCNN & B\ensuremath{\rightarrow}A & Gốc & 56,42 & 100,00 & 39,29 & 0,00 & 62,52 & 73,28 \\ \hline
+CharCNN & B\ensuremath{\rightarrow}A & Mới & 43,64 & 92,76 & 28,53 & 1,52 & 70,75 & 65,11 \\ \hline
+\end{longtable}
+}
+
+
+Ví dụ A\ensuremath{\rightarrow}B: RF F1 tăng 0,1747\ensuremath{\rightarrow}0,4212, nhưng FPR vẫn 0,1678, cao hơn mục tiêu validation 0,01; không bảo đảm ngưỡng chuyển nguồn. Chiều B\ensuremath{\rightarrow}A: RF F1 giảm 0,4596\ensuremath{\rightarrow}0,4368. Trên test A cùng nguồn, RF F1 giảm 0,9894\ensuremath{\rightarrow}0,6279 và CNN 0,9912\ensuremath{\rightarrow}0,4096. Vì thế không thể kết luận phương pháp che thô tốt hơn toàn diện hoặc đã khử overfit.
+
+Số liệu thăm dò mới khác quần thể và pipeline của F1, ma trận nhầm lẫn và SHAP baseline trước đó; không thay thế chúng. Cần tập ngoài chưa dùng, báo F1/precision/recall/FPR/AP và khoảng bất định theo miền, đồng thời thử tách riêng từng bước tiền xử lý trước khi kết luận.
+
+\section*{7.2. Triển khai}
+\addcontentsline{toc}{section}{7.2. Triển khai}
+Chưa triển khai hệ thống thực tế. Một phương án thử nghiệm cần đánh giá ở chế độ giám sát, không tự chặn chỉ dựa vào một mô hình; ghi nhận cảnh báo tổng hợp, phân quyền và bảo vệ dữ liệu. Cần xác định chi phí FP/FN, kiểm tra dữ liệu mới và hiệu chỉnh ngưỡng trên tập tách biệt trước khi cân nhắc vận hành. Không khẳng định mức FPR trên validation sẽ được duy trì.
+
+\section*{7.3. Hạn chế}
+\addcontentsline{toc}{section}{7.3. Hạn chế}
+Hai nguồn có thể khác về cách thu thập, nhãn và thời điểm. Tách theo miền không loại trừ liên hệ chiến dịch; các dòng trùng được giữ cùng phân vùng. Test A/B đã được xem, validation cùng nguồn đã tham gia chọn ngưỡng, và các phân tích bổ sung là hậu nghiệm. Ba fold, một seed, 100 dòng mỗi lớp cho SHAP và 200 vòng bootstrap trong một phép so sánh chưa phản ánh toàn bộ bất định. CNN mới chạy một epoch; chưa khảo sát độ ổn định nền SHAP, chưa đo hiệu chỉnh xác suất, conformal hoặc learning curve.
+
+\section*{7.4. Hướng phát triển}
+\addcontentsline{toc}{section}{7.4. Hướng phát triển}
+Thu thập hoặc lựa chọn cohort mới có nguồn gốc, nhãn và thời điểm xác minh; kiểm tra overlap và cố định quy trình trước khi đánh giá. Bổ sung lặp seed, phân tích theo chiến dịch và thời gian, đánh giá recall ở vùng FPR thấp và khoảng bất định phù hợp. Nếu dùng nhãn đích để điều chỉnh ngưỡng, cần tách tập calibration đích khỏi tập test và báo rõ đây không còn là zero-shot.
+
+\section*{7.5. Kết luận}
+\addcontentsline{toc}{section}{7.5. Kết luận}
+Nghiên cứu cho thấy mô hình có thể đạt kết quả cao cùng nguồn nhưng suy giảm mạnh khi áp sang nguồn khác. Những khác biệt về scheme và cấu trúc URL cho thấy lý do cần khảo sát dữ liệu trước khi diễn giải điểm số. Các phép kiểm định và SHAP bổ sung thông tin về hành vi mô hình, song chưa thay thế được một đánh giá độc lập trước triển khai.
+
+\chapter*{TÀI LIỆU THAM KHẢO}
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+[1] T. Berners-Lee, R. Fielding và L. Masinter, “Uniform Resource Identifier (URI): Generic Syntax”, RFC 3986, 2005. \url{https://www.rfc-editor.org/rfc/rfc3986}
+
+[2] UCI Machine Learning Repository, “PhiUSIIL Phishing URL Dataset”. \url{https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset}
+
+[3] Mendeley Data, “URL-Phish Dataset”, version 2. \url{https://data.mendeley.com/datasets/65z9twcx3r/2}
+
+[4] L. Breiman, “Random Forests”, Machine Learning, 45, 5–32, 2001. \url{https://doi.org/10.1023/A:1010933404324}
+
+[5] scikit-learn, “LinearSVC”. \url{https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html}
+
+[6] H. Le, Q. Pham, D. Sahoo và S. C. H. Hoi, “URLNet: Learning a URL Representation with Deep Learning for Malicious URL Detection”, 2018. \url{https://arxiv.org/abs/1802.03162}
+
+[7] T. Saito và M. Rehmsmeier, “The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets”, PLOS ONE, 2015. \url{https://doi.org/10.1371/journal.pone.0118432}
+
+[8] S. M. Lundberg và S.-I. Lee, “A Unified Approach to Interpreting Model Predictions”, NeurIPS, 2017. \url{https://arxiv.org/abs/1705.07874}
+
+[9] S. M. Lundberg và cộng sự, “From Local Explanations to Global Understanding with Explainable AI for Trees”, Nature Machine Intelligence, 2020. \url{https://doi.org/10.1038/s42256-019-0138-9}
+
+[10] L. Tang và Q. H. Mahmoud, “A Survey of Machine Learning-Based Solutions for Phishing Website Detection”, Machine Learning and Knowledge Extraction, 2021. \url{https://doi.org/10.3390/make3030034}
+
+[11] A. Prasad và S. Chandra, “PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning”, Computers \& Security, 2024. \url{https://doi.org/10.1016/j.cose.2023.103545}
+
+[12] A. Rashid và cộng sự, “Phishing URL detection generalisation using Unsupervised Domain Adaptation”, Computer Networks, 2024. \url{https://doi.org/10.1016/j.comnet.2024.110398}
+
+\chapter*{PHỤ LỤC. NGUỒN SỐ LIỆU VÀ TÁI LẬP}
+\addcontentsline{toc}{chapter}{PHỤ LỤC. NGUỒN SỐ LIỆU VÀ TÁI LẬP}
+Các bảng được dựng từ các JSON tổng hợp KET-QUA-CHAN-DOAN-CHEO-DATASET, KET-QUA-KIEM-DINH-SIEU-THAM-SO, KET-QUA-ABLATION-VALIDATION, KET-QUA-THUC-NGHIEM-THANH-PHAN-VALIDATION và KET-QUA-SHAP-VA-EDA-DAC-TRUNG trong thư mục ghi-chu của dự án. Protocol tương ứng ghi seed, phiên bản, cách chọn mẫu, ngưỡng và nguồn dữ liệu. Không đưa URL thô, tên miền hay dự đoán từng dòng vào báo cáo.
+
+\end{document}

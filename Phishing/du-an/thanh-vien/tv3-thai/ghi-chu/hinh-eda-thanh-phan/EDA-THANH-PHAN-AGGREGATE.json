@@ -1,0 +1,707 @@
+{
+  "scope": "derived from prior aggregates; development train and validation only; no raw input accessed",
+  "input_sha256": {
+    "A": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "B": "d68b3cd0648dcf9c775347416ad1a8995e8a025921fbe3871ca6158d4db3c3a1"
+  },
+  "lexical": [
+    {
+      "source": "A",
+      "partition": "train",
+      "label": 0,
+      "rows": 94562,
+      "groups": 92478,
+      "has_any_path_rate": 0.0,
+      "has_non_root_path_rate": 0.0,
+      "root_slash_only_rate": 0.0,
+      "has_query_rate": 0.0,
+      "https_rate": 1.0,
+      "url_length_median": 27.0,
+      "path_length_median": 0.0
+    },
+    {
+      "source": "A",
+      "partition": "train",
+      "label": 1,
+      "rows": 71320,
+      "groups": 45869,
+      "has_any_path_rate": 0.5943353897924846,
+      "has_non_root_path_rate": 0.2563516545148626,
+      "root_slash_only_rate": 0.337983735277622,
+      "has_query_rate": 0.05887549074593382,
+      "https_rate": 0.485263600673023,
+      "url_length_median": 34.0,
+      "path_length_median": 1.0
+    },
+    {
+      "source": "A",
+      "partition": "validation",
+      "label": 0,
+      "rows": 20128,
+      "groups": 19839,
+      "has_any_path_rate": 0.0,
+      "has_non_root_path_rate": 0.0,
+      "root_slash_only_rate": 0.0,
+      "has_query_rate": 0.0,
+      "https_rate": 1.0,
+      "url_length_median": 27.0,
+      "path_length_median": 0.0
+    },
+    {
+      "source": "A",
+      "partition": "validation",
+      "label": 1,
+      "rows": 14495,
+      "groups": 9844,
+      "has_any_path_rate": 0.6084166954122111,
+      "has_non_root_path_rate": 0.30845119006553984,
+      "root_slash_only_rate": 0.29996550534667127,
+      "has_query_rate": 0.04732666436702311,
+      "https_rate": 0.5042428423594343,
+      "url_length_median": 35.0,
+      "path_length_median": 1.0
+    },
+    {
+      "source": "B",
+      "partition": "train",
+      "label": 0,
+      "rows": 69910,
+      "groups": 60643,
+      "has_any_path_rate": 0.8901301673580317,
+      "has_non_root_path_rate": 0.23222714919181806,
+      "root_slash_only_rate": 0.6579030181662137,
+      "has_query_rate": 0.019782577599771135,
+      "https_rate": 0.34840509226147903,
+      "url_length_median": 26.0,
+      "path_length_median": 1.0
+    },
+    {
+      "source": "B",
+      "partition": "train",
+      "label": 1,
+      "rows": 13085,
+      "groups": 4849,
+      "has_any_path_rate": 0.9287734046618266,
+      "has_non_root_path_rate": 0.5442109285441346,
+      "root_slash_only_rate": 0.384562476117692,
+      "has_query_rate": 0.14894917844860528,
+      "https_rate": 0.9251815055406954,
+      "url_length_median": 38.0,
+      "path_length_median": 6.0
+    },
+    {
+      "source": "B",
+      "partition": "validation",
+      "label": 0,
+      "rows": 15028,
+      "groups": 13017,
+      "has_any_path_rate": 0.8932659036465265,
+      "has_non_root_path_rate": 0.24174873569337238,
+      "root_slash_only_rate": 0.6515171679531541,
+      "has_query_rate": 0.018964599414426405,
+      "https_rate": 0.35407239819004527,
+      "url_length_median": 26.0,
+      "path_length_median": 1.0
+    },
+    {
+      "source": "B",
+      "partition": "validation",
+      "label": 1,
+      "rows": 2051,
+      "groups": 1045,
+      "has_any_path_rate": 0.9005363237445149,
+      "has_non_root_path_rate": 0.6484641638225256,
+      "root_slash_only_rate": 0.2520721599219893,
+      "has_query_rate": 0.15699658703071673,
+      "https_rate": 0.8907849829351536,
+      "url_length_median": 37.0,
+      "path_length_median": 7.0
+    }
+  ],
+  "js_train_to_validation": [
+    {
+      "source": "A",
+      "target": "A",
+      "source_partition": "train",
+      "target_partition": "validation",
+      "label": 0,
+      "path": 0.0,
+      "scheme": 0.0,
+      "query": 0.0
+    },
+    {
+      "source": "A",
+      "target": "A",
+      "source_partition": "train",
+      "target_partition": "validation",
+      "label": 1,
+      "path": 0.0026431746742497497,
+      "scheme": 0.0002598819824171537,
+      "query": 0.0004792554109521582
+    },
+    {
+      "source": "A",
+      "target": "B",
+      "source_partition": "train",
+      "target_partition": "validation",
+      "label": 0,
+      "path": 0.7467737515324,
+      "scheme": 0.43874912871638183,
+      "query": 0.009547780856322798
+    },
+    {
+      "source": "A",
+      "target": "B",
+      "source_partition": "train",
+      "target_partition": "validation",
+      "label": 1,
+      "path": 0.13969845503556427,
+      "scheme": 0.14698243722258458,
+      "query": 0.018638594535024568
+    },
+    {
+      "source": "B",
+      "target": "A",
+      "source_partition": "train",
+      "target_partition": "validation",
+      "label": 0,
+      "path": 0.741513131204,
+      "scheme": 0.44425710766566023,
+      "query": 0.009962569942144783
+    },
+    {
+      "source": "B",
+      "target": "A",
+      "source_partition": "train",
+      "target_partition": "validation",
+      "label": 1,
+      "path": 0.11564691515395206,
+      "scheme": 0.17075547974851066,
+      "query": 0.021997613741901813
+    },
+    {
+      "source": "B",
+      "target": "B",
+      "source_partition": "train",
+      "target_partition": "validation",
+      "label": 0,
+      "path": 9.659916814921542e-05,
+      "scheme": 2.541874389451037e-05,
+      "query": 6.351641472609982e-06
+    },
+    {
+      "source": "B",
+      "target": "B",
+      "source_partition": "train",
+      "target_partition": "validation",
+      "label": 1,
+      "path": 0.015001320577200697,
+      "scheme": 0.002567400332574318,
+      "query": 9.01420785774632e-05
+    }
+  ],
+  "b_validation_benign_prediction_subgroups": [
+    {
+      "view": "V0",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.41458852867830426
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.8235294117647058
+        }
+      ]
+    },
+    {
+      "view": "V0",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.286783042394015
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.7850028190189814
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.26122194513715713
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 0.2007966499846798
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 0.11505642719515552
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 0.16616874420521274
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.22364217252396165
+        }
+      ]
+    },
+    {
+      "view": "V2",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.011845386533665835
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 0.007557961393116127
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 0.006606110652353427
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 0.007932419903162666
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.007517383950385266
+        }
+      ]
+    },
+    {
+      "view": "H+S",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.4800498753117207
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 0.7740782351138801
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 0.6969446738232865
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.22063521894380755
+        }
+      ]
+    },
+    {
+      "view": "H+S",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.29301745635910226
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 0.705239505668471
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 0.6641893751720341
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.015222702499530163
+        }
+      ]
+    },
+    {
+      "view": "H+P",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.20199501246882792
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 0.9611620480065932
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.8302950573200526
+        }
+      ]
+    },
+    {
+      "view": "H+P",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.012468827930174564
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 1.0
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 0.9546718862676419
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.7850028190189814
+        }
+      ]
+    },
+    {
+      "view": "H+Q",
+      "model": "RF",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.26122194513715713
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 0.20733326524359105
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 0.17010734929810073
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 0.19017204079530237
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.22946814508551025
+        }
+      ]
+    },
+    {
+      "view": "H+Q",
+      "model": "LinearSVC",
+      "source": "A",
+      "target": "B",
+      "partition": "validation",
+      "label": 0,
+      "subgroups": [
+        {
+          "attribute": "path",
+          "value": "empty",
+          "status": "ok",
+          "rows": 1604,
+          "groups": 1501,
+          "positive_prediction_rate": 0.011845386533665835
+        },
+        {
+          "attribute": "path",
+          "value": "root",
+          "status": "ok",
+          "rows": 9791,
+          "groups": 9299,
+          "positive_prediction_rate": 0.01480951894597079
+        },
+        {
+          "attribute": "path",
+          "value": "nonroot",
+          "status": "ok",
+          "rows": 3633,
+          "groups": 2600,
+          "positive_prediction_rate": 0.06468483347096064
+        },
+        {
+          "attribute": "scheme",
+          "value": "http",
+          "status": "ok",
+          "rows": 9707,
+          "groups": 8860,
+          "positive_prediction_rate": 0.033377974657463685
+        },
+        {
+          "attribute": "scheme",
+          "value": "https",
+          "status": "ok",
+          "rows": 5321,
+          "groups": 4416,
+          "positive_prediction_rate": 0.014095094906972373
+        }
+      ]
+    }
+  ],
+  "privacy": "group suppression carries over from existing inputs; not anonymity or differential privacy",
+  "warning": "A/B validation and old test already observed; descriptive post hoc, no independent confirmation"
+}
